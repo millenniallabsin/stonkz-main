@@ -43,7 +43,7 @@
   <span id="word">Stonkzz School</span>
 </a>
 <p id="cue" class="mono" aria-hidden="true"><span>Scroll</span><i></i></p>
-<a id="nav" href="#courses">See the courses</a>
+<a id="nav" href="#courses">The courses</a>
 
 <!-- the lines drawn inside the 3D scene, as text for screen readers and search -->
 <div class="sr" id="top">
@@ -65,16 +65,23 @@
 <main id="flow">
   <!-- 2.1 · the belief -->
   <section class="sec belief" id="belief" aria-labelledby="h-belief">
-    <div class="bgrid">
-      <div><p class="eyebrow rv">The problem</p><h2 class="disp rv" id="h-belief">Financial education should not <em>begin with a mistake.</em></h2></div>
-      <p class="bpara rv" style="--d:.15s">The first salary lands. The bank suggests a policy. A friend says start a SIP. Someone forwards a stock tip. Most of us learn money by getting one of these wrong. <b>It shouldn&rsquo;t take a loss to learn.</b></p>
+    <div class="bstage">
+      <div class="bcopy">
+        <h2 class="disp rv" id="h-belief">Financial education should not <em>begin with a mistake.</em></h2>
+        <p class="bpara rv" style="--d:.12s">Yet that&rsquo;s how most of us learn it. The first salary lands, and the first lessons come as bills.</p>
+      </div>
+      <div class="receipts rv" role="list" aria-label="Three common first money mistakes">
+        <div class="rcpt" role="listitem" style="--i:0"><p class="rk">Lesson 01 &middot; Month 1</p><p class="rt">A policy the bank suggested</p><p class="rs">Signed before anyone explained it.</p><span class="stamp" aria-hidden="true">Learnt the hard way</span></div>
+        <div class="rcpt" role="listitem" style="--i:1"><p class="rk">Lesson 02 &middot; Month 4</p><p class="rt">Minimum due on the card</p><p class="rs">Paid every month. The balance never moved.</p><span class="stamp" aria-hidden="true">Learnt the hard way</span></div>
+        <div class="rcpt" role="listitem" style="--i:2"><p class="rk">Lesson 03 &middot; Month 9</p><p class="rt">A stock from a WhatsApp tip</p><p class="rs">Bought on a forward. Sold at a loss.</p><span class="stamp" aria-hidden="true">Learnt the hard way</span></div>
+      </div>
     </div>
+    <p class="bend rv">It shouldn&rsquo;t take a loss to learn.</p>
   </section>
 
   <!-- 2.2 · three questions, one at a time -->
   <section class="qs" id="qs" aria-labelledby="h-qs">
     <div class="qpin">
-      <p class="eyebrow rv">Three questions</p>
       <h2 class="h2 rv" id="h-qs">Every salary asks <b>three questions.</b></h2>
       <div class="qring"><div class="qspin">
         <article class="qbox" style="--i:0">
@@ -86,7 +93,7 @@
             <figure style="--x:55%;--y:56%"><img src="assets/s-phone.webp" alt="" loading="lazy"><figcaption>EMI</figcaption></figure>
             <figure style="--x:78%;--y:56%"><img src="assets/s-tickets.webp" alt="" loading="lazy"><figcaption>Outings</figcaption></figure>
           </div>
-          <p class="qn">Income</p>
+          <span class="qnum" aria-hidden="true">1</span><p class="qn"><span class="sr">Question 1 of 3: </span>Income</p>
           <h3>&ldquo;Where did my salary go?&rdquo;</h3>
           <p>Budgets, tax, emergency funds, EMIs and credit cards. Know where every rupee goes before the month ends.</p>
         </article>
@@ -97,7 +104,7 @@
             <figure style="--x:80%;--y:4%"><img src="assets/s-house.webp" alt="" loading="lazy"><figcaption>Home</figcaption></figure>
             <figure style="--x:80%;--y:58%"><img src="assets/s-briefcase.webp" alt="" loading="lazy"><figcaption>Income</figcaption></figure>
           </div>
-          <p class="qn">Protection</p>
+          <span class="qnum" aria-hidden="true">2</span><p class="qn"><span class="sr">Question 2 of 3: </span>Protection</p>
           <h3>&ldquo;What am I actually buying?&rdquo;</h3>
           <p>Health cover and life cover. Know what a policy really gives you before you sign.</p>
         </article>
@@ -108,12 +115,12 @@
               <figure class="pan r"><img src="assets/s-coin-tree.webp" alt="" loading="lazy"><figcaption>A reason of your own</figcaption></figure>
             </div></div>
           </div>
-          <p class="qn">Investing</p>
+          <span class="qnum" aria-hidden="true">3</span><p class="qn"><span class="sr">Question 3 of 3: </span>Investing</p>
           <h3>&ldquo;Why am I choosing this?&rdquo;</h3>
           <p>SIPs, funds and stocks, picked for a reason that&rsquo;s yours, not a forwarded tip.</p>
         </article>
       </div></div>
-      <div class="qdots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="qdots" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
       <p class="qend rv">Stonkzz School answers all three, in order, in Tamil.</p>
     </div>
   </section>
@@ -121,37 +128,30 @@
   <!-- 2.3 · try a lesson -->
   <section class="sec try" id="try" aria-labelledby="h-try">
     <div class="tryhead">
-      <p class="eyebrow rv">Try it</p>
       <h2 class="h1 rv" id="h-try">Try a lesson. <em>Right now.</em></h2>
       <p class="lede left rv" style="--d:.1s">Two short games from inside the courses. Play one, or keep scrolling.</p>
     </div>
     <div class="win rv" id="gwin">
       <div class="tabs" role="tablist" aria-label="Games">
-        <button type="button" role="tab" id="tab-race" aria-controls="p-race" aria-selected="true"><span class="mono">Level 1</span>The Race</button>
+        <button type="button" role="tab" id="tab-nw" aria-controls="p-nw" aria-selected="true"><span class="mono">Level 1</span>Need or Want</button>
         <button type="button" role="tab" id="tab-pat" aria-controls="p-pat" aria-selected="false" tabindex="-1"><span class="mono">Level 2</span>Pattern Spotter</button>
       </div>
-      <div class="panel2 race" role="tabpanel" id="p-race" aria-labelledby="tab-race">
-        <div class="rcol">
-          <h3 class="ct">Who ends with more?</h3>
-          <p class="sub">Priya invests every month from 25. Karthik invests the same from 35. Both stop at 60. Pick who you think wins.</p>
-          <div class="row"><label class="mono" for="amt">Monthly amount</label><output id="amtOut" for="amt">&#8377;5,000</output></div>
-          <input type="range" id="amt" min="1000" max="25000" step="500" value="5000">
-          <div class="who">
-            <button type="button" data-who="priya" aria-pressed="false"><b>Priya</b><span>Starts at 25</span></button>
-            <button type="button" data-who="karthik" aria-pressed="false"><b>Karthik</b><span>Starts at 35</span></button>
+      <div class="panel2 pgame" role="tabpanel" id="p-nw" aria-labelledby="tab-nw">
+        <div class="gbox" id="gameBoxNW">
+          <div class="gcover nw">
+            <div class="gtxt">
+              <h3 class="ct">Need it, or just want it?</h3>
+              <p class="sub">Rent, a new phone, a bus pass, concert tickets. Sort each card into the right pile before the timer runs out. It&rsquo;s the first game in the Personal Finance course.</p>
+              <button type="button" class="btn gplay" data-game="need-or-want" data-box="gameBoxNW" data-title="Need or Want, a practice game from the Personal Finance course">Play the game</button>
+              <p class="fine">Each right answer scores a point.</p>
+            </div>
+            <div class="nwprev" aria-hidden="true">
+              <span class="pile l">Need</span>
+              <span class="ncard c2"><img src="games/need-or-want/assets/cards/tickets.webp" alt=""><b>Concert tickets</b></span>
+              <span class="ncard c1"><img src="games/need-or-want/assets/cards/house.webp" alt=""><b>Rent for your home</b></span>
+              <span class="pile r">Want</span>
+            </div>
           </div>
-          <button type="button" class="btn" id="raceGo">Start the race <i>&rarr;</i></button>
-        </div>
-        <div class="rcol">
-          <div class="lanes">
-            <div class="lane"><span class="nm">Priya</span><span class="bar"><i id="bP"></i></span><b id="vP">&#8377;0</b><small id="iP">put in &#8377;0</small></div>
-            <div class="lane"><span class="nm">Karthik</span><span class="bar"><i id="bK"></i></span><b id="vK">&#8377;0</b><small id="iK">put in &#8377;0</small></div>
-            <p class="mono age">Age <b id="ageV">25</b></p>
-          </div>
-          <div class="res" id="raceRes" aria-live="polite">
-            <p><b id="resHead">Priya ends with 3.4 times as much.</b><span>She invested for ten more years, and those first ten did most of the work. That&rsquo;s compounding.</span></p>
-          </div>
-          <p class="fine" id="raceFine">Example only. &#8377;5,000 a month at 12% a year. Not a promise of returns.</p>
         </div>
       </div>
       <div class="panel2 pgame" role="tabpanel" id="p-pat" aria-labelledby="tab-pat" hidden>
@@ -164,7 +164,7 @@
               <path class="gline" d="M10 180 L55 150 L90 110 L120 135 L160 70 L200 120 L235 105 L270 140 L300 128 L340 175 L390 200"/>
               <path class="gneck" d="M110 132 L310 132"/>
             </svg>
-            <button type="button" class="btn" id="gamePlay">Play the game <i>&rarr;</i></button>
+            <button type="button" class="btn gplay" data-game="pattern-spotter" data-box="gameBox" data-title="Pattern Spotter, a practice game from the Stock Market course">Play the game</button>
             <p class="fine">Practice charts, not real stocks. Not a prediction.</p>
           </div>
         </div>
@@ -174,8 +174,7 @@
 
   <!-- 2.4 · how you learn -->
   <section class="sec learn" id="learn" aria-labelledby="h-learn">
-    <p class="eyebrow rv">How you learn</p>
-    <h2 class="disp c rv" id="h-learn">Not a bundle of videos. <em class="g">A way to learn.</em></h2>
+    <h2 class="disp c rv" id="h-learn">This isn&rsquo;t a video course. <em class="g">It&rsquo;s a way of learning finance in Tamil.</em></h2>
     <p class="ta rv" lang="ta">&#2986;&#2979;&#2980;&#3021;&#2980;&#3016;&#2986;&#3021; &#2986;&#3009;&#2992;&#3007;&#2984;&#3021;&#2980;&#3009;&#2965;&#3018;&#2995;&#3021;&#2995;&#3009;&#2990;&#3021; &#2965;&#2994;&#3021;&#2997;&#3007;, &#2980;&#2990;&#3007;&#2996;&#3007;&#2994;&#3021;.</p>
     <div class="load">
       <div class="track"><i class="fill"></i></div>
@@ -195,7 +194,6 @@
     <div class="vid rv"><video src="assets/teacher.mp4" poster="assets/teacher-poster.jpg" controls playsinline preload="none" aria-label="A short teaching clip from Stonkzz with Prasanna Priyan"></video></div>
     <div class="mentor">
       <div class="mtext rv">
-        <p class="eyebrow">Your mentor</p>
         <h2 class="mh" id="h-teacher"><span class="hand" lang="ta-Latn">Vanakkam</span><span class="mhl">Meet your mentor,</span><b>Prasanna Priyan.</b></h2>
         <p class="role">Founder, Stonkzz and Stonkzz School</p>
         <p class="lede left">Prasanna explains money and markets in plain Tamil, with Indian examples and the trade-offs left in. He doesn&rsquo;t give tips or calls, and he doesn&rsquo;t promise returns. He teaches the reasoning, in the right order, so the decision stays yours.</p>
@@ -205,65 +203,67 @@
     </div>
   </section>
 
-  <!-- 2.6 · the courses -->
+  <!-- 2.6 · the courses: a staircase, one step at a time -->
   <section class="sec courses" id="courses" aria-labelledby="h-courses">
-    <p class="eyebrow rv">The courses</p>
     <h2 class="disp c rv" id="h-courses">Start with Level 1. <em class="g">Go deeper with Level 2.</em></h2>
-    <div class="win gold rv" id="cwin">
-      <div class="tabs" role="tablist" aria-label="Courses">
-        <button type="button" role="tab" id="tab-pf" aria-controls="p-pf" aria-selected="true"><span class="mono">Level 1</span>Personal Finance Mastery</button>
-        <button type="button" role="tab" id="tab-sm" aria-controls="p-sm" aria-selected="false" tabindex="-1"><span class="mono">Level 2</span>A to Z of the Stock Market</button>
+    <div class="stairs rv">
+      <div class="stabs" role="tablist" aria-label="Courses">
+      <button type="button" class="st s1" role="tab" id="tab-pf" aria-controls="p-pf" aria-selected="true"><span class="top"></span><span class="lbl"><span class="mono">Level 1</span><b>Personal Finance Mastery</b><small>Your salary, sorted</small></span></button>
+      <button type="button" class="st s2" role="tab" id="tab-sm" aria-controls="p-sm" aria-selected="false" tabindex="-1"><span class="top"></span><span class="lbl"><span class="mono">Level 2</span><b>A to Z of the Stock Market</b><small>The market, understood</small></span></button>
       </div>
-      <article class="panel2 course" role="tabpanel" id="p-pf" aria-labelledby="tab-pf">
+      <div class="st s3 soon"><span class="top"></span><span class="lbl"><span class="mono">Coming next</span><b>Mutual Funds Mastery</b></span></div>
+      <div class="st s4 soon"><span class="top"></span><span class="lbl"><span class="mono">Coming next</span><b>Options Trading 101</b></span></div>
+      <i class="climber" aria-hidden="true"></i>
+    </div>
+    <div class="win gold rv" id="cwin">
+      <div class="panel2 course" role="tabpanel" id="p-pf" aria-labelledby="tab-pf">
         <div class="art3" aria-hidden="true"><i class="halo"></i><img src="assets/c-piggy.webp" alt="" width="640" height="656" loading="lazy"></div>
         <div class="cinfo">
           <span class="lvl">Level 1</span>
           <h3>Personal Finance Mastery</h3>
           <p>Earning, budgeting, insurance, tax, debt, investing and goals, in the order life asks for them.</p>
           <p class="fy"><b>For you if</b> you earn every month but can&rsquo;t say where it goes.</p>
-          <p class="mono meta">Tamil &middot; 14 modules &middot; 76 lessons &middot; Lifetime access</p>
-          <p class="price">&#8377;2,999 <small>+ GST</small></p>
-          <div class="cbtns"><a class="btn" href="#" data-pending="The Personal Finance course page">See the course <i>&rarr;</i></a><a class="btn ghost" href="#" data-pending="The Notify me sign-up">Notify me</a></div>
-          <p class="opens">Enrolment opens January 2027</p>
+          <p class="mono inside">Inside</p>
+          <ul class="mods"><li>Basics of Money</li><li>Income &amp; Budgeting</li><li>The Power of Compounding</li><li>Insurance</li><li>Taxes</li><li>Credit Cards &amp; Debt</li></ul>
+          <a class="more" href="#" data-pending="The Personal Finance course page">What else is inside Level 1?</a>
+          <p class="mono meta">Tamil &middot; 14 modules &middot; 76 lessons &middot; Enrolment opens January 2027</p>
         </div>
-      </article>
-      <article class="panel2 course" role="tabpanel" id="p-sm" aria-labelledby="tab-sm" hidden>
+      </div>
+      <div class="panel2 course" role="tabpanel" id="p-sm" aria-labelledby="tab-sm" hidden>
         <div class="art3 wide" aria-hidden="true"><i class="halo"></i><img src="assets/c-bullbear.webp" alt="" width="760" height="497" loading="lazy"></div>
         <div class="cinfo">
           <span class="lvl gold">Level 2</span>
           <h3>A to Z of the Stock Market</h3>
           <p>How the market works, how to study a business, how to read a chart and how to manage risk.</p>
           <p class="fy"><b>For you if</b> your basics are sorted and you want to understand the market before you put money in.</p>
-          <p class="mono meta">Tamil &middot; 15 modules &middot; 81 lessons &middot; Lifetime access</p>
-          <p class="price">&#8377;4,999 <small>+ GST</small></p>
-          <div class="cbtns"><a class="btn" href="#" data-pending="The Stock Market course page">See the course <i>&rarr;</i></a><a class="btn ghost" href="#" data-pending="The Notify me sign-up">Notify me</a></div>
-          <p class="opens">Enrolment opens January 2027</p>
+          <p class="mono inside">Inside</p>
+          <ul class="mods"><li>Stock Market Foundations</li><li>Reading Financial Statements</li><li>Valuation</li><li>Candlestick Patterns</li><li>Risk Management</li><li>Trading Psychology</li></ul>
+          <a class="more" href="#" data-pending="The Stock Market course page">What else is inside Level 2?</a>
+          <p class="mono meta">Tamil &middot; 15 modules &middot; 81 lessons &middot; Enrolment opens January 2027</p>
         </div>
-      </article>
+      </div>
     </div>
-    <p class="aside rv">New to money? Start with Level 1.</p>
-    <p class="soonrow rv"><span class="mono">Coming next in Level 2</span><span>Mutual Funds Mastery</span><span>Options Trading 101</span></p>
   </section>
 
-  <!-- 2.7 · same salary: the section holds still while four candles turn -->
-  <section class="same" id="same" aria-labelledby="h-same">
+  <!-- 2.7 · same salary, as a journey: the section holds still while the route draws -->
+  <section class="jmap" id="journey" aria-labelledby="h-jm">
     <div class="pin">
-      <canvas id="ssCanvas" aria-hidden="true"></canvas>
-      <p class="eyebrow ss-l">Why it matters</p>
-      <h2 class="ss-h" id="h-same"><span><i>Same salary.</i> <i>Same person.</i></span><b>Different ending.</b></h2>
-      <ul class="ss-grid">
-        <li class="ss-i"><i class="ss-c"></i><p class="ss-a">Salary in. Gone by the 20th.</p><p class="ss-b">Salary in. Plan first.</p></li>
-        <li class="ss-i"><i class="ss-c"></i><p class="ss-a">A policy an uncle suggested.</p><p class="ss-b">Insurance to protect. Investments to grow.</p></li>
-        <li class="ss-i"><i class="ss-c"></i><p class="ss-a">Minimum due, every month.</p><p class="ss-b">Card paid in full, every month.</p></li>
-        <li class="ss-i"><i class="ss-c"></i><p class="ss-a">Bought on a WhatsApp tip.</p><p class="ss-b">Exit decided before buying.</p></li>
-      </ul>
+      <i class="jglow r" aria-hidden="true"></i><i class="jglow g" aria-hidden="true"></i>
+      <svg class="jsvg" id="jmSvg" aria-hidden="true"></svg>
+      <div class="jlayer" id="jmLayer" aria-hidden="true"></div>
+      <h2 class="ss-h" id="h-jm"><span><i>Same salary.</i> <i>Same person.</i></span><b>Different ending.</b></h2>
+      <ol class="jm-stages">
+        <li class="jm-s s0"><span class="mono">01 &middot; The start</span><b>First salary.</b><p>The money lands. So do the offers.</p></li>
+        <li class="jm-s s1"><span class="mono">02 &middot; The wrong turn</span><b>Gone by the 20th.</b><p>A policy nobody explained, the minimum due on the card, a stock from a WhatsApp tip.</p></li>
+        <li class="jm-s s2"><span class="mono">03 &middot; The turn</span><b>Learns money, in order.</b><p>In Tamil, one module at a time, with strong scores on every challenge.</p></li>
+        <li class="jm-s s3"><span class="mono">04 &middot; The new ending</span><b>Life changes.</b><p>Salary planned first. Card paid in full. Cover that protects. Investments with a reason.</p></li>
+      </ol>
       <p class="ss-end">The only thing that changed is what they learnt.</p>
     </div>
   </section>
 
   <!-- 2.8 · the last push -->
   <section class="sec last" id="last" aria-labelledby="h-last">
-    <p class="eyebrow rv">Start here</p>
     <h2 class="disp c xl rv" id="h-last">Learn money <em class="g">before money teaches you.</em></h2>
     <p class="lede rv">Start with your salary, or start with the market.</p>
     <div class="btns rv"><a class="btn" href="#" data-pending="The Personal Finance course page">Personal Finance <i>&rarr;</i></a><a class="btn ghost" href="#" data-pending="The Stock Market course page">Stock Market <i>&rarr;</i></a></div>
@@ -273,7 +273,7 @@
   <!-- 2.9 · questions -->
   <section class="sec faq" id="faq" aria-labelledby="h-faq">
     <div class="fgrid">
-      <div class="fhead rv"><p class="eyebrow">Questions</p><h2 class="disp" id="h-faq">Questions? <em class="g">Clear answers.</em></h2><p class="lede left">Everything people ask before they join, answered here.</p></div>
+      <div class="fhead rv"><h2 class="disp" id="h-faq">Questions? <em class="g">Clear answers.</em></h2><p class="lede left">Everything people ask before they join, answered here.</p></div>
       <div class="acc rv">
         <details open><summary>I&rsquo;m new to money. Where do I start?</summary><p>Personal Finance Mastery. It sets up your money basics before you get to the stock market.</p></details>
         <details><summary>Do I need to buy both courses?</summary><p>No. Each course is bought on its own, and there&rsquo;s no bundle right now.</p></details>
