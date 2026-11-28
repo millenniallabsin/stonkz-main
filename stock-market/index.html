@@ -1368,6 +1368,24 @@ html:not(.js) .pcard{opacity:1;transform:none}
 @media (max-width:900px){.ch-plot{--chh:34vh}}
 .ch-box{padding-top:44px}
 
+/* ===== PF round 13 · lighter phone scene, no sales wording above the price ===== */
+/* notifications: no animated height (no layout work per frame); a short enter animation instead */
+.nt{display:none;max-height:none;transition:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nt.in{display:grid;max-height:none;padding:.62em .75em;margin-bottom:.45em;opacity:1;transform:none;animation:ntIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes ntIn{from{opacity:0;transform:translateY(-.8em) scale(.96)}to{opacity:1;transform:none}}
+.ph{box-shadow:0 30px 70px rgba(0,0,0,.85)}
+.ph-cam,.pcard.pop,.ph-cam .ph-wrap{will-change:transform}
+.pcard.pop{box-shadow:0 20px 44px rgba(0,0,0,.7)}
+.pcard.pop.feat{box-shadow:0 30px 60px rgba(0,0,0,.85),0 0 0 1px rgba(37,224,101,.35)}
+.pcard.pop.back{filter:none}
+@media (max-width:900px){
+  .grain{display:none}
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,25,23,.92)}
+  .ph-head h2,.ph-end h2{text-shadow:none}
+}
+/* FAQ on its own, centred, now the price card is gone */
+.personal-finance .faq-wrap{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1777,24 +1795,27 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   /* ---------- one month inside the phone; then the camera pulls back and each answer flies past it ---------- */
   var ph = $('#month'), phUpdate = function(){};
   if(ph){
+    var sv = function(el, k, v){ var c = el._sv || (el._sv = {}); if(c[k] !== v){ c[k] = v; el.style.setProperty(k, v); } };
     var cam = $('.ph-cam', ph), pwrap = $('.ph-wrap', ph), nts = $$('.nt', ph).sort(function(x, y){ return +x.dataset.i - +y.dataset.i; }), pops = $$('.pop', ph);
     var bal = $('[data-bal]', ph), dte = $('[data-date]', ph), mbar = $('[data-mbar]', ph), pend = $('.ph-end', ph);
     var phead = $('.ph-head', ph), hint = $('.ph-hint', ph), pbar = $('.ph-prog b', ph);
     var days = [1, 2, 5, 7, 10, 12, 12, 15, 19, 22, 25];
-    var fit = function(){ var m = innerWidth <= 900, bw = m ? 390 : 1440, bh = m ? 680 : 760; cam.style.setProperty('--fit', Math.min(1.08, innerWidth / bw, (innerHeight - (m ? 130 : 150)) / bh).toFixed(3)); };
+    var fit = function(){ var m = innerWidth <= 900, bw = m ? 390 : 1440, bh = m ? 680 : 760; sv(cam, '--fit', Math.min(1.08, innerWidth / bw, (innerHeight - (m ? 130 : 150)) / bh).toFixed(3)); };
     fit(); addEventListener('resize', fit);
     var T0 = .36, STEP = .095;   /* answers: one every STEP of scroll, after the messages */
+    var lastP = -1;
     phUpdate = function(){
       var p = pgOf(ph), n = 0, spent = 0, mob = innerWidth <= 900;
+      if(Math.abs(p - lastP) < .0015 && p > 0 && p < 1) return; lastP = p;
       nts.forEach(function(el, i){ var on = i === 0 || p >= .02 + (i - 1) * .034; el.classList.toggle('in', on); if(on){ n = i; spent += +(el.dataset.amt || 0); } });
-      bal.textContent = '₹' + fmt(35000 - spent); bal.classList.toggle('low', spent > 28000);
-      dte.textContent = days[n] + ' Nov'; dte.classList.toggle('late', n >= 7);
-      mbar.style.width = (days[n] / 30 * 100).toFixed(1) + '%';
+      var bt = '₹' + fmt(35000 - spent); if(bal.textContent !== bt) bal.textContent = bt; bal.classList.toggle('low', spent > 28000);
+      var dt2 = days[n] + ' Nov'; if(dte.textContent !== dt2) dte.textContent = dt2; dte.classList.toggle('late', n >= 7);
+      sv(mbar, 'width', (days[n] / 30 * 100).toFixed(1) + '%');
       /* camera: close during the messages, then a steady pull-back */
       var z = clamp((p - (T0 - .02)) / (T0 + STEP * pops.length - (T0 - .02))), ze = z < .5 ? 2 * z * z : 1 - Math.pow(-2 * z + 2, 2) / 2;
       var near = mob ? 180 : 260, far = mob ? -260 : -380;
-      cam.style.setProperty('--cz', (near + (far - near) * ze).toFixed(1) + 'px');
-      pwrap.style.setProperty('--tilt', (10 * (1 - clamp(p / .04))).toFixed(2) + 'deg');
+      sv(cam, '--cz', (near + (far - near) * ze).toFixed(1) + 'px');
+      sv(pwrap, '--tilt', (10 * (1 - clamp(p / .04))).toFixed(2) + 'deg');
       var last = -1;
       pops.forEach(function(el, i){
         var t = T0 + i * STEP, shown = p >= t, feat = shown && p < t + STEP * .72;
@@ -1802,13 +1823,13 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         if(shown){ last = i; playCard(el); }
       });
       pops.forEach(function(el, i){ el.classList.toggle('back', mob && el.classList.contains('out')); });
-      pwrap.style.setProperty('--turn', (last < 0 ? 0 : (last % 2 ? -7 : 7)).toFixed(1) + 'deg');
+      sv(pwrap, '--turn', (last < 0 ? 0 : (last % 2 ? -7 : 7)).toFixed(1) + 'deg');
       var endAt = T0 + STEP * pops.length;
       phead.classList.toggle('gone', p >= T0 - .01);
       hint.classList.toggle('gone', p >= endAt);
-      pbar.style.width = (clamp(p / endAt) * 100).toFixed(1) + '%';
+      sv(pbar, 'width', (clamp(p / endAt) * 100).toFixed(0) + '%');
       pend.classList.toggle('on', p >= endAt && p < .985);
-      cam.style.opacity = (1 - clamp((p - .95) / .05)).toFixed(3);
+      sv(cam, 'opacity', (1 - clamp((p - .95) / .05)).toFixed(2));
     };
   }
 
