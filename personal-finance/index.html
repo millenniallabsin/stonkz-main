@@ -1418,6 +1418,21 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .sx-phone.soft{filter:blur(8px)}
 .sx-end,.sx-cam{will-change:transform}
 @media (max-width:900px){ .sx-dash.soft,.sx-sec.far .sx-dash.soft{filter:blur(6px)} .sx-dash{box-shadow:0 24px 60px rgba(0,0,0,.85)} }
+/* round 15: PF headline, two single lines */
+.personal-finance .hero-s h1{font-size:clamp(22px,7.4vw,60px)}
+/* round 15: footer links in plain text, not tracked capitals */
+.foot nav{font:500 14px/1.6 var(--body);letter-spacing:0;text-transform:none}
+/* round 15: small-phone fixes (360px and below) */
+@media (max-width:900px){.stock-market .hero-s h1{font-size:clamp(20px,7vw,40px)}}
+.play>*{min-width:0}
+@media (max-width:680px){
+  .pill{gap:10px}
+  .pill>div{min-width:0;white-space:normal}
+  .pill small{display:none}
+  .pill strong{display:block;font-size:14px;line-height:1.15}
+  .pill .btn{flex:none;padding:0 16px;font-size:14px}
+}
+@media (max-width:350px){.pfj .stop{padding:18px 14px}.split{gap:3px}.split span{min-width:0;padding-left:6px;padding-right:6px}.split b{font-size:13px}}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1474,10 +1489,11 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 <main id="top">
 
 <!-- 1 · HERO: the promise, the price, the trailer -->
-<section class="hero hero-x" id="hero">
-  <div class="wrap hx-grid">
+<section class="hero hero-x hero-s" id="hero">
+  <div class="wrap">
+    <h1 data-r><span class="silver">From your first salary</span> <span class="pay">to your first financial plan.</span></h1>
+    <div class="hx-grid">
     <div class="hx-copy">
-      <h1 data-r><span class="silver">From your first salary</span> <span class="pay">to your first financial plan.</span></h1>
       <p class="lead" data-r>Budgeting, insurance, tax, credit and investing, taught in simple Tamil and in the order your life needs them.</p>
       <div class="hero-ctas" data-r>
         <a class="btn btn-green" href="#enroll">Start learning <span class="arw">→</span></a>
@@ -1489,6 +1505,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       <video data-trailer data-seg="4,6.6" src="assets/mentor.mp4#t=4" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="Personal Finance Mastery trailer"></video>
       <button type="button" class="hx-sound" data-unmute aria-label="Turn sound on">Tap for sound</button>
       <span class="tbd hx-tbd">TRAILER PENDING · lesson clip shown</span>
+    </div>
     </div>
   </div>
 </section>
@@ -1886,8 +1903,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       phead.classList.toggle('gone', p >= T0 - .01);
       hint.classList.toggle('gone', p >= endAt);
       sv(pbar, 'width', (clamp(p / endAt) * 100).toFixed(0) + '%');
-      pend.classList.toggle('on', p >= endAt && p < .985);
-      sv(cam, 'opacity', (1 - clamp((p - .95) / .05)).toFixed(2));
+      pend.classList.toggle('on', p >= endAt);
     };
   }
 
@@ -1908,7 +1924,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     sxUpdate = function(){
       var p = pgOf(sx), mob = innerWidth <= 900;
       if(Math.abs(p - slast) < .0015 && p > 0 && p < 1) return; slast = p;
-      panels.forEach(function(el, i){ el.classList.toggle('in', p >= .02 + i * .05); el.classList.toggle('shake', p < .3); });
+      panels.forEach(function(el, i){ el.classList.toggle('in', p >= (i - 1.2) * .045); el.classList.toggle('shake', p > 0 && p < .3); });
       /* the dashboard slowly blurs out and sinks back */
       var back = clamp((p - .26) / .2), be = back * back * (3 - 2 * back);
       ssv(sdash, '--dz', (-700 * be).toFixed(0) + 'px');
