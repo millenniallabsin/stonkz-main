@@ -1386,6 +1386,38 @@ html:not(.js) .pcard{opacity:1;transform:none}
 /* FAQ on its own, centred, now the price card is gone */
 .personal-finance .faq-wrap{grid-template-columns:1fr;max-width:820px;margin:0 auto}
 
+
+/* round 14: games play full size on desktop; phone frame only on mobile */
+.play .phone,.stock-market .play .phone{width:100%;max-width:440px;aspect-ratio:auto;padding:0;border-radius:20px;background:#0b0d0c;border:1px solid var(--edge);box-shadow:0 30px 70px rgba(0,0,0,.8)}
+.play .phone:before,.play .phone:after,.play .phone .screen:before,.stock-market .play .phone .screen:before{display:none}
+.play .phone .screen,.stock-market .play .phone .screen{height:auto;aspect-ratio:390/760;border-radius:0 0 20px 20px;background:#0b0d0c}
+.play .gbar{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.gbar i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.gbar b{color:var(--paper);font-weight:600}
+.gbar span:last-child{display:none}
+@media (min-width:701px){
+  .play .phone,.stock-market .play .phone{max-width:none;border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 80px rgba(37,224,101,.07)}
+  .play .phone .screen,.stock-market .play .phone .screen{aspect-ratio:auto;height:clamp(620px,calc(100vh - 150px),720px);border-radius:0 0 22px 22px}
+  .play .gbar{height:48px;padding:0 20px;gap:12px;font-size:14px}
+  .gbar span:last-child{display:inline;margin-left:auto}
+  .play .phone .poster img{object-position:top center}
+}
+@media (min-width:981px){
+  .play{grid-template-columns:1fr;gap:44px}
+  .play>div:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(40px,6vw,90px);align-items:start}
+  .play>div:first-child>.sec-head{grid-column:1;grid-row:1/span 6}
+  .play>div:first-child>:not(.sec-head){grid-column:2}
+  .play .play-points{margin-top:6px}
+}
+/* round 14: FAQ alone, centred, on both course pages */
+.stock-market .faq-wrap{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+/* round 14: lighter stock scene: blur switches once with a transition instead of repainting every scroll frame */
+.sx-dash,.sx-sec.far .sx-dash{filter:none;transition:opacity .4s,filter .8s ease;will-change:transform}
+.sx-dash.soft,.sx-sec.far .sx-dash.soft{filter:blur(10px)}
+.sx-phone{filter:none;transition:opacity .5s,filter .6s ease;will-change:transform}
+.sx-phone.soft{filter:blur(8px)}
+.sx-end,.sx-cam{will-change:transform}
+@media (max-width:900px){ .sx-dash.soft,.sx-sec.far .sx-dash.soft{filter:blur(6px)} .sx-dash{box-shadow:0 24px 60px rgba(0,0,0,.85)} }
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1635,9 +1667,10 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       </div>
     </div>
     <div class="phone" data-r>
+      <div class="gbar" aria-hidden="true"><i></i><b>The Idli Index</b><span>Module 3 · Inflation and time value</span><span>Free to play · scores in points</span></div>
       <div class="screen">
         <button type="button" class="poster" data-game="play/idli-index/index.html?mode=play&amp;chrome=none&amp;theme=dark&amp;sound=0" data-title="The Idli Index, the Module 3 game from Personal Finance Mastery" aria-label="Play The Idli Index, the Module 3 game">
-          <img src="assets/game-poster.webp" alt="" width="390" height="760" loading="lazy">
+          <picture><source media="(min-width:701px)" srcset="assets/game-poster-wide.webp"><img src="assets/game-poster.webp" alt="" width="390" height="760" loading="lazy"></picture>
         </button>
       </div>
       <span class="loading">Loading the game…</span>
@@ -1870,36 +1903,37 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       var cw = scam.offsetWidth / 2, ch = scam.offsetHeight / 2, dl = sdash.offsetLeft, dt = sdash.offsetTop;
       panels.forEach(function(el){ var x = dl + el.offsetLeft + el.offsetWidth / 2, y = dt + el.offsetTop + el.offsetHeight / 2; el.style.setProperty('--gx', (cw - x).toFixed(0) + 'px'); el.style.setProperty('--gy', (ch - y).toFixed(0) + 'px'); });
     };
-    sfit(); addEventListener('resize', sfit); addEventListener('load', sfit);
+    sfit(); addEventListener('resize', function(){ sfit(); slast = -1; }); addEventListener('load', sfit);
+    var slast = -1, ssv = function(el, k, v){ var c = el._sv || (el._sv = {}); if(c[k] !== v){ c[k] = v; el.style.setProperty(k, v); } };
     sxUpdate = function(){
       var p = pgOf(sx), mob = innerWidth <= 900;
+      if(Math.abs(p - slast) < .0015 && p > 0 && p < 1) return; slast = p;
       panels.forEach(function(el, i){ el.classList.toggle('in', p >= .02 + i * .05); el.classList.toggle('shake', p < .3); });
       /* the dashboard slowly blurs out and sinks back */
       var back = clamp((p - .26) / .2), be = back * back * (3 - 2 * back);
-      sdash.style.setProperty('--dz', (-700 * be).toFixed(0) + 'px');
-      sdash.style.setProperty('--dop', (1 - .82 * be).toFixed(3));
-      sdash.style.setProperty('--db', (12 * be).toFixed(1) + 'px');
-      sdash.style.setProperty('--dtx', (6 * (1 - be) + 4).toFixed(2) + 'deg');
-      sdash.style.setProperty('--dty', ((mob ? 0 : -8) * (1 - be)).toFixed(2) + 'deg');
+      ssv(sdash, '--dz', (-700 * be).toFixed(0) + 'px');
+      ssv(sdash, '--dop', (1 - .82 * be).toFixed(3));
+      sdash.classList.toggle('soft', be > .45);
+      ssv(sdash, '--dtx', (6 * (1 - be) + 4).toFixed(2) + 'deg');
+      ssv(sdash, '--dty', ((mob ? 0 : -8) * (1 - be)).toFixed(2) + 'deg');
       /* the phone comes in from the camera side: big and close, then settles in front of the blurred dashboard */
       var arr = clamp((p - .4) / .12), ae = 1 - Math.pow(1 - arr, 3), leave = clamp((p - .8) / .08), le = leave * leave * (3 - 2 * leave);
-      sphone.style.setProperty('--pop', (clamp(arr * 2.2) * (1 - .7 * le)).toFixed(3));
-      sphone.style.setProperty('--pz', (1250 * (1 - ae) - 900 * le).toFixed(0) + 'px');
-      sphone.style.setProperty('--ps', '1');
-      sphone.style.setProperty('--pb', (10 * le).toFixed(1) + 'px');
-      scam.style.setProperty('--cz', '0px');
+      ssv(sphone, '--pop', (clamp(arr * 2.2) * (1 - .7 * le)).toFixed(3));
+      ssv(sphone, '--pz', (1250 * (1 - ae) - 900 * le).toFixed(0) + 'px');
+      ssv(sphone, '--ps', '1');
+      sphone.classList.toggle('soft', le > .35);
+      ssv(scam, '--cz', '0px');
       ORDER.forEach(function(pi, k){ var on = p >= .53 + k * .045; panels[pi].classList.toggle('gone', on); rows[k].classList.toggle('on', on); });
       verdict.classList.toggle('on', p >= .76);
       /* the course line arrives in front */
       var ein = clamp((p - .82) / .08), ee = 1 - Math.pow(1 - ein, 3);
-      send.style.setProperty('--ez', (-1600 + 1600 * ee).toFixed(0) + 'px');
-      send.style.setProperty('--eo', ee.toFixed(3));
+      ssv(send, '--ez', (-1600 + 1600 * ee).toFixed(0) + 'px');
+      ssv(send, '--eo', ee.toFixed(3));
       send.classList.toggle('on', ee > .6 && p < .985);
       shead.classList.toggle('gone', p >= .26);
       shint.classList.toggle('gone', p >= .82);
-      sbar.style.width = (clamp(p / .82) * 100).toFixed(1) + '%';
-      scam.style.opacity = (1 - clamp((p - .96) / .04)).toFixed(3);
-      send.style.opacity = '';
+      ssv(sbar, 'width', (clamp(p / .82) * 100).toFixed(1) + '%');
+      ssv(scam, 'opacity', (1 - clamp((p - .96) / .04)).toFixed(3));
     };
   }
 
@@ -2048,7 +2082,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     if(pill && hero && buy){
       var b = buy.getBoundingClientRect();
       var gate = hero; var on = gate.getBoundingClientRect().bottom < 80 && !(b.top < innerHeight * .9 && b.bottom > 0) && modal.hidden;
-      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; })); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; }) || (function(){ var g = $('.play .phone'); if(!g) return false; var gr = g.getBoundingClientRect(); return gr.top < innerHeight - 30 && gr.bottom > innerHeight - 130; })()); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
       $$('a,button', pill).forEach(function(el){ el.tabIndex = on ? 0 : -1; });
     }
     lmUpdate(); phUpdate(); treeUpdate(); cvUpdate(); sxUpdate(); chUpdate();
@@ -2133,7 +2167,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 
   /* ---------- the real module game: loads by itself near view, drawn at true phone width and scaled into the frame ---------- */
   var GW = 390;
-  function fitGame(scr){ var f = $('iframe', scr); if(!f) return; var k = scr.clientWidth / GW; f.style.width = GW + 'px'; f.style.height = (scr.clientHeight / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')'; }
+  function fitGame(scr){ var f = $('iframe', scr); if(!f) return; if(innerWidth > 700){ f.style.width = '100%'; f.style.height = '100%'; f.style.transform = 'none'; return; } var k = scr.clientWidth / GW; f.style.width = GW + 'px'; f.style.height = (scr.clientHeight / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')'; }
   function loadGame(b, focus){
     if(b.dataset.loaded) return; b.dataset.loaded = 1;
     var phone = b.closest('.phone'), scr = $('.screen', phone);

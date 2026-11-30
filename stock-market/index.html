@@ -6,12 +6,12 @@
 <script>document.documentElement.classList.add('js');</script>
 <script>/* local preview only: file:// blocks self-hosted fonts, so borrow Google Fonts */if(location.protocol==='file:'){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Anek+Tamil:wght@500;700&display=swap';document.head.appendChild(l);}</script>
 <title>A to Z of the Stock Market · Stonkzz School</title>
-<meta name="description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple Tamil. 15 modules, 81 lessons, lifetime access. ₹4,999.">
+<meta name="description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple Tamil. 15 modules, 81 lessons, lifetime access.">
 <meta name="theme-color" content="#070708">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stonkzz School">
 <meta property="og:title" content="A to Z of the Stock Market · Stonkzz School">
-<meta property="og:description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple Tamil. 15 modules, 81 lessons, lifetime access. ₹4,999.">
+<meta property="og:description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple Tamil. 15 modules, 81 lessons, lifetime access.">
 <meta property="og:image" content="assets/hero.webp">
 <!-- TODO before launch: absolute og:image, og:url and canonical on the live domain -->
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
@@ -1386,6 +1386,38 @@ html:not(.js) .pcard{opacity:1;transform:none}
 /* FAQ on its own, centred, now the price card is gone */
 .personal-finance .faq-wrap{grid-template-columns:1fr;max-width:820px;margin:0 auto}
 
+
+/* round 14: games play full size on desktop; phone frame only on mobile */
+.play .phone,.stock-market .play .phone{width:100%;max-width:440px;aspect-ratio:auto;padding:0;border-radius:20px;background:#0b0d0c;border:1px solid var(--edge);box-shadow:0 30px 70px rgba(0,0,0,.8)}
+.play .phone:before,.play .phone:after,.play .phone .screen:before,.stock-market .play .phone .screen:before{display:none}
+.play .phone .screen,.stock-market .play .phone .screen{height:auto;aspect-ratio:390/760;border-radius:0 0 20px 20px;background:#0b0d0c}
+.play .gbar{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.gbar i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.gbar b{color:var(--paper);font-weight:600}
+.gbar span:last-child{display:none}
+@media (min-width:701px){
+  .play .phone,.stock-market .play .phone{max-width:none;border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 80px rgba(37,224,101,.07)}
+  .play .phone .screen,.stock-market .play .phone .screen{aspect-ratio:auto;height:clamp(620px,calc(100vh - 150px),720px);border-radius:0 0 22px 22px}
+  .play .gbar{height:48px;padding:0 20px;gap:12px;font-size:14px}
+  .gbar span:last-child{display:inline;margin-left:auto}
+  .play .phone .poster img{object-position:top center}
+}
+@media (min-width:981px){
+  .play{grid-template-columns:1fr;gap:44px}
+  .play>div:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(40px,6vw,90px);align-items:start}
+  .play>div:first-child>.sec-head{grid-column:1;grid-row:1/span 6}
+  .play>div:first-child>:not(.sec-head){grid-column:2}
+  .play .play-points{margin-top:6px}
+}
+/* round 14: FAQ alone, centred, on both course pages */
+.stock-market .faq-wrap{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+/* round 14: lighter stock scene: blur switches once with a transition instead of repainting every scroll frame */
+.sx-dash,.sx-sec.far .sx-dash{filter:none;transition:opacity .4s,filter .8s ease;will-change:transform}
+.sx-dash.soft,.sx-sec.far .sx-dash.soft{filter:blur(10px)}
+.sx-phone{filter:none;transition:opacity .5s,filter .6s ease;will-change:transform}
+.sx-phone.soft{filter:blur(8px)}
+.sx-end,.sx-cam{will-change:transform}
+@media (max-width:900px){ .sx-dash.soft,.sx-sec.far .sx-dash.soft{filter:blur(6px)} .sx-dash{box-shadow:0 24px 60px rgba(0,0,0,.85)} }
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1433,7 +1465,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       <a class="hide-md" href="#syllabus">Syllabus</a>
       <a class="hide-md" href="#play">Try a lesson</a>
       <a href="#faq">FAQs</a>
-      <a class="btn btn-green btn-sm" href="#enroll" data-enroll>Enroll now</a>
+      <a class="btn btn-green btn-sm" href="#enroll">Start learning</a>
     </nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -1449,7 +1481,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       <div class="hx-copy">
         <p class="lead" data-r>How the market works, how to study a business, how to read a chart and how to manage risk. Taught in simple Tamil, step by step.</p>
         <div class="hero-ctas" data-r>
-          <a class="btn btn-green" href="#enroll" data-enroll>Enroll now · ₹4,999 <span class="arw">→</span></a>
+          <a class="btn btn-green" href="#enroll">Start learning <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="#syllabus">See the syllabus</a>
         </div>
         <p class="hx-facts" data-r>15 modules · 81 lessons · Simple Tamil · Lifetime access</p>
@@ -1513,7 +1545,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       </div>
       <div class="sx-end">
         <h2><span class="silver">Same market. Now you have a process.</span> <span class="pay">That's what the course builds.</span></h2>
-        <a class="btn btn-green" href="#enroll" data-enroll>Build yours · ₹4,999 <span class="arw">→</span></a>
+        <a class="btn btn-green" href="#enroll">Build your process <span class="arw">→</span></a>
       </div>
     </div>
   </div>
@@ -1556,16 +1588,15 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <div class="sph-mid"><p class="hand">What you'll cover</p><b>5 stages · 15 modules</b></div>
         <div class="orbs" aria-hidden="true"><span class="orb" data-k="0"><b>01</b>Market foundations</span><span class="orb" data-k="1"><b>02</b>Fundamental analysis</span><span class="orb" data-k="2"><b>03</b>Technical analysis</span><span class="orb" data-k="3"><b>04</b>Price action and risk</span><span class="orb" data-k="4"><b>05</b>Psychology and your system</span><span class="orb" data-k="5"><b>+</b>Real walkthroughs</span></div>
       </div>
-      <p class="sph-tip">Drag to spin</p>
-    </div>
+          </div>
     <p class="acc-tip" data-r>Tap any stage to see what's inside ↓</p>
-    <div class="stages-acc" data-r><details class="stg" open><summary><span class="sn">01</span><span class="st">Market foundations</span><span class="sm">Modules 0–3</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Shares, IPOs, NSE and BSE, NIFTY and Sensex, order types, demat setup, charges.</p><p class="out">Know the tools and language of Indian markets</p></div></details><details class="stg"><summary><span class="sn">02</span><span class="st">Fundamental analysis</span><span class="sm">Modules 4–6</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Business models, moats, SWOT and promoters. Annual reports, ratios and intrinsic value.</p><p class="out">Run a structured stock evaluation checklist</p></div></details><details class="stg"><summary><span class="sn">03</span><span class="st">Technical analysis</span><span class="sm">Modules 7–10</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Timeframes, trends, support and resistance, candlesticks, patterns, RSI and MACD.</p><p class="out">Spot and explain patterns on practice charts</p></div></details><details class="stg"><summary><span class="sn">04</span><span class="st">Price action and risk</span><span class="sm">Modules 11–12</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Market structure, breakouts and fake-outs, position sizing, the 1% rule, stop-loss.</p><p class="out">Size a trade so one loss can't sink you</p></div></details><details class="stg"><summary><span class="sn">05</span><span class="st">Psychology and your system</span><span class="sm">Modules 13–14</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Fear, greed, revenge trading. Checklists, journals, backtesting and paper trading.</p><p class="out">A written, testable process instead of tips</p></div></details><details class="stg bonus"><summary><span class="sn">+</span><span class="st">Bonus: real walkthroughs</span><span class="sm">4 lessons</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>A full fundamental analysis of a real Indian stock, a technical walkthrough from a blank chart, combining both, and an honest look at one trade that worked and one that failed.</p></div></details></div>
+    <div class="stages-acc" data-r><details name="stages" class="stg" open><summary><span class="sn">01</span><span class="st">Market foundations</span><span class="sm">Modules 0–3</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Shares, IPOs, NSE and BSE, NIFTY and Sensex, order types, demat setup, charges.</p><p class="out">Know the tools and language of Indian markets</p></div></details><details name="stages" class="stg"><summary><span class="sn">02</span><span class="st">Fundamental analysis</span><span class="sm">Modules 4–6</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Business models, moats, SWOT and promoters. Annual reports, ratios and intrinsic value.</p><p class="out">Run a structured stock evaluation checklist</p></div></details><details name="stages" class="stg"><summary><span class="sn">03</span><span class="st">Technical analysis</span><span class="sm">Modules 7–10</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Timeframes, trends, support and resistance, candlesticks, patterns, RSI and MACD.</p><p class="out">Spot and explain patterns on practice charts</p></div></details><details name="stages" class="stg"><summary><span class="sn">04</span><span class="st">Price action and risk</span><span class="sm">Modules 11–12</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Market structure, breakouts and fake-outs, position sizing, the 1% rule, stop-loss.</p><p class="out">Size a trade so one loss can't sink you</p></div></details><details name="stages" class="stg"><summary><span class="sn">05</span><span class="st">Psychology and your system</span><span class="sm">Modules 13–14</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Fear, greed, revenge trading. Checklists, journals, backtesting and paper trading.</p><p class="out">A written, testable process instead of tips</p></div></details><details name="stages" class="stg bonus"><summary><span class="sn">+</span><span class="st">Bonus: real walkthroughs</span><span class="sm">4 lessons</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>A full fundamental analysis of a real Indian stock, a technical walkthrough from a blank chart, combining both, and an honest look at one trade that worked and one that failed.</p></div></details></div>
     <h2 class="fit-h" data-r><span class="silver">Is this course</span> <span class="pay">for you?</span></h2>
     <div class="fit" data-r>
       <div class="fit-y"><h3>A good fit if you…</h3><ul><li>have your money basics sorted and want to learn the market properly</li><li>opened a demat account but can't explain your own trades</li><li>want both business analysis and chart reading, not just one</li><li>are ready to study risk and psychology, not only patterns</li></ul></div>
       <div class="fit-n"><h3>Probably not if you…</h3><ul><li>want stock calls, tips or trading signals</li><li>expect a fixed income or guaranteed returns</li><li>are starting from zero with money; begin with budgeting and savings first</li></ul></div>
     </div>
-    <div class="c-cta" data-r><a class="btn btn-green" href="#enroll" data-enroll>Enroll now · ₹4,999 <span class="arw">→</span></a></div>
+    <div class="c-cta" data-r><a class="btn btn-green" href="#enroll">Start evaluating <span class="arw">→</span></a></div>
   </div>
 </section>
 
@@ -1586,16 +1617,17 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <img src="assets/m1.webp" alt="Wedge from Triangle medal" width="76" height="76"><img src="assets/m2.webp" alt="Trend Reader medal" width="76" height="76"><img src="assets/m3.webp" alt="Survivor medal" width="76" height="76">
         <span>A medal for every game you ace.</span>
       </div>
-      <a class="btn btn-green" href="#enroll" data-enroll data-r style="margin-top:26px">Unlock all 15 modules · ₹4,999 <span class="arw">→</span></a>
+      <a class="btn btn-green" href="#enroll" data-r style="margin-top:26px">Unlock all 15 modules <span class="arw">→</span></a>
       <div class="after-play" role="status">
         <p>That's one module of fifteen. The rest are waiting.</p>
-        <a class="btn btn-green btn-sm" href="#enroll" data-enroll>Enroll now <span class="arw">→</span></a>
+        <a class="btn btn-green btn-sm" href="#enroll">Keep learning <span class="arw">→</span></a>
       </div>
     </div>
     <div class="phone" data-r>
+      <div class="gbar" aria-hidden="true"><i></i><b>Pattern Spotter</b><span>Module 9 · Chart patterns</span><span>Free to play · scores in points</span></div>
       <div class="screen">
         <button type="button" class="poster" data-game="play/pattern-spotter/index.html?mode=play&amp;chrome=none&amp;theme=dark&amp;sound=0" data-title="Pattern Spotter, the Module 9 game from A to Z of the Stock Market" aria-label="Play Pattern Spotter, the Module 9 game">
-          <img src="assets/game-poster.webp" alt="" width="390" height="760" loading="lazy">
+          <picture><source media="(min-width:701px)" srcset="assets/game-poster-wide.webp"><img src="assets/game-poster.webp" alt="" width="390" height="760" loading="lazy"></picture>
         </button>
       </div>
       <span class="loading">Loading the game…</span>
@@ -1613,7 +1645,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <p class="role">Founder, Stonkzz and Stonkzz School · NISM-certified Research Analyst (Series XV)</p>
         <p class="lead">Prasanna explains markets in plain Tamil, with Indian examples and the trade-offs left in. He doesn't give tips or calls, and he doesn't promise returns. He teaches the reasoning, in the right order, so the decision stays yours.</p>
         <div class="m-ctas">
-          <a class="btn btn-green" href="#enroll" data-enroll>Learn with Prasanna · ₹4,999 <span class="arw">→</span></a>
+          <a class="btn btn-green" href="#enroll">Learn with Prasanna <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch Stonkzz on YouTube ↗</a>
         </div>
       </div>
@@ -1676,7 +1708,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   </div>
 </section>
 
-<!-- 8 · FAQ + last call -->
+<!-- 8 · FAQ -->
 <section class="sec" id="faq-sec">
   <div class="wrap faq-wrap">
     <div id="faq">
@@ -1687,15 +1719,9 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <details id="faq-demat"><summary>Do I need a demat account?</summary><div class="a">No. Nothing in the course needs a live account or real money; the practice exercises and paper-trading lessons work without one. Module 2 walks you through opening an account when you're ready.<br><br><span style="font-size:13px;color:var(--muted2)">Disclosure: Stonkzz School is associated with Zerodha as an Authorised Person. The course explains how to compare brokers objectively; you're free to use any broker you choose.</span></div></details>
         <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 14 module games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
         <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Straight after you pay. Log in to the app with the same phone number and start. Access is lifetime, and updates are included.</div></details>
-        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">₹4,999 for the full course with lifetime access. Refunds follow our <a href="#" data-todo="refund">7-day refund policy</a>.</div></details>
+        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">It's one price for the full course with lifetime access. You'll find it, and everything included, in the <a href="#enroll" style="color:var(--green);font-weight:600">enrollment section</a>. Refunds follow our <a href="#" data-todo="refund">7-day refund policy</a>.</div></details>
       </div>
       <p class="faq-more" data-r>Still have a question? Write to <a href="mailto:thestonkzz@gmail.com?subject=Question%20about%20A%20to%20Z%20of%20the%20Stock%20Market">thestonkzz@gmail.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
-    </div>
-    <div class="last-call glass" data-r>
-      <h3><span class="silver">Stop guessing.</span> <span class="pay">Start evaluating.</span></h3>
-      <div class="price">₹4,999</div>
-      <p>15 modules · 81 lessons · lifetime access</p>
-      <a class="btn btn-green" style="width:100%" href="#enroll" data-enroll>Enroll now <span class="arw">→</span></a>
     </div>
   </div>
 </section>
@@ -1720,8 +1746,8 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 </footer>
 
 <div class="pill" aria-hidden="true">
-  <div><small>A to Z of the Stock Market</small><strong>₹4,999 · Lifetime access</strong></div>
-  <a class="btn btn-green" href="#enroll" data-enroll tabindex="-1">Enroll now <span class="arw">→</span></a>
+  <div><small>Stonkzz School</small><strong>A to Z of the Stock Market</strong></div>
+  <a class="btn btn-green" href="#enroll" tabindex="-1">Start learning <span class="arw">→</span></a>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Dialog"><div class="modal-box" id="modal-box"></div></div>
@@ -1845,36 +1871,37 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       var cw = scam.offsetWidth / 2, ch = scam.offsetHeight / 2, dl = sdash.offsetLeft, dt = sdash.offsetTop;
       panels.forEach(function(el){ var x = dl + el.offsetLeft + el.offsetWidth / 2, y = dt + el.offsetTop + el.offsetHeight / 2; el.style.setProperty('--gx', (cw - x).toFixed(0) + 'px'); el.style.setProperty('--gy', (ch - y).toFixed(0) + 'px'); });
     };
-    sfit(); addEventListener('resize', sfit); addEventListener('load', sfit);
+    sfit(); addEventListener('resize', function(){ sfit(); slast = -1; }); addEventListener('load', sfit);
+    var slast = -1, ssv = function(el, k, v){ var c = el._sv || (el._sv = {}); if(c[k] !== v){ c[k] = v; el.style.setProperty(k, v); } };
     sxUpdate = function(){
       var p = pgOf(sx), mob = innerWidth <= 900;
+      if(Math.abs(p - slast) < .0015 && p > 0 && p < 1) return; slast = p;
       panels.forEach(function(el, i){ el.classList.toggle('in', p >= .02 + i * .05); el.classList.toggle('shake', p < .3); });
       /* the dashboard slowly blurs out and sinks back */
       var back = clamp((p - .26) / .2), be = back * back * (3 - 2 * back);
-      sdash.style.setProperty('--dz', (-700 * be).toFixed(0) + 'px');
-      sdash.style.setProperty('--dop', (1 - .82 * be).toFixed(3));
-      sdash.style.setProperty('--db', (12 * be).toFixed(1) + 'px');
-      sdash.style.setProperty('--dtx', (6 * (1 - be) + 4).toFixed(2) + 'deg');
-      sdash.style.setProperty('--dty', ((mob ? 0 : -8) * (1 - be)).toFixed(2) + 'deg');
+      ssv(sdash, '--dz', (-700 * be).toFixed(0) + 'px');
+      ssv(sdash, '--dop', (1 - .82 * be).toFixed(3));
+      sdash.classList.toggle('soft', be > .45);
+      ssv(sdash, '--dtx', (6 * (1 - be) + 4).toFixed(2) + 'deg');
+      ssv(sdash, '--dty', ((mob ? 0 : -8) * (1 - be)).toFixed(2) + 'deg');
       /* the phone comes in from the camera side: big and close, then settles in front of the blurred dashboard */
       var arr = clamp((p - .4) / .12), ae = 1 - Math.pow(1 - arr, 3), leave = clamp((p - .8) / .08), le = leave * leave * (3 - 2 * leave);
-      sphone.style.setProperty('--pop', (clamp(arr * 2.2) * (1 - .7 * le)).toFixed(3));
-      sphone.style.setProperty('--pz', (1250 * (1 - ae) - 900 * le).toFixed(0) + 'px');
-      sphone.style.setProperty('--ps', '1');
-      sphone.style.setProperty('--pb', (10 * le).toFixed(1) + 'px');
-      scam.style.setProperty('--cz', '0px');
+      ssv(sphone, '--pop', (clamp(arr * 2.2) * (1 - .7 * le)).toFixed(3));
+      ssv(sphone, '--pz', (1250 * (1 - ae) - 900 * le).toFixed(0) + 'px');
+      ssv(sphone, '--ps', '1');
+      sphone.classList.toggle('soft', le > .35);
+      ssv(scam, '--cz', '0px');
       ORDER.forEach(function(pi, k){ var on = p >= .53 + k * .045; panels[pi].classList.toggle('gone', on); rows[k].classList.toggle('on', on); });
       verdict.classList.toggle('on', p >= .76);
       /* the course line arrives in front */
       var ein = clamp((p - .82) / .08), ee = 1 - Math.pow(1 - ein, 3);
-      send.style.setProperty('--ez', (-1600 + 1600 * ee).toFixed(0) + 'px');
-      send.style.setProperty('--eo', ee.toFixed(3));
+      ssv(send, '--ez', (-1600 + 1600 * ee).toFixed(0) + 'px');
+      ssv(send, '--eo', ee.toFixed(3));
       send.classList.toggle('on', ee > .6 && p < .985);
       shead.classList.toggle('gone', p >= .26);
       shint.classList.toggle('gone', p >= .82);
-      sbar.style.width = (clamp(p / .82) * 100).toFixed(1) + '%';
-      scam.style.opacity = (1 - clamp((p - .96) / .04)).toFixed(3);
-      send.style.opacity = '';
+      ssv(sbar, 'width', (clamp(p / .82) * 100).toFixed(1) + '%');
+      ssv(scam, 'opacity', (1 - clamp((p - .96) / .04)).toFixed(3));
     };
   }
 
@@ -2023,7 +2050,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     if(pill && hero && buy){
       var b = buy.getBoundingClientRect();
       var gate = hero; var on = gate.getBoundingClientRect().bottom < 80 && !(b.top < innerHeight * .9 && b.bottom > 0) && modal.hidden;
-      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; })); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; }) || (function(){ var g = $('.play .phone'); if(!g) return false; var gr = g.getBoundingClientRect(); return gr.top < innerHeight - 30 && gr.bottom > innerHeight - 130; })()); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
       $$('a,button', pill).forEach(function(el){ el.tabIndex = on ? 0 : -1; });
     }
     lmUpdate(); phUpdate(); treeUpdate(); cvUpdate(); sxUpdate(); chUpdate();
@@ -2108,7 +2135,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 
   /* ---------- the real module game: loads by itself near view, drawn at true phone width and scaled into the frame ---------- */
   var GW = 390;
-  function fitGame(scr){ var f = $('iframe', scr); if(!f) return; var k = scr.clientWidth / GW; f.style.width = GW + 'px'; f.style.height = (scr.clientHeight / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')'; }
+  function fitGame(scr){ var f = $('iframe', scr); if(!f) return; if(innerWidth > 700){ f.style.width = '100%'; f.style.height = '100%'; f.style.transform = 'none'; return; } var k = scr.clientWidth / GW; f.style.width = GW + 'px'; f.style.height = (scr.clientHeight / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(4) + ')'; }
   function loadGame(b, focus){
     if(b.dataset.loaded) return; b.dataset.loaded = 1;
     var phone = b.closest('.phone'), scr = $('.screen', phone);
