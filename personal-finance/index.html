@@ -1433,6 +1433,22 @@ html:not(.js) .pcard{opacity:1;transform:none}
   .pill .btn{flex:none;padding:0 16px;font-size:14px}
 }
 @media (max-width:350px){.pfj .stop{padding:18px 14px}.split{gap:3px}.split span{min-width:0;padding-left:6px;padding-right:6px}.split b{font-size:13px}}
+/* round 16: first section = text left, video right. data-shape="wide" (16:9) or "tall" (9:16) on .hx-vid picks the frame */
+.hero-v .hx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero-v h1{max-width:none;font-size:clamp(26px,3.5vw,40px);margin:0 0 20px}
+.hero-v h1 span{display:block;white-space:nowrap}
+.hero-v .wrap{width:100%}
+.hero-v .lead{max-width:44ch;font-size:clamp(16px,1.25vw,18px);margin:0 0 28px}
+.hero-v .hx-vid{aspect-ratio:16/9;width:100%}
+.hero-v .hx-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.hero-v .hx-vid[data-shape="tall"]{aspect-ratio:9/16;width:auto;height:min(72vh,640px);justify-self:center}
+.hero-v:has(.hx-vid[data-shape="tall"]) .hx-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+@media (max-width:900px){
+  .hero-v .hx-grid{grid-template-columns:1fr}
+  .hero-v h1{font-size:clamp(20px,7vw,40px)}
+  .hero-v .hx-vid[data-shape="tall"]{height:auto;width:min(300px,78vw)}
+  .hero-v:has(.hx-vid[data-shape="tall"]) .hx-grid{grid-template-columns:1fr}
+}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1489,11 +1505,11 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 <main id="top">
 
 <!-- 1 · HERO: the promise, the price, the trailer -->
-<section class="hero hero-x hero-s" id="hero">
+<section class="hero hero-x hero-v" id="hero">
   <div class="wrap">
-    <h1 data-r><span class="silver">From your first salary</span> <span class="pay">to your first financial plan.</span></h1>
     <div class="hx-grid">
     <div class="hx-copy">
+        <h1 data-r><span class="silver">From your first salary</span> <span class="pay">to your first financial plan.</span></h1>
       <p class="lead" data-r>Budgeting, insurance, tax, credit and investing, taught in simple Tamil and in the order your life needs them.</p>
       <div class="hero-ctas" data-r>
         <a class="btn btn-green" href="#enroll">Start learning <span class="arw">→</span></a>
@@ -1501,7 +1517,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       </div>
       <p class="hx-facts" data-r>14 modules · 76 lessons · Simple Tamil · Lifetime access</p>
     </div>
-    <div class="hx-vid" data-r>
+    <div class="hx-vid" data-shape="wide" data-r>
       <video data-trailer data-seg="4,6.6" src="assets/mentor.mp4#t=4" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="Personal Finance Mastery trailer"></video>
       <button type="button" class="hx-sound" data-unmute aria-label="Turn sound on">Tap for sound</button>
       <span class="tbd hx-tbd">TRAILER PENDING · lesson clip shown</span>
