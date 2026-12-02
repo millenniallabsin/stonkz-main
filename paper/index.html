@@ -81,7 +81,7 @@ a{color:inherit}
 .link{font-size:1.05rem;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* pages + folds */
-.page{position:relative;background:var(--paper);transform-origin:50% 0}
+.page{position:relative;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .page + .page{border-top:1.5px solid var(--ink)}
 .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 35%,rgba(0,0,0,0) 70%,rgba(255,255,255,.35));opacity:var(--c,0);z-index:6}
 .folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 10px;border-bottom:1px solid var(--rule);font:500 .78rem var(--mono);color:var(--ink-3);letter-spacing:.03em}
@@ -409,15 +409,27 @@ function intro(){
   return true;
 }
 
-/* folds: each new page unfolds from the crease as it comes up */
-const pages=$$('.page').slice(1);
-function folds(ok){pages.forEach(pg=>{
-  if(!ok||reduce){pg.style.transform='';pg.style.setProperty('--c',0);return;}
-  const t=pg.getBoundingClientRect().top,p=cl((innerHeight-t)/(innerHeight*.8)),e=p*p*(3-2*p);
-  if(e>=1||t>innerHeight){pg.style.transform='';pg.style.transformOrigin='';pg.style.setProperty('--c',0);return;}
-  pg.style.transformOrigin=`0 ${Math.round(innerHeight*.5-t)}px`;
-  pg.style.transform=`perspective(${innerWidth<700?1200:2000}px) rotateY(${(1-e)*-(innerWidth<700?60:84)}deg)`;pg.style.setProperty('--c',(1-e).toFixed(3));
-});}
+/* page turn: when a page is finished, its last screen holds still and turns over to the left,
+   revealing the next page already lying underneath. Then reading carries on. */
+const pages=$$('.page');
+function folds(ok){
+  const vh=innerHeight,st=sheet.getBoundingClientRect().top+scrollY,mob=innerWidth<700;
+  pages.forEach(pg=>{pg.style.transform='';pg.style.clipPath='';pg.style.zIndex='';pg.style.opacity='';pg.style.transformOrigin='';pg.style.setProperty('--c',0);});
+  if(!ok||reduce)return;
+  for(let i=0;i<pages.length-1;i++){
+    const A=pages[i],B=pages[i+1],h=A.offsetHeight,d=scrollY-(st+A.offsetTop+h-vh);
+    if(d<=0||d>=vh)continue;
+    const p=d/vh,e=p*p*(3-2*p);
+    A.style.zIndex=3;B.style.zIndex=1;
+    A.style.transformOrigin=`0px ${h-vh/2}px`;
+    A.style.clipPath=`inset(${h-vh}px 0 0 0)`;
+    A.style.transform=`translateY(${d}px) perspective(${mob?1100:1800}px) rotateY(${-e*(mob?110:118)}deg)`;
+    A.style.opacity=e>.82?(1-(e-.82)/.18).toFixed(3):'';
+    A.style.setProperty('--c',(e*.85).toFixed(3));
+    B.style.transform=`translateY(${d-vh}px)`;
+    B.style.setProperty('--c',((1-e)*.55).toFixed(3));
+  }
+}
 
 /* step cards arrive as one deck and fan out (desktop) */
 function stack(ok){$$('[data-stack]').forEach(row=>{const cs=[...row.children];
