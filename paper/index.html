@@ -110,7 +110,8 @@ a{color:inherit}
 .front img{width:min(66%,400px);box-shadow:0 26px 50px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.08)}
 @media(max-width:899px){.hero{grid-template-columns:1fr}.hero-r{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px}.front{min-height:0}}
 .ticker{background:var(--red);color:#F6F0E8;overflow:hidden;border-block:1.5px solid var(--ink)}
-.track{display:flex;gap:34px;width:max-content;padding:11px 0;animation:tick 55s linear infinite;font:500 .8rem var(--mono);letter-spacing:.05em;white-space:nowrap}
+.track{display:flex;width:max-content;padding:11px 0;animation:tick 55s linear infinite;font:500 .8rem var(--mono);letter-spacing:.05em;white-space:nowrap}
+.track span{padding-right:34px}
 .track span::before{content:"■";margin-right:34px;opacity:.6}
 /* the ticker gets its own layer so it never repaints the page */
 .track{will-change:transform}
@@ -486,6 +487,9 @@ function startTurn(i){
   const vh=innerHeight;
   tl.style.left=(sheet.offsetLeft+sheet.clientLeft)+'px';tl.style.width=sheet.clientWidth+'px';
   const ca=getSnap(i,true);ca.style.transform=`translateY(${vh-M.ph[i]}px)`;
+  /* keep the copied ticker in step with the real one */
+  const rt=$('#track'),an=rt&&rt.getAnimations?rt.getAnimations()[0]:null,ms=an?an.currentTime%55000:0;
+  [ca,getSnap(i+1,false)].forEach(c=>c.querySelectorAll('.track').forEach(t=>t.style.animationDelay=`-${ms}ms`));
   la.replaceChildren(ca);lb.replaceChildren(getSnap(i+1,false));
   /* line the paper texture up with the real sheet so it doesn't jump */
   la.style.backgroundPosition=`0 ${-(M.pt[i]+M.ph[i]-vh)}px`;lb.style.backgroundPosition=`0 ${-M.pt[i+1]}px`;
