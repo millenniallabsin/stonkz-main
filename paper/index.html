@@ -42,14 +42,12 @@ a{color:inherit}
 .wrap{position:relative;z-index:2}
 
 /* the sheet: lighter paper, texture, outer border */
-.sheet{position:relative;margin:var(--m);background:var(--paper);border:1.5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink)}
-.sheet.fx{position:fixed;top:var(--m);left:var(--m);right:var(--m);margin:0;transform-origin:50% 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink),0 40px 80px -30px rgba(0,0,0,.7)}
-.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.42;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E")}
+.sheet{position:relative;margin:var(--m);background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink)}
+.sheet.fx{will-change:transform;position:fixed;top:var(--m);left:var(--m);right:var(--m);margin:0;transform-origin:50% 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink),0 40px 80px -30px rgba(0,0,0,.7)}
 .in{padding-inline:var(--pad)}
 
 /* header: name + plain navigation, always visible */
-.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.top{position:sticky;top:0;z-index:40;background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px;border-bottom:1.5px solid var(--ink)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;gap:12px}
 .bar .loc{font-size:.95rem;color:var(--ink-2)}
 .mast{display:flex;align-items:center;gap:8px;text-decoration:none}
@@ -81,7 +79,8 @@ a{color:inherit}
 .link{font-size:1.05rem;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* pages + folds */
-.page{position:relative;background:var(--paper)}
+.page{position:relative}
+.sheet.fx > .page ~ .page{visibility:hidden}
 .page + .page{border-top:1.5px solid var(--ink)}
 .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 35%,rgba(0,0,0,0) 70%,rgba(255,255,255,.35));opacity:var(--c,0);z-index:6}
 .folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 10px;border-bottom:1px solid var(--rule);font:500 .78rem var(--mono);color:var(--ink-3);letter-spacing:.03em}
@@ -105,7 +104,7 @@ a{color:inherit}
 .proof b{font:800 1.5rem/1 var(--sub);letter-spacing:-.02em}
 .proof svg{width:22px;height:22px;color:var(--red);flex:none}
 .hero-r{border-left:1px solid var(--rule);padding-left:var(--gap);display:flex;flex-direction:column;gap:10px}
-.front{flex:1;background:var(--paper-2);display:flex;align-items:center;justify-content:center;padding:28px;min-height:420px}
+.front{flex:1;background:rgba(26,26,24,.05);display:flex;align-items:center;justify-content:center;padding:28px;min-height:420px}
 .front img{width:min(66%,400px);box-shadow:0 26px 50px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.08)}
 @media(max-width:899px){.hero{grid-template-columns:1fr}.hero-r{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px}.front{min-height:0}}
 .ticker{background:var(--red);color:#F6F0E8;overflow:hidden;border-block:1.5px solid var(--ink)}
@@ -117,7 +116,7 @@ a{color:inherit}
 .prob{display:grid;grid-template-columns:7fr 5fr;gap:var(--gap)}
 .prob .read p+p{margin-top:14px}
 @media(max-width:899px){.prob{grid-template-columns:1fr}}
-.box{border:1.5px solid var(--ink);background:var(--paper-2);padding:22px 24px}
+.box{border:1.5px solid var(--ink);background:rgba(26,26,24,.04);padding:22px 24px}
 .box table{width:100%;border-collapse:collapse;font-size:1rem}
 .box td{padding:8px 0;border-bottom:1px solid var(--soft)}
 .box td:last-child{text-align:right;font:500 .9rem var(--mono);white-space:nowrap}
@@ -127,7 +126,7 @@ a{color:inherit}
 .box .vs b{font:800 1.6rem var(--sub);color:var(--g)}
 .banner{overflow:hidden;margin-bottom:14px}
 .banner .fit{margin:0;font-weight:800;padding:0}
-.card{position:relative;background:var(--paper-2);border:2px solid var(--ink);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 30px -22px rgba(0,0,0,.5)}
+.card{position:relative;background:rgba(26,26,24,.04);border:2px solid var(--ink);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 30px -22px rgba(0,0,0,.5)}
 .card::after{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink);border-radius:7px;pointer-events:none}
 .card > *{position:relative;z-index:1}
 
@@ -210,15 +209,14 @@ a{color:inherit}
 .toast{position:fixed;left:50%;top:130px;transform:translate(-50%,-20px);opacity:0;z-index:90;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:.98rem;max-width:min(92vw,460px);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* crumpled paper (real texture image, soft-light so it both lifts and shades) */
-.sheet::after,.tl::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:url(assets/crumple.webp) 0 0/1000px 1000px;mix-blend-mode:soft-light;opacity:.6}
 /* header hides while reading down, comes back on scroll up or when the pointer goes to the top */
 .top{transition:transform .35s var(--ease)}
 .top.hide{transform:translateY(-110%)}
 /* page turn layer */
-.tl{position:fixed;top:0;z-index:35;overflow:hidden;display:none;background:var(--paper)}
+.tl{position:fixed;top:0;z-index:35;overflow:hidden;display:none;height:100vh;height:100lvh;background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px}
 .tl.on{display:block}
 .tl .pb,.tl .pa,.tl .sb,.tl .sa,.tl .fl{position:absolute;inset:0;overflow:hidden}
-.tl .pa,.tl .pb{background:var(--paper)}
+.tl .pa,.tl .pb{background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px}
 .tl .sb,.tl .sa,.tl .fl{pointer-events:none}
 .sheet.turning > .page{visibility:hidden}
 /* route map: 07:00 -> 08:00 -> 09:15, drawn in pencil */
@@ -408,142 +406,166 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <script>
 {
+/* Performance rule for this script: layout is measured once (load, width change, FAQ toggle).
+   The scroll handler only reads scrollY and writes styles, so the browser never has to re-layout mid-scroll. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sheet=$('#sheet'),wrap=$('#wrap'),table=$('#table'),hint=$('#hint');
-const cl=(v)=>Math.max(0,Math.min(1,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const sheet=$('#sheet'),wrap=$('#wrap'),table=$('#table'),hint=$('#hint'),topbar=$('.top');
+const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 $('#yr').textContent=new Date().getFullYear();
 $('#track').innerHTML+=$('#track').innerHTML;
 
-/* giant words fill their measure */
 function fitAll(){$$('[data-fit]').forEach(el=>{const w=el.parentElement.clientWidth*(el.parentElement.classList.contains('banner')?1:.96);el.style.fontSize='100px';el.style.fontSize=Math.min(w/el.scrollWidth*100,460)+'px';});}
 
-/* intro: the paper lies on the table; scrolling lifts it up and brings you inside */
-let D=0;
+/* ---------- cached layout ---------- */
+const pages=$$('.page'),links=$$('.nav a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const off=(el,stop)=>{let y=0;while(el&&el!==stop){y+=el.offsetTop;el=el.offsetParent;}return y;};
+let VW=innerWidth,D=0,M={st:0,sh:0,sw:0,pt:[],ph:[],sec:[]};
 function layout(){D=reduce?0:Math.round(innerHeight*.9);wrap.style.paddingTop=D+'px';if(!D){table.style.display='none';hint.style.display='none';}}
-function intro(){
+function measure(){
+  const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||10;
+  M.st=D+m;M.sh=sheet.offsetHeight;M.sw=sheet.offsetWidth;
+  M.pt=pages.map(p=>p.offsetTop);M.ph=pages.map(p=>p.offsetHeight);
+  M.sec=secs.map(s=>s?off(s,sheet):1e9);
+  if(RM)RM.top=off(RM.el,sheet);
+}
+
+/* ---------- intro: paper on the table, scroll lifts it in ---------- */
+let fxOn=false,lastT='';
+function intro(y){
   if(!D)return true;
-  const p=cl(scrollY/D),e=ease(p),mob=innerWidth<700;
-  table.style.opacity=1-e;hint.style.opacity=cl(1-p*4);
+  const p=cl(y/D),e=ease(p),mob=VW<700,t=(1-e).toFixed(3);
+  if(t!==lastT){table.style.opacity=t;hint.style.opacity=cl(1-p*4);lastT=t;}
   if(p<1){
-    if(!sheet.classList.contains('fx')){sheet.classList.add('fx');}
-    wrap.style.height=(D+sheet.offsetHeight+20)+'px';
-    const s0=mob?.74:.46,sc=s0+(1-s0)*e,W=sheet.offsetWidth,vis=W*(mob?1.45:1.28)+e*innerHeight*1.4;
-    sheet.style.transform=`translateY(${(1-e)*(mob?13:11)}vh) perspective(1800px) rotateX(${(1-e)*(mob?8:26)}deg) rotate(${(1-e)*-3}deg) scale(${sc})`;
-    sheet.style.clipPath=`inset(0 0 ${Math.max(0,sheet.offsetHeight-vis)}px 0)`;
+    if(!fxOn){fxOn=true;wrap.style.height=(D+M.sh+40)+'px';sheet.classList.add('fx');}
+    const s0=mob?.74:.46,sc=s0+(1-s0)*e,vis=M.sw*(mob?1.45:1.28)+e*innerHeight*1.4;
+    sheet.style.transform=`translateY(${((1-e)*(mob?13:11)).toFixed(2)}vh) perspective(1800px) rotateX(${((1-e)*(mob?8:26)).toFixed(2)}deg) rotate(${((1-e)*-3).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+    sheet.style.clipPath=`inset(0 0 ${Math.max(0,M.sh-vis).toFixed(0)}px 0)`;
     return false;
   }
-  if(sheet.classList.contains('fx')){sheet.classList.remove('fx');sheet.style.transform='';sheet.style.clipPath='';wrap.style.height='';}
+  if(fxOn){fxOn=false;sheet.classList.remove('fx');sheet.style.transform='';sheet.style.clipPath='';wrap.style.height='';}
   return true;
 }
 
-/* PAGE TURN. When a page is finished, its last screen stays put and its bottom-right corner
-   lifts and curls over to the left, like a real page, showing the next page underneath.
-   Drawn on a fixed layer with snapshots of the two pages, so nothing moves with the scroll (no shake). */
-const pages=$$('.page');
+/* ---------- page turn (corner curl on a fixed layer) ---------- */
 const tl=document.createElement('div');tl.className='tl';tl.setAttribute('aria-hidden','true');
 tl.innerHTML='<div class="pb"></div><div class="sb"></div><div class="pa"></div><div class="sa"></div><div class="fl"></div>';
 sheet.appendChild(tl);
 const [lb,lsb,la,lsa,lfl]=[...tl.children];
-let cur=-1;
-function snap(pg){const c=pg.cloneNode(true);c.removeAttribute('id');c.style.cssText='';c.querySelectorAll('[id],[data-fit],[data-route]').forEach(x=>{x.removeAttribute('id');x.removeAttribute('data-fit');x.removeAttribute('data-route');});return c;}
-function startTurn(i){const A=pages[i],B=pages[i+1],r=A.getBoundingClientRect();
-  tl.style.left=r.left+'px';tl.style.width=r.width+'px';tl.style.height=innerHeight+'px';
-  const ca=snap(A);ca.style.transform=`translateY(${innerHeight-A.offsetHeight}px)`;
-  la.replaceChildren(ca);lb.replaceChildren(snap(B));
-  tl.classList.add('on');sheet.classList.add('turning');cur=i;}
+let cur=-1,TW=0,TH=0,jumping=false;
+function snap(pg){const c=pg.cloneNode(true);c.removeAttribute('id');c.style.cssText='';
+  c.querySelectorAll('[id],[data-fit],[data-route]').forEach(x=>{x.removeAttribute('id');x.removeAttribute('data-fit');x.removeAttribute('data-route');});
+  c.querySelectorAll('img[loading]').forEach(i=>i.removeAttribute('loading'));return c;}
+/* snapshots are made ahead of time (when the browser is idle), so starting a turn costs nothing */
+let SN={};
+function role(c,full){c.querySelectorAll('.rt .p1,.rt .p2').forEach(x=>x.style.strokeDashoffset=full?0:'');
+  c.querySelectorAll('.stop').forEach(x=>x.classList.toggle('on',full));const pen=c.querySelector('.rt .pen');if(pen)pen.style.opacity=0;return c;}
+function getSnap(i,asA){const k=(asA?'a':'b')+i;if(!SN[k]){const c=snap(pages[i]);if(RM&&RM.pi===i)role(c,asA);SN[k]=c;}return SN[k];}
+function prepSnaps(){SN={};const go=()=>{for(let i=0;i<pages.length-1;i++){getSnap(i,true);getSnap(i+1,false);}};
+  (window.requestIdleCallback||setTimeout)(go,{timeout:1500});}
+function startTurn(i){
+  const vh=innerHeight;
+  tl.style.left=(sheet.offsetLeft+sheet.clientLeft)+'px';tl.style.width=sheet.clientWidth+'px';
+  const ca=getSnap(i,true);ca.style.transform=`translateY(${vh-M.ph[i]}px)`;
+  la.replaceChildren(ca);lb.replaceChildren(getSnap(i+1,false));
+  /* line the paper texture up with the real sheet so it doesn't jump */
+  la.style.backgroundPosition=`0 ${-(M.pt[i]+M.ph[i]-vh)}px`;lb.style.backgroundPosition=`0 ${-M.pt[i+1]}px`;
+  tl.classList.add('on');sheet.classList.add('turning');cur=i;TW=sheet.clientWidth;TH=tl.offsetHeight;
+}
 function endTurn(){if(cur<0)return;tl.classList.remove('on');sheet.classList.remove('turning');la.replaceChildren();lb.replaceChildren();cur=-1;}
 function clip(pts,g){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ga=g(a),gb=g(b);if(ga>=0)o.push(a);if((ga>=0)!==(gb>=0)){const t=ga/(ga-gb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return o;}
 const poly=q=>q.length<3?'polygon(0 0,0 0,0 0)':'polygon('+q.map(v=>v[0].toFixed(1)+'px '+v[1].toFixed(1)+'px').join(',')+')';
-function grad(n,W,H,from,to){/* css angle + where two points fall along the gradient line */
-  const ang=Math.atan2(n[0],-n[1]),gl=Math.abs(W*Math.sin(ang))+Math.abs(H*Math.cos(ang)),c=[W/2,H/2];
+function grad(n,W,H,from,to){const ang=Math.atan2(n[0],-n[1]),gl=Math.abs(W*Math.sin(ang))+Math.abs(H*Math.cos(ang)),c=[W/2,H/2];
   const at=X=>(((X[0]-c[0])*n[0]+(X[1]-c[1])*n[1])/gl+.5)*100;return [ang*180/Math.PI,at(from),at(to)];}
 function peel(e){
-  const W=tl.offsetWidth,H=tl.offsetHeight,C=[W,H];
-  const P=[W-2.1*W*e,H-Math.sin(e*Math.PI)*H*.24-e*H*.04];
+  const W=TW,H=TH,C=[W,H],P=[W-2.1*W*e,H-Math.sin(e*Math.PI)*H*.24-e*H*.04];
   if(e<.003){la.style.clipPath=lsa.style.clipPath='';lfl.style.clipPath=lsb.style.clipPath='polygon(0 0,0 0,0 0)';return;}
   let n=[C[0]-P[0],C[1]-P[1]];const len=Math.hypot(n[0],n[1]);n=[n[0]/len,n[1]/len];
-  const M=[(C[0]+P[0])/2,(C[1]+P[1])/2],f=X=>(X[0]-M[0])*n[0]+(X[1]-M[1])*n[1];
+  const Mp=[(C[0]+P[0])/2,(C[1]+P[1])/2],f=X=>(X[0]-Mp[0])*n[0]+(X[1]-Mp[1])*n[1];
   const rect=[[0,0],[W,0],[W,H],[0,H]],keep=clip(rect,X=>-f(X)),gone=clip(rect,X=>f(X));
   const flap=gone.map(X=>{const k=2*f(X);return [X[0]-k*n[0],X[1]-k*n[1]];});
   la.style.clipPath=lsa.style.clipPath=poly(keep);lsb.style.clipPath=poly(gone);lfl.style.clipPath=poly(flap);
   const back=[-n[0],-n[1]],R=Math.min(len*.5,W*.5);
-  /* the curl: back of the page, darker in the crease, a highlight where it bends, softer at the tip */
-  let [a,t0,t1]=grad(back,W,H,M,P);
-  lfl.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.30) ${t0}%,rgba(255,255,255,.55) ${t0+(t1-t0)*.28}%,rgba(255,255,255,.15) ${t0+(t1-t0)*.6}%,rgba(0,0,0,.14) ${t1}%),#E6E1D7`;
-  /* shadow the curl throws on the next page */
-  [a,t0]=grad(n,W,H,M,M);lsb.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.42) ${t0}%,rgba(0,0,0,0) ${t0+R/Math.max(W,H)*45}%)`;
-  /* the page still lying flat darkens a touch where it starts to lift */
-  [a,t0]=grad(back,W,H,M,M);lsa.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.16) ${t0}%,rgba(0,0,0,0) ${t0+8}%)`;
+  let [a,t0,t1]=grad(back,W,H,Mp,P);
+  lfl.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.30) ${t0.toFixed(1)}%,rgba(255,255,255,.55) ${(t0+(t1-t0)*.28).toFixed(1)}%,rgba(255,255,255,.15) ${(t0+(t1-t0)*.6).toFixed(1)}%,rgba(0,0,0,.14) ${t1.toFixed(1)}%),#E6E1D7`;
+  [a,t0]=grad(n,W,H,Mp,Mp);lsb.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.42) ${t0.toFixed(1)}%,rgba(0,0,0,0) ${(t0+R/Math.max(W,H)*45).toFixed(1)}%)`;
+  [a,t0]=grad(back,W,H,Mp,Mp);lsa.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.16) ${t0.toFixed(1)}%,rgba(0,0,0,0) ${(t0+8).toFixed(1)}%)`;
 }
-function turn(ok){
-  if(!ok||reduce){endTurn();return;}
-  const vh=innerHeight,st=sheet.getBoundingClientRect().top+scrollY;let hit=-1,d=0;
-  for(let i=0;i<pages.length-1;i++){const A=pages[i],x=scrollY-(st+A.offsetTop+A.offsetHeight-vh);if(x>0&&x<vh){hit=i;d=x;break;}}
+function turn(y,ok){
+  if(!ok||reduce||jumping){endTurn();return;}
+  const vh=innerHeight;let hit=-1,d=0;
+  for(let i=0;i<pages.length-1;i++){const x=y-(M.st+M.pt[i]+M.ph[i]-vh);if(x>0&&x<vh){hit=i;d=x;break;}}
   if(hit<0){endTurn();return;}
   if(cur!==hit){endTurn();startTurn(hit);}
   const p=d/vh;peel(p*p*(3-2*p));
 }
 
-/* ROUTE MAP: a pencil line runs 07:00 -> 08:00 -> 09:15 as the section scrolls in */
-let RM=null;
+/* ---------- route map: pencil line 07:00 -> 08:00 -> 09:15 ---------- */
+let RM=null,lastE=-1;
 function buildRoute(){const el=$('[data-route]');if(!el)return;
   const svg=el.querySelector('.rt'),p1=svg.querySelector('.p1'),p2=svg.querySelector('.p2'),pen=svg.querySelector('.pen'),stops=[...el.querySelectorAll('.stop')];
   const mob=innerWidth<900;
-  /* layout offsets, not screen rects, so the intro's scaling can't distort the route */
   const N=stops.map(s=>{let n=s.querySelector('.node'),x=n.offsetWidth/2,y=n.offsetHeight/2;while(n&&n!==el){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return [x,y];});
-  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const ph=[rnd()*6,rnd()*6,rnd()*6,rnd()*6];
-  const line=(amp,off)=>{let d='',at=[0],len=0,prev=null;
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const ph=[rnd()*6,rnd()*6];
+  const line=(amp,o)=>{let d='',at=[0],len=0,prev=null;
     for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
-      const c1=mob?[a[0]+24,a[1]+dy*.33]:[a[0]+dx*.33,a[1]-34+(i%2)*68];
-      const c2=mob?[b[0]-8,b[1]-dy*.33]:[b[0]-dx*.33,b[1]+34-(i%2)*68];
+      const c1=mob?[a[0]+24,a[1]+dy*.33]:[a[0]+dx*.33,a[1]-34+(i%2)*68],c2=mob?[b[0]-8,b[1]-dy*.33]:[b[0]-dx*.33,b[1]+34-(i%2)*68];
       for(let k=(i?1:0);k<=48;k++){const t=k/48,u=1-t;
         let x=u*u*u*a[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*b[0],y=u*u*u*a[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*b[1];
-        const j=amp*(Math.sin(k*.9+ph[0]+i)*.6+Math.sin(k*2.3+ph[1])*.4)+off;
-        if(mob)x+=j;else y+=j;
+        const j=amp*(Math.sin(k*.9+ph[0]+i)*.6+Math.sin(k*2.3+ph[1])*.4)+o;if(mob)x+=j;else y+=j;
         if(prev)len+=Math.hypot(x-prev[0],y-prev[1]);prev=[x,y];d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
       at.push(len);}
     return [d,at];};
   const [d1,at]=line(1.1,0),[d2]=line(2,1.6);
   p1.setAttribute('d',d1);p2.setAttribute('d',d2);
-  const L1=p1.getTotalLength(),L2=p2.getTotalLength();
-  p1.style.strokeDasharray=L1;p2.style.strokeDasharray=L2;
-  const pg=el.closest('.page');let R=0,q=el;while(q&&q!==pg){R+=q.offsetTop;q=q.offsetParent;}
-  RM={el,p1,p2,pen,stops,at,L1,L2,pg,R};}
-function route(){if(!RM)return;const r=RM.el.getBoundingClientRect(),vh=innerHeight;
-  /* finish drawing before this page starts to turn */
-  const end=RM.R-(RM.pg.offsetHeight-vh)+12,start=vh*.95,e=reduce?1:cl((start-r.top)/Math.max(60,start-end));
+  const L1=p1.getTotalLength(),L2=p2.getTotalLength();p1.style.strokeDasharray=L1;p2.style.strokeDasharray=L2;
+  const pg=el.closest('.page'),pi=pages.indexOf(pg);
+  RM={el,p1,p2,pen,stops,at,L1,L2,pi,R:off(el,pg),top:off(el,sheet)};lastE=-1;}
+function route(y){if(!RM)return;
+  const vh=innerHeight,top=M.st+RM.top-y,end=RM.R-(M.ph[RM.pi]-vh)+12,start=vh*.95;
+  const e=reduce?1:Math.round(cl((start-top)/Math.max(60,start-end))*400)/400;
+  if(e===lastE)return;lastE=e;
   RM.p1.style.strokeDashoffset=RM.L1*(1-e);RM.p2.style.strokeDashoffset=RM.L2*(1-e);
   const pt=RM.p1.getPointAtLength(RM.L1*e);RM.pen.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
   RM.pen.style.opacity=e>0&&e<1?1:0;
   RM.stops.forEach((s,i)=>s.classList.toggle('on',e>0&&RM.L1*e>=RM.at[i]-1));}
 
-/* HEADER: out of the way while reading down; back on scroll up, at the top, or when the pointer goes up there */
-const topbar=$('.top');let lastY=scrollY,nearTop=false;
-function hdr(ok){const y=scrollY;
-  if(cur>=0)topbar.classList.add('hide');
-  else if(!ok||y<D+80||nearTop)topbar.classList.remove('hide');
-  else if(y>lastY+3)topbar.classList.add('hide');
-  else if(y<lastY-3)topbar.classList.remove('hide');
+/* ---------- nav state + header ---------- */
+let lastSec='';
+function active(y){const vh=innerHeight;let c='';secs.forEach((s,i)=>{if(s&&M.st+M.sec[i]-y<vh*.4)c=s.id;});
+  if(c!==lastSec){lastSec=c;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));}}
+let lastY=scrollY,nearTop=false,hidden=false;
+function setHide(h){if(h!==hidden){hidden=h;topbar.classList.toggle('hide',h);}}
+function hdr(y,ok){
+  if(cur>=0)setHide(true);
+  else if(!ok||y<D+80||nearTop)setHide(false);
+  else if(y>lastY+3)setHide(true);
+  else if(y<lastY-3)setHide(false);
   lastY=y;}
-addEventListener('mousemove',e=>{const n=e.clientY<90;if(n!==nearTop){nearTop=n;if(n&&cur<0)topbar.classList.remove('hide');}},{passive:true});
-topbar.addEventListener('focusin',()=>topbar.classList.remove('hide'));
+addEventListener('mousemove',e=>{const n=e.clientY<90;if(n!==nearTop){nearTop=n;if(n&&cur<0)setHide(false);}},{passive:true});
+topbar.addEventListener('focusin',()=>setHide(false));
 
-/* active section in the nav */
-const links=$$('.nav a'),ids=links.map(a=>a.getAttribute('href').slice(1));
-function active(){let cur='';ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id;});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
-
+/* ---------- loop ---------- */
 let tk=false;
-function frame(){tk=false;const ok=intro();turn(ok);route();active();hdr(ok);}
+function frame(){tk=false;const y=scrollY,ok=intro(y);turn(y,ok);route(y);active(y);hdr(y,ok);}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame);}},{passive:true});
-addEventListener('resize',()=>{fitAll();layout();endTurn();buildRoute();frame();});
-/* nav links skip the intro */
+function relayout(){fitAll();measure();buildRoute();measure();prepSnaps();frame();}
+/* phones resize the viewport when the address bar shows/hides: only re-layout when the width really changes */
+addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;endTurn();layout();relayout();}else frame();});
+document.addEventListener('toggle',()=>{measure();SN={};prepSnaps();frame();},true);
+if(document.fonts)document.fonts.ready.then(relayout);
+addEventListener('load',relayout);
+
+/* nav links: glide straight to the section, no page turns on the way */
+let jt;
+const doneJump=()=>{jumping=false;clearTimeout(jt);frame();};
+addEventListener('scrollend',()=>{if(jumping)doneJump();});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
-  if(sheet.classList.contains('fx')){scrollTo(0,D);requestAnimationFrame(()=>{frame();el.scrollIntoView({behavior:'smooth'});});}else el.scrollIntoView({behavior:reduce?'auto':'smooth'});}));
-layout();fitAll();buildRoute();frame();
-if(document.fonts)document.fonts.ready.then(()=>{fitAll();buildRoute();frame();});
-addEventListener('load',()=>{buildRoute();frame();});
+  jumping=true;endTurn();clearTimeout(jt);jt=setTimeout(doneJump,1600);
+  const ty=M.st+off(el,sheet),y=Math.max(D,ty-(id==='front'?M.st:ty<scrollY?110:24));
+  scrollTo({top:y,behavior:reduce?'auto':'smooth'});}));
+
+layout();fitAll();measure();buildRoute();measure();frame();
 
 /* checkout hook: set the public Razorpay key ID once live. Never the secret. */
 const RAZORPAY_KEY_ID="",CREATE_ORDER_URL="/api/create-order";
