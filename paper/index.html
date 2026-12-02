@@ -12,7 +12,7 @@
 <meta property="og:description" content="A morning paper on the Indian market, on your phone by 8:00 AM IST.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5..100,600..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5..100,600..800&family=Hanken+Grotesk:wght@400;500;600&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <style>
 /* THE STONKZZ DAILY v3
    Fonts: blackletter = masthead only. Noto Serif Display condensed caps = headlines only.
@@ -24,12 +24,12 @@
   --rule:rgba(26,26,24,.8);--soft:rgba(26,26,24,.2);
   --green:#12A845;--g:#0B6B30;--red:#C21B1B;
   --head:'Noto Serif Display',Georgia,serif;--sub:'Bricolage Grotesque',system-ui,sans-serif;
-  --body:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--black:'UnifrakturMaguntia',Georgia,serif;
+  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--black:'UnifrakturMaguntia',Georgia,serif;
   --m:10px;--pad:clamp(18px,3.4vw,48px);--gap:clamp(20px,2.6vw,36px);--ease:cubic-bezier(.22,.61,.36,1)
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--edge);-webkit-text-size-adjust:100%;scroll-padding-top:118px}
-body{background:var(--edge);color:var(--ink);font:18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--edge);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 @media(max-width:640px){:root{--m:6px}body{font-size:17px}}
@@ -62,7 +62,7 @@ a{color:inherit}
 @media(max-width:640px){.bar{grid-template-columns:auto 1fr auto}.bar .loc{display:none}.mast{grid-column:1}.mast span{font-size:1.25rem}.nav{justify-content:space-between;gap:14px}.nav a{font-size:.92rem}}
 
 /* type */
-.h{font-family:var(--head);font-stretch:62.5%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(2.6rem,5.4vw,5.2rem)}
+.h{font-family:var(--sub);font-weight:700;line-height:1;letter-spacing:-.045em;font-size:clamp(2.3rem,4.6vw,4.4rem)}
 .h span{display:block}
 .gr{color:var(--g)}.rd{color:var(--red)}
 .sub{font:700 clamp(1.25rem,1.7vw,1.5rem)/1.2 var(--sub);letter-spacing:-.02em}
@@ -88,17 +88,18 @@ a{color:inherit}
 .sec{padding-block:clamp(48px,6vw,88px)}
 .sec + .sec{border-top:1px solid var(--rule)}
 .head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:16px;margin-bottom:clamp(28px,3.4vw,44px);align-items:end}
-.head .h{grid-column:span 8;font-size:clamp(2.5rem,4.4vw,4.4rem)}.head .deck{grid-column:span 4}
+.head .h{grid-column:span 8;font-size:clamp(2.2rem,3.9vw,3.8rem)}.head .deck{grid-column:span 4}
 @media(max-width:899px){.head .h,.head .deck{grid-column:1/-1}}
 
 /* 1 front page */
 .block{background:var(--ink);color:var(--paper);margin-top:var(--pad);overflow:hidden}
-.fit{display:block;width:max-content;margin:0 auto;white-space:nowrap;font-family:var(--head);font-stretch:62.5%;font-weight:700;text-transform:uppercase;line-height:.84;padding:.06em 0 .02em;font-size:18vw}
+.fit{display:block;width:max-content;margin:0 auto;white-space:nowrap;font-family:var(--sub);font-weight:800;letter-spacing:-.05em;line-height:.92;font-size:18vw}
+.block .fit{font-family:var(--head);font-stretch:62.5%;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:.84;padding:.06em 0 .02em}
 .mbr{display:none}@media(max-width:640px){.mbr{display:inline}}
 .dbl{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(28px,3.4vw,48px)}
 .hero-l{display:flex;flex-direction:column;gap:22px}
-.hero .h{font-size:clamp(3rem,6.4vw,6.4rem)}
+.hero .h{font-size:clamp(2.7rem,5.2vw,5.4rem)}
 .cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .proof{display:flex;gap:10px;align-items:center;border-top:1px solid var(--soft);padding-top:16px;margin-top:auto;font-size:1rem}
 .proof b{font:800 1.5rem/1 var(--sub);letter-spacing:-.02em}
@@ -125,7 +126,7 @@ a{color:inherit}
 .box .vs{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:12px;margin-top:6px;font-weight:600}
 .box .vs b{font:800 1.6rem var(--sub);color:var(--g)}
 .banner{overflow:hidden;margin-bottom:14px}
-.banner .fit{margin:0;font-weight:800;padding:0}
+.banner .fit{margin:0;padding:.02em 0 .06em}
 .card{position:relative;background:rgba(26,26,24,.04);border:2px solid var(--ink);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 30px -22px rgba(0,0,0,.5)}
 .card::after{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink);border-radius:7px;pointer-events:none}
 .card > *{position:relative;z-index:1}
@@ -218,6 +219,7 @@ a{color:inherit}
 .tl .pb,.tl .pa,.tl .sb,.tl .sa,.tl .fl{position:absolute;inset:0;overflow:hidden}
 .tl .pa,.tl .pb{background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px}
 .tl .sb,.tl .sa,.tl .fl{pointer-events:none}
+.tl .pb{z-index:1}.tl .sb{z-index:2}.tl .pa{z-index:3}.tl .sa{z-index:4}.tl .fl{z-index:5}
 .sheet.turning > .page{visibility:hidden}
 /* route map: 07:00 -> 08:00 -> 09:15, drawn in pencil */
 .route{position:relative;margin-top:clamp(36px,4.4vw,60px)}
