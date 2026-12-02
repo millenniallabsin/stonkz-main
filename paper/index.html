@@ -42,12 +42,13 @@ a{color:inherit}
 .wrap{position:relative;z-index:2}
 
 /* the sheet: lighter paper, texture, outer border */
-.sheet{position:relative;margin:var(--m);background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink)}
-.sheet.fx{will-change:transform;position:fixed;top:var(--m);left:var(--m);right:var(--m);margin:0;transform-origin:50% 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink),0 40px 80px -30px rgba(0,0,0,.7)}
+.sheet{position:relative;margin:var(--m);background:var(--paper);border:1.5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink)}
+.sheet.fx{will-change:transform;height:var(--fxh,100vh);overflow:hidden;position:fixed;top:var(--m);left:var(--m);right:var(--m);margin:0;transform-origin:50% 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink),0 40px 80px -30px rgba(0,0,0,.7)}
 .in{padding-inline:var(--pad)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;background:url(assets/crumple-a.webp) 0 0/1000px 1000px;transform:translateZ(0)}
 
 /* header: name + plain navigation, always visible */
-.top{position:sticky;top:0;z-index:40;background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px;border-bottom:1.5px solid var(--ink)}
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1.5px solid var(--ink)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;gap:12px}
 .bar .loc{font-size:.95rem;color:var(--ink-2)}
 .mast{display:flex;align-items:center;gap:8px;text-decoration:none}
@@ -111,6 +112,8 @@ a{color:inherit}
 .ticker{background:var(--red);color:#F6F0E8;overflow:hidden;border-block:1.5px solid var(--ink)}
 .track{display:flex;gap:34px;width:max-content;padding:11px 0;animation:tick 55s linear infinite;font:500 .8rem var(--mono);letter-spacing:.05em;white-space:nowrap}
 .track span::before{content:"■";margin-right:34px;opacity:.6}
+/* the ticker gets its own layer so it never repaints the page */
+.track{will-change:transform}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* 2 problem + how */
@@ -187,7 +190,11 @@ a{color:inherit}
 .stat .sub{margin:10px 0 4px;color:var(--g)}
 .stat p{font-size:1rem;color:var(--ink-2)}
 @media(max-width:899px){.stats{grid-template-columns:1fr}.stat,.stat+.stat{padding:20px 0;border-left:0;border-bottom:1px solid var(--soft)}}
-.faq{max-width:860px;border-top:1.5px solid var(--ink)}
+.faq{max-width:860px;margin-inline:auto;border-top:1.5px solid var(--ink)}
+#faq .head{display:block;text-align:center}
+/* plans: heading, note and the two cards share one centre line */
+#plans > section:first-of-type .head{display:block;text-align:center}
+#plans > section:first-of-type .deck{margin:14px auto 0}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:700 1.15rem/1.3 var(--sub);letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
@@ -214,10 +221,10 @@ a{color:inherit}
 .top{transition:transform .35s var(--ease)}
 .top.hide{transform:translateY(-110%)}
 /* page turn layer */
-.tl{position:fixed;top:0;z-index:35;overflow:hidden;display:none;height:100vh;height:100lvh;background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px}
+.tl{position:fixed;top:0;z-index:35;overflow:hidden;display:none;height:100vh;height:100lvh;background:var(--paper)}
 .tl.on{display:block}
 .tl .pb,.tl .pa,.tl .sb,.tl .sa,.tl .fl{position:absolute;inset:0;overflow:hidden}
-.tl .pa,.tl .pb{background:var(--paper) url(assets/paper.webp) 0 0/1000px 1000px}
+.tl .pa,.tl .pb{background:var(--paper)}
 .tl .sb,.tl .sa,.tl .fl{pointer-events:none}
 .tl .pb{z-index:1}.tl .sb{z-index:2}.tl .pa{z-index:3}.tl .sa{z-index:4}.tl .fl{z-index:5}
 .sheet.turning > .page{visibility:hidden}
@@ -307,7 +314,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h2 class="banner"><span class="fit h" data-fit>Collect.<br class="mbr"> Compile.<br class="mbr"> <span class="gr">Deliver.</span></span></h2>
     <p class="deck">We do the reading overnight. You get the result before the market wakes up.</p>
     <div class="route" data-route>
-      <svg class="rt" aria-hidden="true"><path class="p2"/><path class="p1"/><g class="pen"><polygon points="12,-4 46,-38 38,-46 4,-12" fill="#1A1A18"/><polygon points="46,-38 52,-44 44,-52 38,-46" fill="#9A968F"/><polygon points="52,-44 58,-50 50,-58 44,-52" fill="#C21B1B"/><polygon points="0,0 12,-4 4,-12" fill="#E3CFA6"/><polygon points="0,0 4.5,-1.5 1.5,-4.5" fill="#2B2B29"/></g></svg>
+      <svg class="rt" aria-hidden="true"><path class="p2"/><path class="p1"/><g class="pen" style="display:none"><polygon points="12,-4 46,-38 38,-46 4,-12" fill="#1A1A18"/><polygon points="46,-38 52,-44 44,-52 38,-46" fill="#9A968F"/><polygon points="52,-44 58,-50 50,-58 44,-52" fill="#C21B1B"/><polygon points="0,0 12,-4 4,-12" fill="#E3CFA6"/><polygon points="0,0 4.5,-1.5 1.5,-4.5" fill="#2B2B29"/></g></svg>
       <div class="stops">
         <div class="stop"><span class="node"></span><div class="sh"><span class="t">07:00–07:30</span><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div>
         <div class="stop"><span class="node"></span><div class="sh"><span class="t">08:00</span><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div>
@@ -404,6 +411,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 </div>
 </div>
+<div class="grain" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -426,8 +434,8 @@ let VW=innerWidth,D=0,M={st:0,sh:0,sw:0,pt:[],ph:[],sec:[]};
 function layout(){D=reduce?0:Math.round(innerHeight*.9);wrap.style.paddingTop=D+'px';if(!D){table.style.display='none';hint.style.display='none';}}
 function measure(){
   const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||10;
-  M.st=D+m;M.sh=sheet.offsetHeight;M.sw=sheet.offsetWidth;
-  M.pt=pages.map(p=>p.offsetTop);M.ph=pages.map(p=>p.offsetHeight);
+  M.sw=sheet.offsetWidth;M.pt=pages.map(p=>p.offsetTop);M.ph=pages.map(p=>p.offsetHeight);
+  M.st=D+m;M.sh=M.pt[M.pt.length-1]+M.ph[M.ph.length-1]+2;
   M.sec=secs.map(s=>s?off(s,sheet):1e9);
   if(RM)RM.top=off(RM.el,sheet);
 }
@@ -439,13 +447,13 @@ function intro(y){
   const p=cl(y/D),e=ease(p),mob=VW<700,t=(1-e).toFixed(3);
   if(t!==lastT){table.style.opacity=t;hint.style.opacity=cl(1-p*4);lastT=t;}
   if(p<1){
-    if(!fxOn){fxOn=true;wrap.style.height=(D+M.sh+40)+'px';sheet.classList.add('fx');}
-    const s0=mob?.74:.46,sc=s0+(1-s0)*e,vis=M.sw*(mob?1.45:1.28)+e*innerHeight*1.4;
+    /* only the front page is lifted, so the moving layer stays small */
+    if(!fxOn){fxOn=true;wrap.style.height=(D+M.sh+40)+'px';sheet.style.setProperty('--fxh',M.pt[1]+'px');sheet.classList.add('fx');}
+    const s0=mob?.74:.46,sc=s0+(1-s0)*e;
     sheet.style.transform=`translateY(${((1-e)*(mob?13:11)).toFixed(2)}vh) perspective(1800px) rotateX(${((1-e)*(mob?8:26)).toFixed(2)}deg) rotate(${((1-e)*-3).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-    sheet.style.clipPath=`inset(0 0 ${Math.max(0,M.sh-vis).toFixed(0)}px 0)`;
     return false;
   }
-  if(fxOn){fxOn=false;sheet.classList.remove('fx');sheet.style.transform='';sheet.style.clipPath='';wrap.style.height='';}
+  if(fxOn){fxOn=false;sheet.classList.remove('fx');sheet.style.transform='';wrap.style.height='';}
   return true;
 }
 
