@@ -81,7 +81,7 @@ a{color:inherit}
 .link{font-size:1.05rem;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* pages + folds */
-.page{position:relative;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.page{position:relative;background:var(--paper)}
 .page + .page{border-top:1.5px solid var(--ink)}
 .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 35%,rgba(0,0,0,0) 70%,rgba(255,255,255,.35));opacity:var(--c,0);z-index:6}
 .folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 10px;border-bottom:1px solid var(--rule);font:500 .78rem var(--mono);color:var(--ink-3);letter-spacing:.03em}
@@ -127,15 +127,9 @@ a{color:inherit}
 .box .vs b{font:800 1.6rem var(--sub);color:var(--g)}
 .banner{overflow:hidden;margin-bottom:14px}
 .banner .fit{margin:0;font-weight:800;padding:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:clamp(28px,3.4vw,44px)}
 .card{position:relative;background:var(--paper-2);border:2px solid var(--ink);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 30px -22px rgba(0,0,0,.5)}
 .card::after{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink);border-radius:7px;pointer-events:none}
 .card > *{position:relative;z-index:1}
-.steps .card:nth-child(2){z-index:2}.steps .card:nth-child(3){z-index:3}
-.step img{width:84px;height:84px;object-fit:contain}
-.step .t{font:600 clamp(2rem,3.2vw,2.8rem)/1 var(--mono);letter-spacing:-.04em}
-.step p{font-size:1rem;color:var(--ink-2)}
-@media(max-width:899px){.steps{grid-template-columns:1fr}.steps .card{position:sticky}.steps .card:nth-child(1){top:120px}.steps .card:nth-child(2){top:136px}.steps .card:nth-child(3){top:152px}}
 
 /* 3 inside */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);border-top:1.5px solid var(--ink)}
@@ -215,6 +209,37 @@ a{color:inherit}
 .fine span:first-child{max-width:72ch}
 .toast{position:fixed;left:50%;top:130px;transform:translate(-50%,-20px);opacity:0;z-index:90;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:.98rem;max-width:min(92vw,460px);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* crumpled paper (real texture image, soft-light so it both lifts and shades) */
+.sheet::after,.tl::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:url(assets/crumple.webp) 0 0/1000px 1000px;mix-blend-mode:soft-light;opacity:.6}
+/* header hides while reading down, comes back on scroll up or when the pointer goes to the top */
+.top{transition:transform .35s var(--ease)}
+.top.hide{transform:translateY(-110%)}
+/* page turn layer */
+.tl{position:fixed;top:0;z-index:35;overflow:hidden;display:none;background:var(--paper)}
+.tl.on{display:block}
+.tl .pb,.tl .pa,.tl .sb,.tl .sa,.tl .fl{position:absolute;inset:0;overflow:hidden}
+.tl .pa,.tl .pb{background:var(--paper)}
+.tl .sb,.tl .sa,.tl .fl{pointer-events:none}
+.sheet.turning > .page{visibility:hidden}
+/* route map: 07:00 -> 08:00 -> 09:15, drawn in pencil */
+.route{position:relative;margin-top:clamp(36px,4.4vw,60px)}
+.rt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.rt path{fill:none;stroke:#2B2B29;stroke-linecap:round;stroke-linejoin:round}
+.rt .p1{stroke-width:2.2;opacity:.85}.rt .p2{stroke-width:1.1;opacity:.45}
+.rt .pen{transition:opacity .3s}
+.stops{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.stop{opacity:.32;transition:opacity .45s var(--ease)}
+.stop.on{opacity:1}
+.node{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);margin-bottom:22px}
+.node::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .35s var(--ease)}
+.stop.on .node::after{transform:scale(1)}
+.stop:last-child.on .node{border-color:var(--g)}.stop:last-child.on .node::after{background:var(--green)}
+.stop .sh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.stop .t{font:600 clamp(1.9rem,3vw,2.7rem)/1 var(--mono);letter-spacing:-.04em}
+.stop img{width:62px;height:62px;object-fit:contain;margin-left:auto}
+.stop h3{margin-bottom:6px}
+.stop p{font-size:1rem;color:var(--ink-2);max-width:40ch}
+@media(max-width:899px){.stops{grid-template-columns:1fr;gap:40px}.stop{position:relative;padding-left:50px}.node{position:absolute;left:0;top:2px;margin:0}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -281,10 +306,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <section class="sec in">
     <h2 class="banner"><span class="fit h" data-fit>Collect.<br class="mbr"> Compile.<br class="mbr"> <span class="gr">Deliver.</span></span></h2>
     <p class="deck">We do the reading overnight. You get the result before the market wakes up.</p>
-    <div class="steps" data-stack>
-      <div class="card step"><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"><div class="t">07:00–07:30</div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div>
-      <div class="card step"><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"><div class="t">08:00</div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div>
-      <div class="card step"><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy"><div class="t gr">09:15</div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div>
+    <div class="route" data-route>
+      <svg class="rt" aria-hidden="true"><path class="p2"/><path class="p1"/><g class="pen"><polygon points="12,-4 46,-38 38,-46 4,-12" fill="#1A1A18"/><polygon points="46,-38 52,-44 44,-52 38,-46" fill="#9A968F"/><polygon points="52,-44 58,-50 50,-58 44,-52" fill="#C21B1B"/><polygon points="0,0 12,-4 4,-12" fill="#E3CFA6"/><polygon points="0,0 4.5,-1.5 1.5,-4.5" fill="#2B2B29"/></g></svg>
+      <div class="stops">
+        <div class="stop"><span class="node"></span><div class="sh"><span class="t">07:00–07:30</span><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div>
+        <div class="stop"><span class="node"></span><div class="sh"><span class="t">08:00</span><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div>
+        <div class="stop"><span class="node"></span><div class="sh"><span class="t gr">09:15</span><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div>
+      </div>
     </div>
   </section>
 </div>
@@ -409,47 +437,113 @@ function intro(){
   return true;
 }
 
-/* page turn: when a page is finished, its last screen holds still and turns over to the left,
-   revealing the next page already lying underneath. Then reading carries on. */
+/* PAGE TURN. When a page is finished, its last screen stays put and its bottom-right corner
+   lifts and curls over to the left, like a real page, showing the next page underneath.
+   Drawn on a fixed layer with snapshots of the two pages, so nothing moves with the scroll (no shake). */
 const pages=$$('.page');
-function folds(ok){
-  const vh=innerHeight,st=sheet.getBoundingClientRect().top+scrollY,mob=innerWidth<700;
-  pages.forEach(pg=>{pg.style.transform='';pg.style.clipPath='';pg.style.zIndex='';pg.style.opacity='';pg.style.transformOrigin='';pg.style.setProperty('--c',0);});
-  if(!ok||reduce)return;
-  for(let i=0;i<pages.length-1;i++){
-    const A=pages[i],B=pages[i+1],h=A.offsetHeight,d=scrollY-(st+A.offsetTop+h-vh);
-    if(d<=0||d>=vh)continue;
-    const p=d/vh,e=p*p*(3-2*p);
-    A.style.zIndex=3;B.style.zIndex=1;
-    A.style.transformOrigin=`0px ${h-vh/2}px`;
-    A.style.clipPath=`inset(${h-vh}px 0 0 0)`;
-    A.style.transform=`translateY(${d}px) perspective(${mob?1100:1800}px) rotateY(${-e*(mob?110:118)}deg)`;
-    A.style.opacity=e>.82?(1-(e-.82)/.18).toFixed(3):'';
-    A.style.setProperty('--c',(e*.85).toFixed(3));
-    B.style.transform=`translateY(${d-vh}px)`;
-    B.style.setProperty('--c',((1-e)*.55).toFixed(3));
-  }
+const tl=document.createElement('div');tl.className='tl';tl.setAttribute('aria-hidden','true');
+tl.innerHTML='<div class="pb"></div><div class="sb"></div><div class="pa"></div><div class="sa"></div><div class="fl"></div>';
+sheet.appendChild(tl);
+const [lb,lsb,la,lsa,lfl]=[...tl.children];
+let cur=-1;
+function snap(pg){const c=pg.cloneNode(true);c.removeAttribute('id');c.style.cssText='';c.querySelectorAll('[id],[data-fit],[data-route]').forEach(x=>{x.removeAttribute('id');x.removeAttribute('data-fit');x.removeAttribute('data-route');});return c;}
+function startTurn(i){const A=pages[i],B=pages[i+1],r=A.getBoundingClientRect();
+  tl.style.left=r.left+'px';tl.style.width=r.width+'px';tl.style.height=innerHeight+'px';
+  const ca=snap(A);ca.style.transform=`translateY(${innerHeight-A.offsetHeight}px)`;
+  la.replaceChildren(ca);lb.replaceChildren(snap(B));
+  tl.classList.add('on');sheet.classList.add('turning');cur=i;}
+function endTurn(){if(cur<0)return;tl.classList.remove('on');sheet.classList.remove('turning');la.replaceChildren();lb.replaceChildren();cur=-1;}
+function clip(pts,g){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ga=g(a),gb=g(b);if(ga>=0)o.push(a);if((ga>=0)!==(gb>=0)){const t=ga/(ga-gb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return o;}
+const poly=q=>q.length<3?'polygon(0 0,0 0,0 0)':'polygon('+q.map(v=>v[0].toFixed(1)+'px '+v[1].toFixed(1)+'px').join(',')+')';
+function grad(n,W,H,from,to){/* css angle + where two points fall along the gradient line */
+  const ang=Math.atan2(n[0],-n[1]),gl=Math.abs(W*Math.sin(ang))+Math.abs(H*Math.cos(ang)),c=[W/2,H/2];
+  const at=X=>(((X[0]-c[0])*n[0]+(X[1]-c[1])*n[1])/gl+.5)*100;return [ang*180/Math.PI,at(from),at(to)];}
+function peel(e){
+  const W=tl.offsetWidth,H=tl.offsetHeight,C=[W,H];
+  const P=[W-2.1*W*e,H-Math.sin(e*Math.PI)*H*.24-e*H*.04];
+  if(e<.003){la.style.clipPath=lsa.style.clipPath='';lfl.style.clipPath=lsb.style.clipPath='polygon(0 0,0 0,0 0)';return;}
+  let n=[C[0]-P[0],C[1]-P[1]];const len=Math.hypot(n[0],n[1]);n=[n[0]/len,n[1]/len];
+  const M=[(C[0]+P[0])/2,(C[1]+P[1])/2],f=X=>(X[0]-M[0])*n[0]+(X[1]-M[1])*n[1];
+  const rect=[[0,0],[W,0],[W,H],[0,H]],keep=clip(rect,X=>-f(X)),gone=clip(rect,X=>f(X));
+  const flap=gone.map(X=>{const k=2*f(X);return [X[0]-k*n[0],X[1]-k*n[1]];});
+  la.style.clipPath=lsa.style.clipPath=poly(keep);lsb.style.clipPath=poly(gone);lfl.style.clipPath=poly(flap);
+  const back=[-n[0],-n[1]],R=Math.min(len*.5,W*.5);
+  /* the curl: back of the page, darker in the crease, a highlight where it bends, softer at the tip */
+  let [a,t0,t1]=grad(back,W,H,M,P);
+  lfl.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.30) ${t0}%,rgba(255,255,255,.55) ${t0+(t1-t0)*.28}%,rgba(255,255,255,.15) ${t0+(t1-t0)*.6}%,rgba(0,0,0,.14) ${t1}%),#E6E1D7`;
+  /* shadow the curl throws on the next page */
+  [a,t0]=grad(n,W,H,M,M);lsb.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.42) ${t0}%,rgba(0,0,0,0) ${t0+R/Math.max(W,H)*45}%)`;
+  /* the page still lying flat darkens a touch where it starts to lift */
+  [a,t0]=grad(back,W,H,M,M);lsa.style.background=`linear-gradient(${a}deg,rgba(0,0,0,.16) ${t0}%,rgba(0,0,0,0) ${t0+8}%)`;
+}
+function turn(ok){
+  if(!ok||reduce){endTurn();return;}
+  const vh=innerHeight,st=sheet.getBoundingClientRect().top+scrollY;let hit=-1,d=0;
+  for(let i=0;i<pages.length-1;i++){const A=pages[i],x=scrollY-(st+A.offsetTop+A.offsetHeight-vh);if(x>0&&x<vh){hit=i;d=x;break;}}
+  if(hit<0){endTurn();return;}
+  if(cur!==hit){endTurn();startTurn(hit);}
+  const p=d/vh;peel(p*p*(3-2*p));
 }
 
-/* step cards arrive as one deck and fan out (desktop) */
-function stack(ok){$$('[data-stack]').forEach(row=>{const cs=[...row.children];
-  if(!ok||reduce||innerWidth<900){cs.forEach(c=>c.style.transform='');return;}
-  const r=row.getBoundingClientRect(),a=innerHeight*.98,b=innerHeight*.45,e=1-Math.pow(1-cl((a-r.top)/(a-b)),3),xl=cs[cs.length-1].offsetLeft;
-  cs.forEach((c,i)=>{const n=cs.length-1-i;c.style.transform=`translateX(${((xl-c.offsetLeft)-n*38)*(1-e)}px) rotate(${-1.6*n*(1-e)}deg)`;});});}
+/* ROUTE MAP: a pencil line runs 07:00 -> 08:00 -> 09:15 as the section scrolls in */
+let RM=null;
+function buildRoute(){const el=$('[data-route]');if(!el)return;
+  const svg=el.querySelector('.rt'),p1=svg.querySelector('.p1'),p2=svg.querySelector('.p2'),pen=svg.querySelector('.pen'),stops=[...el.querySelectorAll('.stop')];
+  const mob=innerWidth<900;
+  /* layout offsets, not screen rects, so the intro's scaling can't distort the route */
+  const N=stops.map(s=>{let n=s.querySelector('.node'),x=n.offsetWidth/2,y=n.offsetHeight/2;while(n&&n!==el){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return [x,y];});
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const ph=[rnd()*6,rnd()*6,rnd()*6,rnd()*6];
+  const line=(amp,off)=>{let d='',at=[0],len=0,prev=null;
+    for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
+      const c1=mob?[a[0]+24,a[1]+dy*.33]:[a[0]+dx*.33,a[1]-34+(i%2)*68];
+      const c2=mob?[b[0]-8,b[1]-dy*.33]:[b[0]-dx*.33,b[1]+34-(i%2)*68];
+      for(let k=(i?1:0);k<=48;k++){const t=k/48,u=1-t;
+        let x=u*u*u*a[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*b[0],y=u*u*u*a[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*b[1];
+        const j=amp*(Math.sin(k*.9+ph[0]+i)*.6+Math.sin(k*2.3+ph[1])*.4)+off;
+        if(mob)x+=j;else y+=j;
+        if(prev)len+=Math.hypot(x-prev[0],y-prev[1]);prev=[x,y];d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+      at.push(len);}
+    return [d,at];};
+  const [d1,at]=line(1.1,0),[d2]=line(2,1.6);
+  p1.setAttribute('d',d1);p2.setAttribute('d',d2);
+  const L1=p1.getTotalLength(),L2=p2.getTotalLength();
+  p1.style.strokeDasharray=L1;p2.style.strokeDasharray=L2;
+  const pg=el.closest('.page');let R=0,q=el;while(q&&q!==pg){R+=q.offsetTop;q=q.offsetParent;}
+  RM={el,p1,p2,pen,stops,at,L1,L2,pg,R};}
+function route(){if(!RM)return;const r=RM.el.getBoundingClientRect(),vh=innerHeight;
+  /* finish drawing before this page starts to turn */
+  const end=RM.R-(RM.pg.offsetHeight-vh)+12,start=vh*.95,e=reduce?1:cl((start-r.top)/Math.max(60,start-end));
+  RM.p1.style.strokeDashoffset=RM.L1*(1-e);RM.p2.style.strokeDashoffset=RM.L2*(1-e);
+  const pt=RM.p1.getPointAtLength(RM.L1*e);RM.pen.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+  RM.pen.style.opacity=e>0&&e<1?1:0;
+  RM.stops.forEach((s,i)=>s.classList.toggle('on',e>0&&RM.L1*e>=RM.at[i]-1));}
+
+/* HEADER: out of the way while reading down; back on scroll up, at the top, or when the pointer goes up there */
+const topbar=$('.top');let lastY=scrollY,nearTop=false;
+function hdr(ok){const y=scrollY;
+  if(cur>=0)topbar.classList.add('hide');
+  else if(!ok||y<D+80||nearTop)topbar.classList.remove('hide');
+  else if(y>lastY+3)topbar.classList.add('hide');
+  else if(y<lastY-3)topbar.classList.remove('hide');
+  lastY=y;}
+addEventListener('mousemove',e=>{const n=e.clientY<90;if(n!==nearTop){nearTop=n;if(n&&cur<0)topbar.classList.remove('hide');}},{passive:true});
+topbar.addEventListener('focusin',()=>topbar.classList.remove('hide'));
 
 /* active section in the nav */
 const links=$$('.nav a'),ids=links.map(a=>a.getAttribute('href').slice(1));
 function active(){let cur='';ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id;});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
 
 let tk=false;
-function frame(){tk=false;const ok=intro();folds(ok);stack(ok);active();}
+function frame(){tk=false;const ok=intro();turn(ok);route();active();hdr(ok);}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame);}},{passive:true});
-addEventListener('resize',()=>{fitAll();layout();frame();});
+addEventListener('resize',()=>{fitAll();layout();endTurn();buildRoute();frame();});
 /* nav links skip the intro */
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
   if(sheet.classList.contains('fx')){scrollTo(0,D);requestAnimationFrame(()=>{frame();el.scrollIntoView({behavior:'smooth'});});}else el.scrollIntoView({behavior:reduce?'auto':'smooth'});}));
-layout();fitAll();frame();
-if(document.fonts)document.fonts.ready.then(()=>{fitAll();frame();});
+layout();fitAll();buildRoute();frame();
+if(document.fonts)document.fonts.ready.then(()=>{fitAll();buildRoute();frame();});
+addEventListener('load',()=>{buildRoute();frame();});
 
 /* checkout hook: set the public Razorpay key ID once live. Never the secret. */
 const RAZORPAY_KEY_ID="",CREATE_ORDER_URL="/api/create-order";
