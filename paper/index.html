@@ -44,8 +44,8 @@ a{color:inherit}
 /* the sheet: lighter paper, texture, outer border */
 .sheet{position:relative;margin:var(--m);background:var(--paper);border:1.5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink)}
 .sheet.fx{position:fixed;top:var(--m);left:var(--m);right:var(--m);margin:0;transform-origin:50% 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ink),0 40px 80px -30px rgba(0,0,0,.7)}
-.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.5;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.42;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E")}
 .in{padding-inline:var(--pad)}
 
 /* header: name + plain navigation, always visible */
@@ -83,7 +83,9 @@ a{color:inherit}
 /* pages + folds */
 .page{position:relative;background:var(--paper);transform-origin:50% 0}
 .page + .page{border-top:1.5px solid var(--ink)}
-.page::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0));opacity:var(--c,0);z-index:3}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 35%,rgba(0,0,0,0) 70%,rgba(255,255,255,.35));opacity:var(--c,0);z-index:6}
+.folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 10px;border-bottom:1px solid var(--rule);font:500 .78rem var(--mono);color:var(--ink-3);letter-spacing:.03em}
+.folio b{font:1.05rem/1 var(--black);color:var(--ink);letter-spacing:0;font-weight:400}
 .sec{padding-block:clamp(48px,6vw,88px)}
 .sec + .sec{border-top:1px solid var(--rule)}
 .head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:16px;margin-bottom:clamp(28px,3.4vw,44px);align-items:end}
@@ -259,6 +261,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ===== PAGE 2: HOW IT WORKS ===== -->
 <div class="page" id="how">
+  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 2 of 4</span></div>
   <section class="sec in">
     <div class="prob">
       <div>
@@ -288,6 +291,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ===== PAGE 3: WHAT'S INSIDE ===== -->
 <div class="page" id="inside">
+  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 3 of 4</span></div>
   <section class="sec in">
     <div class="head"><h2 class="h"><span>Everything you check.</span><span class="gr">In one morning paper.</span></h2><p class="deck">Around 11 pages, in the same order every day. Here is what's inside, with figures from the 13 November 2026 edition.</p></div>
     <div class="grid">
@@ -321,6 +325,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ===== PAGE 4: PLANS ===== -->
 <div class="page" id="plans">
+  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 4 of 4</span></div>
   <section class="sec in">
     <div class="head"><h2 class="h"><span>Less than a cup of tea.</span><span class="gr">Every trading day.</span></h2><p class="deck">Pay once for the period you choose. Nothing renews on its own, and we remind you before your plan ends.</p></div>
     <div class="plans">
@@ -408,9 +413,10 @@ function intro(){
 const pages=$$('.page').slice(1);
 function folds(ok){pages.forEach(pg=>{
   if(!ok||reduce){pg.style.transform='';pg.style.setProperty('--c',0);return;}
-  const t=pg.getBoundingClientRect().top,p=cl((innerHeight-t)/(innerHeight*.75)),e=1-Math.pow(1-p,3);
-  if(e>=1||t>innerHeight){pg.style.transform='';pg.style.setProperty('--c',0);return;}
-  pg.style.transform=`perspective(2200px) rotateX(${(1-e)*-(innerWidth<700?18:34)}deg)`;pg.style.setProperty('--c',(1-e).toFixed(3));
+  const t=pg.getBoundingClientRect().top,p=cl((innerHeight-t)/(innerHeight*.8)),e=p*p*(3-2*p);
+  if(e>=1||t>innerHeight){pg.style.transform='';pg.style.transformOrigin='';pg.style.setProperty('--c',0);return;}
+  pg.style.transformOrigin=`0 ${Math.round(innerHeight*.5-t)}px`;
+  pg.style.transform=`perspective(${innerWidth<700?1200:2000}px) rotateY(${(1-e)*-(innerWidth<700?60:84)}deg)`;pg.style.setProperty('--c',(1-e).toFixed(3));
 });}
 
 /* step cards arrive as one deck and fan out (desktop) */
