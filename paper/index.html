@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Stonkzz Daily</title>
+<meta name="description" content="A morning paper on the Indian stock market, every trading day. NIFTY levels, the mood index, options data, FII/DII flows, gold and silver, and the news that matters. On your phone by 8:00 AM IST.">
+<meta name="theme-color" content="#C9C1B6">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Stonkzz Daily">
+<meta property="og:title" content="The Stonkzz Daily: know the market before it opens">
+<meta property="og:description" content="A morning paper on the Indian market, on your phone by 8:00 AM IST.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@stonkz_daily">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* the paper-on-the-table intro: only on a fresh load at the top of the page */
+(function(){try{
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm&&!location.hash){document.documentElement.classList.add('intro');if('scrollRestoration' in history)history.scrollRestoration='manual';}
+}catch(e){}})();
+</script>
+<style>
+/* =================================================================
+   THE STONKZZ DAILY — newspaper edition, v2
+   One 12-column grid for the whole paper. Same gutter everywhere,
+   column rules sit in the middle of the gutter, every module is a
+   rectangle and columns in a row end together.
+   ================================================================= */
+:root{
+  color-scheme:light;
+  --paper:#C9C1B6;
+  --paper-hi:#D7D0C6;
+  --paper-lo:#BCB3A7;
+  --table:#2B2926;
+  --ink:#1D1D1B;
+  --ink-2:#45413D;
+  --ink-3:#6E6862;
+  --rule:rgba(29,29,27,.85);
+  --rule-soft:rgba(29,29,27,.28);
+  --green:#12A845;
+  --green-ink:#0B5A2A;
+  --red:#C21B1B;
+
+  --display:'Noto Serif Display',Didot,'Bodoni 72',Georgia,serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --black:'UnifrakturMaguntia','Old English Text MT',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bri:'Bricolage Grotesque','Hanken Grotesk',system-ui,sans-serif;
+  --hk:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  --gut:max(16px,2vw);     /* page margin */
+  --g:clamp(20px,2.4vw,36px); /* column gutter */
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.13;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+
+/* ---------- the grid ---------- */
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.g12 > *{grid-column:span 12;min-width:0}
+@media(min-width:900px){
+  .s2{grid-column:span 2!important}.s3{grid-column:span 3!important}.s4{grid-column:span 4!important}.s5{grid-column:span 5!important}
+  .s6{grid-column:span 6!important}.s7{grid-column:span 7!important}.s8{grid-column:span 8!important}.s12{grid-column:span 12!important}
+  /* column rule in the middle of the gutter */
+  .ruled > *{position:relative}
+  .ruled > *:not(.first)::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--g) / -2);border-left:1px solid var(--rule)}
+  .ruled.soft > *:not(.first)::before{border-color:var(--rule-soft)}
+}
+@media(max-width:899px){
+  .ruled > * + *{border-top:1px solid var(--rule-soft)}
+}
+
+/* ---------- type ---------- */
+.caps{font-family:var(--display);font-stretch:62.5%;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.caps.w6{font-weight:600}
+.g{color:var(--green-ink)}
+.r{color:var(--red)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.dropcap::first-letter{float:left;font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:3.6em;line-height:.8;padding:.06em .1em 0 0;margin-top:.04em;color:var(--paper);background:var(--ink);margin-right:.18em}
+.hd{font-size:clamp(2.8rem,4.9vw,5.4rem)}
+.hd span{display:block}
+.deck{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.4;color:var(--ink-2);max-width:46ch}
+@media(min-width:700px){.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+
+/* ---------- buttons: plain rectangles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;line-height:1;color:var(--paper);background:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:4px;padding:.95em 1.5em .85em;min-height:52px;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{font-size:1rem;padding:.6em 1.1em .5em;min-height:0}
+.btn.full{width:100%}
+.link{font-family:var(--serif);font-style:italic;font-size:1.05rem;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.link:hover{color:var(--green-ink);border-color:var(--green-ink)}
+
+/* ---------- intro: the paper lies on the table, flips over, zooms in ---------- */
+.back{display:none}
+html.intro body{overflow:hidden}
+html.intro .stage{position:fixed;inset:0;z-index:150;background:radial-gradient(120% 90% at 50% 40%,#3A3733 0%,var(--table) 70%);perspective:1700px;overflow:hidden;cursor:pointer}
+html.intro .sheet{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;animation:paperIn 3.1s .45s cubic-bezier(.7,0,.25,1) both}
+html.intro #paper{height:100vh;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.7);background:var(--paper)}
+html.intro .back{display:flex;position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);box-shadow:0 50px 90px -30px rgba(0,0,0,.7);flex-direction:column;padding:4vh 5vw;gap:2.2vh;overflow:hidden}
+@keyframes paperIn{
+  0%  {transform:translate3d(0,7vh,0) scale(.34) rotateX(62deg) rotateZ(-15deg) rotateY(180deg)}
+  14% {transform:translate3d(0,7vh,0) scale(.34) rotateX(62deg) rotateZ(-15deg) rotateY(180deg)}
+  48% {transform:translate3d(0,2vh,160px) scale(.4) rotateX(50deg) rotateZ(-6deg) rotateY(0deg)}
+  60% {transform:translate3d(0,2vh,0) scale(.42) rotateX(48deg) rotateZ(-5deg) rotateY(0deg)}
+  100%{transform:translate3d(0,0,0) scale(1) rotateX(0deg) rotateZ(0deg) rotateY(0deg)}
+}
+.back .bm{font-family:var(--black);font-size:9vw;line-height:1;text-align:center;border-bottom:6px double var(--ink);padding-bottom:1vh}
+.back .bh{font-family:var(--display);font-stretch:62.5%;font-weight:800;text-transform:uppercase;font-size:8vw;white-space:nowrap;line-height:.84;text-align:center;background:var(--ink);color:var(--paper);padding:1vh 0 0}
+.back .bc{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:3vw}
+.back .bc i{display:block;border-top:2px solid var(--ink);background:repeating-linear-gradient(180deg,rgba(29,29,27,.42) 0 3px,transparent 3px 14px);background-position:0 18px;background-repeat:repeat-y}
+.back::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(255,255,255,.25))}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:120;background:var(--paper);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;gap:1rem}
+.tb-left{font-family:var(--serif);font-size:.9rem;color:var(--ink-2)}
+.tb-mast{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink)}
+.tb-mast img{width:20px;height:auto}
+.tb-mast span{font-family:var(--black);font-size:1.55rem;line-height:1}
+.tb-right{display:flex;justify-content:flex-end;align-items:center;gap:1rem}
+.burger{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;padding:0 4px}
+.burger i{display:block;width:26px;height:1.5px;background:var(--ink);transition:width .3s}
+.burger i:last-child{width:18px}
+.burger:hover i:last-child{width:26px}
+@media(max-width:640px){.tb-left{display:none}.topbar .wrap{grid-template-columns:auto 1fr auto}.tb-mast span{font-size:1.3rem}.tb-right .btn{display:none}}
+
+/* ---------- torn-paper menu ---------- */
+.menu{position:fixed;left:0;right:0;top:0;z-index:200;background:var(--paper-hi);transform:translateY(-112%);transition:transform .7s var(--ease);padding:calc(76px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-left,0px)) 70px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.menu.open{transform:translateY(0)}
+.menu .close{position:absolute;right:max(var(--gut),env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-family:var(--mono);font-size:1.4rem}
+.menu nav{max-width:1480px;margin:0 auto;display:grid}
+.menu nav a{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:.35rem 0 .2rem;font-size:clamp(2.6rem,7vw,5.6rem)}
+.menu nav a:last-child{border-bottom:1px solid var(--rule)}
+.menu nav a:hover{color:var(--green-ink)}
+.menu .torn{position:absolute;left:0;right:0;bottom:-23px;width:100%;height:24px;display:block}
+.menu-veil{position:fixed;inset:0;z-index:190;background:rgba(29,29,27,.35);opacity:0;pointer-events:none;transition:opacity .5s}
+.menu-veil.open{opacity:1;pointer-events:auto}
+
+/* ---------- front reel ---------- */
+.reel{border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.reel::-webkit-scrollbar{display:none}
+.reel.drag{cursor:grabbing}
+.reel-track{display:flex;width:max-content;padding-block:22px}
+.rc{width:clamp(240px,22vw,320px);padding:0 calc(var(--g) / 2);border-left:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:.6rem;user-select:none}
+.rc:first-child{border-left:0;padding-left:max(var(--gut),env(safe-area-inset-left,0px))}
+.rc .shot{aspect-ratio:16/10;overflow:hidden;background:#fff;outline:1px solid var(--rule-soft)}
+.rc .shot img{width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.rc h3{font-size:1.45rem;line-height:.92;min-height:1.84em}
+.rc p{font-size:.88rem;line-height:1.38;color:var(--ink-2)}
+.rc.intro{justify-content:center;gap:.8rem}
+.rc.intro h2{font-size:clamp(2.6rem,3.4vw,3.4rem)}
+.rc.intro p{font-size:1.05rem;color:var(--ink)}
+
+/* ---------- the masthead block ---------- */
+.block{background:var(--ink);color:var(--paper);margin-top:18px;overflow:hidden}
+.fit{display:block;width:max-content;margin:0 auto;white-space:nowrap;text-align:center;font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;line-height:.84;padding:.06em 0 .02em;font-size:22vw}
+.mbr{display:none}
+@media(max-width:640px){.mbr{display:inline}}
+.dbl{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+/* ---------- lead story ---------- */
+.lead{border-bottom:1px solid var(--rule)}
+.lead-l{padding:28px 0;display:flex;flex-direction:column;gap:24px}
+.lead-r{padding:28px 0;display:flex;flex-direction:column;gap:12px}
+.lead-l h2{font-size:clamp(3.4rem,8.4vw,8.8rem)}
+.lead-l h2 .l2{display:block}
+.lead-copy{font-size:1.06rem;line-height:1.5}
+.lead-list{border-top:1px solid var(--rule);align-self:start}
+.lead-list li{list-style:none;border-bottom:1px solid var(--rule-soft);font-size:clamp(1.5rem,2.1vw,2rem);padding:.24rem 0 .14rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:1.2rem 1.6rem;align-items:center}
+.small{font-size:.9rem;color:var(--ink-2)}
+.proof{display:flex;align-items:center;gap:.7rem;border-top:1px solid var(--rule-soft);padding-top:.9rem;font-size:.95rem;margin-top:auto}
+.proof b{font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:1.6rem;line-height:1}
+.proof svg{width:22px;height:22px;color:var(--red);flex:none}
+.front{flex:1;position:relative;background:var(--paper-lo);min-height:440px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6% 0}
+.front img.sheet{position:relative;width:min(58%,420px);box-shadow:0 34px 60px -26px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08);transition:transform .6s var(--ease)}
+.front:hover img.sheet{transform:translateY(-6px)}
+.front img.art{position:absolute;width:28%;right:3%;bottom:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.caption{font-family:var(--serif);font-size:.88rem;color:var(--ink-2)}
+@media(min-width:900px){.lead .g12 > *{padding-block:28px}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--red);color:#F4EEE6;overflow:hidden;display:flex;align-items:stretch;border-bottom:1px solid var(--ink)}
+.ticker .lab{flex:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;padding:.75rem 1rem;display:flex;align-items:center;z-index:2;padding-left:max(1rem,env(safe-area-inset-left,0px))}
+.ticker .run{overflow:hidden;flex:1;display:flex}
+.ticker .track{display:flex;gap:2.4rem;width:max-content;align-items:center;padding-left:1.4rem;animation:tick 70s linear infinite;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;white-space:nowrap}
+.ticker:hover .track{animation-play-state:paused}
+.ticker .track b{font-weight:600;margin-right:.45em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(56px,6vw,88px)}
+.sec .dbl{margin-bottom:clamp(28px,3.4vw,48px)}
+.head{row-gap:18px;margin-bottom:clamp(28px,3.4vw,48px);align-items:end}
+.head .deck{align-self:end}
+
+/* problem */
+.cols2{columns:1;column-gap:var(--g);column-rule:1px solid var(--rule-soft);margin-top:26px}
+@media(min-width:700px){.cols2{columns:2}}
+.cols2 p{margin-bottom:.8em;font-size:1.04rem}
+.art-col{display:flex;flex-direction:column;gap:var(--g)}
+@media(max-width:899px){.art-col{padding-top:28px;margin-top:28px}}
+.box{border:1.5px dashed var(--ink);padding:20px 22px;background:var(--paper-hi)}
+.box h4{font-size:1.7rem;margin-bottom:.6rem}
+.box table{width:100%;border-collapse:collapse;font-size:.96rem}
+.box td{padding:.45rem 0;border-bottom:1px solid var(--rule-soft)}
+.box td:last-child{text-align:right;font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+.box .tot td{border-bottom:0;padding-top:.8rem;font-weight:600}
+.box .tot td:last-child{font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:1.9rem;color:var(--red)}
+.box .vs{margin-top:.6rem;border-top:1.5px solid var(--ink);padding-top:.7rem;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.box .vs b{font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:1.9rem;color:var(--green-ink)}
+.art-panel{flex:1;min-height:180px;background:var(--paper-lo);display:flex;align-items:center;justify-content:center}
+.art-panel img{width:min(62%,240px)}
+
+/* banner headline across the full measure */
+.banner{overflow:hidden}
+.banner .fit{margin:0;font-weight:800;line-height:.84;padding:0}
+
+/* ---------- stacked cards (the inspo card deck) ---------- */
+.stackrow{position:relative}
+.card{position:relative;z-index:1;background:var(--paper-hi);border:2px solid var(--ink);border-radius:12px;padding:30px 30px 28px;display:flex;flex-direction:column;gap:.7rem;box-shadow:0 22px 34px -22px rgba(0,0,0,.55);will-change:transform}
+.card::after{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink);border-radius:7px;pointer-events:none}
+.card > *{position:relative;z-index:1}
+.stackrow > .card:nth-child(2){z-index:2}.stackrow > .card:nth-child(3){z-index:3}
+@media(max-width:899px){
+  .stackrow{display:flex;flex-direction:column;gap:22px}
+  .stackrow > .card{position:sticky}
+  .stackrow > .card:nth-child(1){top:calc(74px + env(safe-area-inset-top,0px))}
+  .stackrow > .card:nth-child(2){top:calc(92px + env(safe-area-inset-top,0px))}
+  .stackrow > .card:nth-child(3){top:calc(110px + env(safe-area-inset-top,0px))}
+}
+@media(min-width:900px){.stackrow{row-gap:0}.stackrow > .card{grid-column:span 4}}
+
+/* how it works cards */
+.step img{width:104px;height:104px;object-fit:contain;margin:-6px 0 0 -6px}
+.step .t{font-size:clamp(2.6rem,4vw,3.8rem);white-space:nowrap}
+.step h3{font-size:1.75rem}
+.step p{font-size:1rem;color:var(--ink-2)}
+.step.bell .t{color:var(--green-ink)}
+.how-deck{margin-top:22px;row-gap:14px}
+.how-deck .deck{max-width:none}
+
+/* eleven pages module */
+.eleven{align-items:stretch}
+.eleven .pic{background:#fff;outline:1px solid var(--rule-soft);overflow:hidden;min-height:300px;position:relative}
+.eleven .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.words{display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid var(--rule)}
+.words .wl{display:block;white-space:nowrap;font-family:var(--display);font-stretch:62.5%;font-weight:800;text-transform:uppercase;line-height:.9;padding:.08em 0 .02em}
+.words .wl > span{display:inline-block}
+.words .wl:last-child{border-bottom:1px solid var(--rule)}
+.words .wl + .wl{border-top:1px solid var(--rule)}
+.words-row{border-bottom:1px solid var(--rule)}
+.words-row + .words-row{border-top:0}
+.blk{background:var(--ink);color:var(--paper);padding:0 .1em}
+@media(max-width:899px){.eleven .pic{min-height:0;aspect-ratio:4/3;margin-bottom:22px}}
+.stats{margin-top:var(--g);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stat{padding:16px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.stat b{font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:clamp(2.8rem,4.4vw,4.4rem);line-height:.85}
+.stat span{font-size:1rem;color:var(--ink-2);text-align:right}
+@media(max-width:899px){.stats .stat{grid-column:span 6}.stats .stat:nth-child(2){border-top:0}}
+
+/* ---------- markets: set in the Stonkzz brand fonts ---------- */
+.brand{font-family:var(--hk)}
+.brand .hd{font-family:var(--bri);font-stretch:100%;font-weight:700;text-transform:none;letter-spacing:-.045em;line-height:.95;font-size:clamp(2.6rem,4.6vw,5rem)}
+.brand .deck{font-family:var(--hk);font-style:normal;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.mkt{border-top:1px solid var(--rule)}
+.cell{padding-block:24px;border-bottom:1px solid var(--rule-soft)}
+.cell h3{font-family:var(--bri);font-weight:700;font-size:clamp(1.45rem,1.9vw,1.8rem);letter-spacing:-.025em;line-height:1.05;margin-bottom:.4rem}
+.cell > p{font-size:.95rem;color:var(--ink-2);max-width:46ch}
+.viz{margin-top:18px}
+.gauge{width:100%;max-width:300px;display:block;margin:0 auto}
+.gauge-v{text-align:center;font-family:var(--bri);font-weight:700;font-size:2rem;letter-spacing:-.03em;line-height:1;color:var(--green-ink)}
+.gauge-s{text-align:center;font-size:.9rem;color:var(--ink-3);margin-top:.35rem}
+.heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+@media(max-width:520px){.heat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.heat div{padding:.75rem .6rem .6rem;font-family:var(--mono);font-size:.72rem;color:#F4EEE6;min-width:0}
+.heat b{display:block;font-weight:600;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .p3{background:#0E7A36}.heat .p2{background:#2E9450}.heat .n3{background:#A81818}.heat .n2{background:#C24A3E}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.5rem;font-family:var(--mono);font-size:.66rem;color:var(--ink-3)}
+.legend i{flex:1;height:5px;background:linear-gradient(90deg,#A81818,#D9D1C6,#0E7A36)}
+table.np{width:100%;border-collapse:collapse;font-size:.95rem}
+table.np th{font-size:.82rem;font-weight:600;text-align:left;color:var(--ink-3);border-bottom:1.5px solid var(--ink);padding:.35rem 0}
+table.np th:last-child,table.np td:last-child{text-align:right}
+table.np td{padding:.5rem 0;border-bottom:1px solid var(--rule-soft)}
+table.np td:not(:first-child){font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.up{color:var(--green-ink)}.dn{color:var(--red)}
+.bars{display:grid;gap:8px;margin-bottom:14px}
+.bars .row{display:grid;grid-template-columns:2.6rem 1fr;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.7rem}
+.bars .tr{height:14px;position:relative;background:rgba(29,29,27,.08)}
+.bars .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.bars .tr i{position:absolute;top:0;bottom:0}
+.bars .tr i.b{left:50%;background:#0E7A36}.bars .tr i.s{right:50%;background:#A81818}
+.score{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem}
+.score b{font-family:var(--bri);font-weight:800;font-size:3.2rem;letter-spacing:-.04em;line-height:.9;color:var(--red)}
+.score span{color:var(--ink-2)}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+@media(min-width:620px){.sig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sig li{list-style:none;font-size:.92rem;border-bottom:1px solid var(--rule-soft);padding:.45rem 0}
+.news li{list-style:none;border-bottom:1px solid var(--rule-soft);padding:.7rem 0;font-family:var(--bri);font-weight:600;font-size:1.15rem;letter-spacing:-.015em;line-height:1.2}
+.also{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+.also li{list-style:none;font-family:var(--bri);font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+.also li::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--green);margin-right:.5em;vertical-align:.1em}
+.read{margin-top:16px;font-family:var(--bri);font-weight:600;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25;border-top:1px solid var(--rule-soft);padding-top:14px}
+.note{margin-top:18px;font-size:.88rem;color:var(--ink-3)}
+
+/* opinion */
+.ops{border-top:1px solid var(--rule)}
+.op{padding-block:26px 4px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-content:start}
+@media(min-width:900px){.op{display:flex;flex-direction:column;gap:14px}}
+.op img{width:110px;height:110px;object-fit:contain}
+@media(min-width:900px){.op img{width:150px;height:150px}}
+.op h3{font-size:clamp(1.6rem,2vw,2rem);margin-bottom:.45rem;min-height:1.72em}
+@media(max-width:899px){.op h3{min-height:0}}
+.op p{font-size:1rem;color:var(--ink-2)}
+
+/* pricing cards */
+.plan .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.plan h3{font-size:2.2rem}
+.pop-tag{font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;font-size:1rem;line-height:1;background:var(--ink);color:var(--paper);padding:.45em .7em .35em;border-radius:3px;white-space:nowrap}
+.plan .pr{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:.8rem}
+.plan .pr b{font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:clamp(4rem,5.6vw,5.2rem);line-height:.82}
+.plan .pr s{color:var(--ink-3);font-size:1.05rem}
+.plan .pr span{color:var(--ink-2);font-style:italic}
+.plan .pd{color:var(--green-ink);font-weight:600}
+.plan ul{border-top:1px solid var(--rule);padding-top:.8rem;display:grid;gap:.4rem;margin-bottom:.6rem}
+.plan li{list-style:none;padding-left:1.3em;position:relative;font-size:.98rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green-ink);font-weight:600}
+.plan .btn{margin-top:auto}
+.trust{margin-top:26px;color:var(--ink-2);font-size:.98rem}
+
+/* team */
+.tstats{border-top:1px solid var(--rule)}
+.ts{padding-block:22px 4px}
+.ts b{display:block;font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:clamp(3.4rem,5.6vw,5.4rem);line-height:.82}
+.ts h3{font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;font-size:1.4rem;line-height:1;color:var(--green-ink);margin:.7rem 0 .3rem}
+.ts p{color:var(--ink-2);font-size:.98rem}
+
+/* letters */
+.qa{border-top:1px solid var(--rule)}
+.qa details{border-bottom:1px solid var(--rule)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1rem 0;font-family:var(--display);font-stretch:75%;font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.15}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--mono);font-size:1.4rem;font-weight:400;transition:transform .3s var(--ease)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa .a{padding:0 2.5rem 1.2rem 0;font-size:1.02rem;color:var(--ink-2);max-width:66ch}
+@media(max-width:899px){.letters .qa{margin-top:26px}}
+
+/* closing */
+.closing .block{margin-top:clamp(36px,5vw,64px)}
+.close-row{padding-block:28px;align-items:center;row-gap:20px;border-bottom:1px solid var(--rule)}
+.close-row h2{font-size:clamp(2.4rem,4.4vw,4.4rem)}
+.close-row img{width:150px;height:150px;object-fit:contain;justify-self:end}
+@media(max-width:899px){.close-row img{justify-self:start;width:120px;height:120px}}
+
+/* footer */
+.foot{padding-block:clamp(40px,5vw,64px) calc(clamp(30px,4vw,48px) + env(safe-area-inset-bottom,0px))}
+.foot .mast{font-family:var(--black);font-size:clamp(3rem,9vw,7.6rem);line-height:1;text-align:center;padding-bottom:.15em}
+.foot-cols{padding-block:24px;border-bottom:1px solid var(--rule);row-gap:22px;border-top:1px solid var(--rule)}
+.foot h4{font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;font-size:1.25rem;line-height:1;margin-bottom:.7rem}
+.foot ul{list-style:none;display:grid;gap:.4rem}
+.foot a{text-decoration:none}.foot a:hover{color:var(--green-ink)}
+.foot .motto{font-family:var(--display);font-stretch:62.5%;font-weight:700;text-transform:uppercase;font-size:2rem;line-height:.95}
+@media(max-width:899px){.foot-cols > * + *{padding-top:18px}}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;padding-top:18px;font-size:.84rem;color:var(--ink-2)}
+.foot-bottom .disc{max-width:72ch}
+
+/* floating CTA */
+.fab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);z-index:110;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);transition:transform .5s var(--ease),background .25s,color .25s}
+.fab.show{transform:translate(-50%,0)}
+.fab:hover{background:var(--paper)}
+
+/* toast */
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-30px);opacity:0;z-index:250;background:var(--ink);color:var(--paper);font-size:.95rem;padding:.8rem 1.2rem;max-width:min(92vw,460px);transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green-ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.7rem 1rem;z-index:400}
+.skip:focus{left:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a href="#plans" class="skip">Skip to plans</a>
+
+<div class="stage" id="stage">
+<div class="sheet" id="sheet">
+
+<!-- back page, seen while the paper lies face down -->
+<div class="back" aria-hidden="true">
+  <div class="bm">The Stonkzz Daily</div>
+  <div class="bh">Every trading day</div>
+  <div class="bc"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div id="paper">
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="tb-left">Chennai, India</div>
+    <a href="#" class="tb-mast" aria-label="The Stonkzz Daily, home"><img src="assets/logo.png" alt="" width="20" height="26"><span>The Stonkzz Daily</span></a>
+    <div class="tb-right">
+      <a href="#plans" class="btn sm">Subscribe</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ FRONT REEL ============ -->
+<section aria-label="Pages from the 13 November 2026 edition">
+  <div class="reel" id="reel">
+    <div class="reel-track">
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p01.webp" alt="Page 1 of The Stonkzz Daily, 13 November 2026" width="760" height="1076"></div>
+        <h3 class="caps">Nifty stalls in a tight range</h3>
+        <p>Index closes at 25,255.05 (+0.84%) after twice failing the 25,370 to 25,425 zone.</p>
+      </article>
+      <article class="rc intro">
+        <h2 class="caps">Inside today</h2>
+        <p>Eleven pages from the 13 November edition. Drag to turn them.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p02.webp" alt="Page 2, Market Mood Index" width="760" height="1076"></div>
+        <h3 class="caps">Mood rockets into extreme greed</h3>
+        <p>The Market Mood Index climbs from 76.20 to 82.38, with the day's top gainers and losers.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p03.webp" alt="Page 3, open interest" width="760" height="1076"></div>
+        <h3 class="caps">Call writers build a wall at 25,500</h3>
+        <p>Open interest by strike, and where puts are massing.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p04.webp" alt="Page 4, put-call ratio" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">PCR eases from near 1.00</h3>
+        <p>The put-call ratio through the day, read in plain words.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p05.webp" alt="Page 5, NIFTY heatmap" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">A divided board</h3>
+        <p>Financial services shine while autos and oil &amp; gas bleed. Sector scoreboard included.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p06.webp" alt="Page 6, news desk" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">The news desk</h3>
+        <p>Market news, the IPO corner, deals and flows, and key stocks to watch.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p07.webp" alt="Page 7, FII and DII flows" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">Foreign funds pour in ₹63,614 Cr</h3>
+        <p>FII and DII flows, day by day and over 7 and 10 sessions.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p08.webp" alt="Page 8, India VIX and crypto" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">Volatility steadies at 16.62</h3>
+        <p>India VIX, plus Bitcoin and Ethereum in dollars.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p09.webp" alt="Page 9, global markets and the Stonkzz Score" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">Global markets retreat</h3>
+        <p>Key global indices, the rupee against five currencies, and the Stonkzz Score.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p10.webp" alt="Page 10, gold and silver rates in Chennai" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">Gold slips ₹1 to ₹13,979 a gram</h3>
+        <p>Chennai gold and silver rates, with the last 15 days.</p>
+      </article>
+      <article class="rc">
+        <div class="shot"><img src="assets/report/p11.webp" alt="Page 11, legal information and data sources" width="760" height="1076" loading="lazy"></div>
+        <h3 class="caps">Sources, named</h3>
+        <p>Where every number comes from, and what the report is and is not.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1 class="block"><span class="fit" data-fit>Stonkzz<br class="mbr"> Daily</span></h1>
+    <div class="dbl"></div>
+
+    <!-- ============ LEAD STORY ============ -->
+    <div class="lead">
+      <div class="g12 ruled">
+        <div class="lead-l s6 first">
+          <h2 class="caps">Know the market <span class="l2 g">before it opens!</span></h2>
+          <div class="g12" style="row-gap:22px">
+            <p class="lead-copy dropcap s6 just">A morning paper on the Indian market, every trading day. NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the news that matters, on your phone by 8:00 AM IST.</p>
+            <ul class="lead-list s6">
+              <li class="caps w6">NIFTY levels</li>
+              <li class="caps w6">Mood index</li>
+              <li class="caps w6">Options data</li>
+              <li class="caps w6">FII · DII flows</li>
+              <li class="caps w6">Gold &amp; silver</li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a href="#plans" class="btn">Subscribe from ₹149</a>
+            <a href="#markets" class="link">See what's inside →</a>
+          </div>
+          <p class="small">No auto-renewal. 5-day refund. Secure payment by Razorpay.</p>
+          <div class="proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg><span><b>1,50,000+</b> already learn with Stonkzz on YouTube</span></div>
+        </div>
+        <div class="lead-r s6">
+          <figure class="front">
+            <img class="sheet" src="assets/report/p01.webp" alt="Front page of The Stonkzz Daily, 13 November 2026" width="760" height="1076">
+          </figure>
+          <p class="caption">Front page of the 13 November 2026 edition. Eleven pages, on your phone by 8:00 AM.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Figures from the 13 November 2026 edition">
+  <div class="lab">13 Nov</div>
+  <div class="run"><div class="track" id="track">
+    <span><b>NIFTY 50</b>25,255.05 ▲ 0.84%</span>
+    <span><b>GIFT NIFTY</b>25,252.5 ▼ 0.19%</span>
+    <span><b>INDIA VIX</b>16.62</span>
+    <span><b>MOOD INDEX</b>82.38 Extreme greed</span>
+    <span><b>PCR</b>0.85</span>
+    <span><b>FII 7D</b>+₹63,614 Cr</span>
+    <span><b>DII 7D</b>−₹42,764 Cr</span>
+    <span><b>GOLD 24K/G</b>₹13,979</span>
+    <span><b>SILVER/KG</b>₹1,99,900</span>
+    <span><b>USD/INR</b>₹94.03</span>
+    <span><b>DOW</b>52,297.09 ▼ 0.36%</span>
+    <span><b>NASDAQ</b>25,366.09 ▼ 0.39%</span>
+    <span><b>FTSE 100</b>10,835.50 ▲ 0.78%</span>
+    <span><b>BITCOIN</b>$71,076 ▼ 3.46%</span>
+  </div></div>
+</div>
+
+<!-- ============ THE PROBLEM ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="g12 ruled">
+      <div class="s8 first">
+        <h2 class="caps hd" data-rv><span>Too many tabs</span><span class="r">before 9:15.</span></h2>
+        <p class="deck" style="margin-top:20px" data-rv>By the time you have the full picture, the opening bell has already rung.</p>
+        <div class="cols2 just" data-rv>
+          <p class="dropcap">Index app. A news site. Someone's FII/DII screenshot. A gold rate page. A US futures ticker. Every morning starts with the same pile of tabs, and every morning the picture comes together a little too late.</p>
+          <p>Stonkzz Daily puts the whole morning in one report, in the same order every day, so you always know where to look. Read it with your tea, and walk into 9:15 already knowing the levels, the flows and the headlines.</p>
+        </div>
+      </div>
+      <aside class="art-col s4" data-rv>
+        <div class="box">
+          <h4 class="caps">Your morning, right now</h4>
+          <table>
+            <tr><td>Index and futures app</td><td>8 min</td></tr>
+            <tr><td>Two or three news sites</td><td>12 min</td></tr>
+            <tr><td>FII / DII data</td><td>5 min</td></tr>
+            <tr><td>Gold, silver, crude rates</td><td>5 min</td></tr>
+            <tr><td>US and Asian markets</td><td>6 min</td></tr>
+            <tr class="tot"><td>Before you even start</td><td>36 min</td></tr>
+          </table>
+          <div class="vs"><span>With Stonkzz Daily</span><b>1 report</b></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <h2 class="banner" data-rv><span class="fit caps" data-fit>Collect.<br class="mbr"> Compile.<br class="mbr"> <span class="g">Deliver.</span></span></h2>
+    <div class="g12 how-deck">
+      <p class="deck s6">We do the reading overnight. You get the result before the market wakes up.</p>
+    </div>
+    <div class="g12 stackrow" data-stack style="margin-top:clamp(28px,3.4vw,48px)">
+      <div class="card step">
+        <img src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy">
+        <div class="t caps num">07:00–07:30</div>
+        <h3 class="caps">We collect and compile</h3>
+        <p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p>
+      </div>
+      <div class="card step">
+        <img src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy">
+        <div class="t caps num">08:00</div>
+        <h3 class="caps">It lands on your phone</h3>
+        <p>The report arrives in the private subscriber channel. Open it with your morning tea.</p>
+      </div>
+      <div class="card step bell">
+        <img src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy">
+        <div class="t caps num">09:15</div>
+        <h3 class="caps">Market opens</h3>
+        <p>You already know the levels, the flows and the headlines. No scrambling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ELEVEN PAGES ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 eleven">
+      <div class="pic s4" data-rv><img src="assets/report/p05.webp" alt="The NIFTY heatmap page from the 13 November edition" width="760" height="1076" loading="lazy"></div>
+      <div class="words s8" data-fitgroup data-rv>
+        <div class="wl"><span>Eleven</span></div>
+        <div class="wl"><span class="blk">pages.</span></div>
+        <div class="wl"><span>One morning.</span></div>
+      </div>
+    </div>
+    <div class="g12 ruled soft stats" data-rv>
+      <div class="stat s3 first"><b class="num">11</b><span>pages</span></div>
+      <div class="stat s3"><b class="num">10</b><span>signals</span></div>
+      <div class="stat s3"><b class="num">8:00</b><span>ready by</span></div>
+      <div class="stat s3"><b class="num">1.5L+</b><span>learners</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARKETS (brand fonts) ============ -->
+<section class="sec brand" id="markets">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 head">
+      <h2 class="hd s7" data-rv><span>Everything you check.</span><span class="g">In one morning paper.</span></h2>
+      <p class="deck s5" data-rv>Around 11 pages, in the same order every day. Here is what's inside, with figures from the 13 November 2026 edition.</p>
+    </div>
+    <div class="g12 ruled soft mkt">
+      <div class="cell s4 first" data-rv>
+        <h3>Market Mood Index</h3>
+        <p>Fear or greed, scored from 0 to 100, with last week's reading next to this week's.</p>
+        <div class="viz">
+          <svg class="gauge" viewBox="0 0 220 122" aria-hidden="true">
+            <path d="M20.0 110.0 A90 90 0 0 1 55.7 38.2" fill="none" stroke="#A81818" stroke-width="16"/>
+            <path d="M58.5 36.2 A90 90 0 0 1 108.3 20.0" fill="none" stroke="#D27C70" stroke-width="16"/>
+            <path d="M111.7 20.0 A90 90 0 0 1 161.5 36.2" fill="none" stroke="#7DB98D" stroke-width="16"/>
+            <path d="M164.3 38.2 A90 90 0 0 1 200.0 110.0" fill="none" stroke="#0E7A36" stroke-width="16"/>
+            <line x1="110" y1="110" x2="169.5" y2="73.2" stroke="#1D1D1B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="110" cy="110" r="7" fill="#1D1D1B"/>
+            <text x="14" y="121" font-family="IBM Plex Mono, monospace" font-size="8" fill="#6E6862">0</text>
+            <text x="196" y="121" font-family="IBM Plex Mono, monospace" font-size="8" fill="#6E6862">100</text>
+          </svg>
+          <div class="gauge-v num">82.38 Extreme greed</div>
+          <div class="gauge-s">Last week 76.20</div>
+        </div>
+      </div>
+      <div class="cell s8" data-rv>
+        <h3>NIFTY heatmap and sector scoreboard</h3>
+        <p>Which sectors and heavyweights moved the index, sized by market cap, with a plain-English read of the board.</p>
+        <div class="viz">
+          <div class="heat">
+            <div class="p3"><b>HDFCLIFE</b>+4.23%</div><div class="p3"><b>SHRIRAMFIN</b>+3.58%</div><div class="p3"><b>BAJFINANCE</b>+3.36%</div><div class="p2"><b>SBIN</b>+2.38%</div>
+            <div class="n3"><b>ONGC</b>−4.39%</div><div class="n3"><b>HINDUNILVR</b>−2.39%</div><div class="n3"><b>NESTLEIND</b>−2.10%</div><div class="n2"><b>M&amp;M</b>−1.90%</div>
+          </div>
+          <div class="legend"><span>−2%</span><i></i><span>+2%</span></div>
+          <p class="read">13 November: a divided board. Financial services shine, autos and oil &amp; gas bleed.</p>
+        </div>
+      </div>
+      <div class="cell s4 first" data-rv>
+        <h3>FII / DII flows</h3>
+        <p>Net buying and selling by foreign and domestic institutions, in ₹ crore.</p>
+        <div class="viz">
+          <div class="bars">
+            <div class="row"><span>FII</span><div class="tr"><i class="b" style="width:41%"></i></div></div>
+            <div class="row"><span>DII</span><div class="tr"><i class="s" style="width:28%"></i></div></div>
+          </div>
+          <table class="np">
+            <tr><th>Period</th><th>FII</th><th>DII</th></tr>
+            <tr><td>Last 7 days</td><td class="up num">+63,614.43</td><td class="dn">−42,764.01</td></tr>
+            <tr><td>Last 10 days</td><td class="up num">+77,164.46</td><td class="dn">−47,652.57</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="cell s4" data-rv>
+        <h3>Open interest and PCR</h3>
+        <p>Where call and put writers are building positions, and what the put-call ratio says.</p>
+        <div class="viz">
+          <table class="np">
+            <tr><th>Item</th><th>13 Nov</th></tr>
+            <tr><td>Spot</td><td class="num">25,299.35</td></tr>
+            <tr><td>Overall PCR</td><td class="dn">0.85</td></tr>
+            <tr><td>Total call OI</td><td>1,805.64 L</td></tr>
+            <tr><td>Total put OI</td><td>1,539.26 L</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="cell s4" data-rv>
+        <h3>Gold and silver, Chennai</h3>
+        <p>Today's rates, with the change from yesterday and the 15-day trend.</p>
+        <div class="viz">
+          <table class="np">
+            <tr><th>Metal</th><th>Rate</th></tr>
+            <tr><td>Gold 24K, per gram</td><td>₹13,979</td></tr>
+            <tr><td>Gold 22K, per gram</td><td>₹12,814</td></tr>
+            <tr><td>Silver, per kg</td><td>₹1,99,900</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="cell s6 first" data-rv>
+        <h3>The Stonkzz Score</h3>
+        <p>Ten indicators on one dashboard, each marked bullish or bearish, so you see the balance before the open.</p>
+        <div class="viz">
+          <div class="score"><b class="num">6 of 10</b><span>signals bearish on 13 November</span></div>
+          <ul class="sig">
+            <li>NIFTY 50</li><li>Technical analysis</li><li>Market mood</li><li>Options activity</li><li>PCR</li><li>Market heatmap</li><li>FII / DII flows</li><li>India VIX</li><li>GIFT NIFTY</li><li>Global markets</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cell s6" data-rv>
+        <h3>The news desk</h3>
+        <p>Market news, the IPO corner, deals and flows, and the stocks to watch today.</p>
+        <div class="viz">
+          <ul class="news">
+            <li>Wall Street ends lower as rising oil prices unsettle investors</li>
+            <li>Control Print promoters acquire over 1% stake</li>
+            <li>Nomura and Aventus launch $1 billion credit platform</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cell s12 first" data-rv>
+        <h3>Also in the paper</h3>
+        <ul class="also" style="margin-top:.6rem">
+          <li>NIFTY technical analysis</li><li>Support and resistance</li><li>Top gainers and losers</li><li>52-week highs and lows</li><li>India VIX</li><li>Crypto</li><li>Global indices</li><li>Currency rates</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Figures from The Stonkzz Daily, 13 November 2026. Not live market data.</p>
+  </div>
+</section>
+
+<!-- ============ OPINION ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 head">
+      <h2 class="caps hd s8" data-rv><span>We give you the data.</span><span class="g">You make the call.</span></h2>
+    </div>
+    <div class="g12 ruled ops">
+      <div class="op s4 first" data-rv>
+        <img src="assets/art/umbrella.webp" alt="" width="480" height="480" loading="lazy">
+        <div><h3 class="caps">No tips. No calls.</h3><p>We never tell you what to buy or sell. The report shows what happened and what to watch, and the decision stays yours.</p></div>
+      </div>
+      <div class="op s4" data-rv>
+        <img src="assets/art/book.webp" alt="" width="480" height="480" loading="lazy">
+        <div><h3 class="caps">Sources named, every day</h3><p>Market data comes from NSE and BSE and from platforms like Moneycontrol, Investing.com, Trendlyne and Sensibull. Every report lists them.</p></div>
+      </div>
+      <div class="op s4" data-rv>
+        <img src="assets/art/bulb.webp" alt="" width="480" height="480" loading="lazy">
+        <div><h3 class="caps">Simple enough for a beginner</h3><p>Clean charts and plain words. If you're new to the market, you'll still understand the page.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 head">
+      <h2 class="caps hd s7" data-rv><span>Less than a cup of tea.</span><span class="g">Every trading day.</span></h2>
+      <p class="deck s5" data-rv>Pay once for the period you choose. Nothing renews on its own, and we remind you before your plan ends.</p>
+    </div>
+    <div class="g12 stackrow" data-stack>
+      <div class="card plan">
+        <div class="top"><h3 class="caps">Half-yearly</h3></div>
+        <div class="pr"><b class="num">₹499</b><s>₹900</s><span>/ 6 months</span></div>
+        <div class="pd">About ₹83 a month</div>
+        <ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>Reminder before your plan ends</li></ul>
+        <button class="btn line full" type="button" data-plan="half-yearly">Choose half-yearly</button>
+      </div>
+      <div class="card plan">
+        <div class="top"><h3 class="caps">Monthly</h3><span class="pop-tag">Most popular</span></div>
+        <div class="pr"><b class="num">₹149</b><s>₹300</s><span>/ month</span></div>
+        <div class="pd">About ₹5 a day</div>
+        <ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>Try it with no long commitment</li></ul>
+        <button class="btn full" type="button" data-plan="monthly">Start monthly</button>
+      </div>
+      <div class="card plan">
+        <div class="top"><h3 class="caps">Annual</h3></div>
+        <div class="pr"><b class="num">₹999</b><s>₹1,800</s><span>/ 12 months</span></div>
+        <div class="pd">About ₹83 a month</div>
+        <ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>One payment for the whole year</li></ul>
+        <button class="btn line full" type="button" data-plan="annual">Choose annual</button>
+      </div>
+    </div>
+    <p class="trust">Secure payment by Razorpay. 5-day money-back guarantee. No auto-renewal.</p>
+  </div>
+</section>
+
+<!-- ============ WHO MAKES IT ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 head">
+      <h2 class="caps hd s7" data-rv><span>Made by the team</span><span class="g">behind Stonkzz.</span></h2>
+      <p class="deck s5" data-rv>Stonkzz started on YouTube with one goal: helping India achieve financial independence. The daily report is the same idea, delivered every morning.</p>
+    </div>
+    <div class="g12 ruled tstats">
+      <div class="ts s4 first" data-rv><b class="num">1,50,000+</b><h3>Learners</h3><p>People learning about money with Stonkzz on YouTube.</p></div>
+      <div class="ts s4" data-rv><b>NISM</b><h3>Certified</h3><p>Series XV (Research Analyst).</p></div>
+      <div class="ts s4" data-rv><b class="num">8:00 AM</b><h3>Every trading day</h3><p>The report arrives before the market opens at 9:15.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTERS (FAQ) ============ -->
+<section class="sec" id="letters">
+  <div class="wrap">
+    <div class="dbl"></div>
+    <div class="g12 ruled letters">
+      <div class="s5 first">
+        <h2 class="caps hd" data-rv><span>Letters to</span><span class="g">the editor.</span></h2>
+        <p class="deck" style="margin-top:18px" data-rv>Readers ask. The desk replies.</p>
+      </div>
+      <div class="qa s7">
+        <details><summary>What is Stonkzz Daily?</summary><p class="a">A pre-market report on the Indian stock market, laid out like a morning newspaper. Around 11 pages cover NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the day's important news.</p></details>
+        <details><summary>Who is it for?</summary><p class="a">Investors, traders and anyone learning about the market who wants a clear picture every morning without checking ten apps. Beginners are welcome; the report is written in plain language.</p></details>
+        <details><summary>When and where do I get the report?</summary><p class="a">By 8:00 AM IST on every trading day, in our private subscriber channel. You get your personal join link right after payment. There is no report on weekends or market holidays.</p></details>
+        <details><summary>Do you give stock tips or buy/sell calls?</summary><p class="a">No. Stonkzz Daily does not give recommendations, tips or investment advice. It presents market data and news so you can make your own decisions.</p></details>
+        <details><summary>Where does the data come from?</summary><p class="a">Market data is gathered from publicly available platforms: NSE, BSE, Moneycontrol, Investing.com, Trendlyne and Sensibull. The sources are listed at the end of every report.</p></details>
+        <details><summary>Does my plan renew automatically?</summary><p class="a">No. You pay once for the period you choose. We send you a reminder before your plan ends, and you can renew in a couple of taps if you want to continue.</p></details>
+        <details><summary>Can I get a refund?</summary><p class="a">Yes. If you're not happy within 5 days of your first payment, email us with your registered mobile number and we'll refund you in full.</p></details>
+        <details><summary>What happens when my plan ends?</summary><p class="a">Your access to the subscriber channel ends on the last day of your plan. Renew any time and you're back in straight away.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="wrap">
+    <div class="block"><span class="fit" data-fit>Subscribe.</span></div>
+    <div class="g12 close-row">
+      <h2 class="caps s6"><span>Your first report is</span> <span class="g">one step away.</span></h2>
+      <div class="s4" style="display:grid;gap:14px">
+        <p class="deck">Subscribe today and wake up to the full picture tomorrow morning.</p>
+        <div><a href="#plans" class="btn">See plans</a></div>
+      </div>
+      <img class="s2" src="assets/art/calendar.webp" alt="" width="480" height="480" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="mast">The Stonkzz Daily</div>
+    <div class="g12 ruled foot-cols">
+      <div class="s5 first"><div class="motto">Helping India achieve <span class="g">financial independence.</span></div></div>
+      <div class="s2"><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li></ul></div>
+      <div class="s3"><h4>Contact</h4><ul><li>thestonkzz@gmail.com</li><li>+91 90255 69271</li><li>Chennai, India</li></ul></div>
+      <div class="s2"><h4>The fine print</h4><ul><li><a href="/terms-conditions">Terms</a></li><li><a href="/privacy-policy">Privacy</a></li><li><a href="/refund-policy">Refunds</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="disc">Stonkzz Daily is for information and education only. Nothing in the report or on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</span>
+      <span>Printed on screen in Chennai, every trading day. © <span id="yr">2026</span> Stonkzz</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#paper -->
+</div><!-- /.sheet -->
+</div><!-- /.stage -->
+
+<!-- torn-paper menu -->
+<div class="menu-veil" id="veil"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Close menu">✕</button>
+  <nav aria-label="Sections">
+    <a class="caps" href="#how">How it works</a>
+    <a class="caps" href="#markets">Inside the paper</a>
+    <a class="caps" href="#plans">Plans</a>
+    <a class="caps" href="#letters">Letters to the editor</a>
+  </nav>
+  <svg class="torn" id="torn" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#D7D0C6" d=""/></svg>
+</div>
+
+<a href="#plans" class="btn fab" id="fab">Subscribe from ₹149 a month</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
+
+  /* ---- intro: lie, flip, zoom ---- */
+  var sheet=document.getElementById('sheet'),stage=document.getElementById('stage');
+  function endIntro(){
+    if(!root.classList.contains('intro'))return;
+    root.classList.remove('intro');
+    fitAll(); stack();
+  }
+  if(root.classList.contains('intro')){
+    scrollTo(0,0);
+    sheet.addEventListener('animationend',function(e){if(e.target===sheet)endIntro();});
+    stage.addEventListener('click',function(e){if(root.classList.contains('intro')){e.preventDefault();endIntro();}},true);
+    setTimeout(endIntro,4600);
+  }
+
+  /* ---- fit giant words to their measure ---- */
+  function fitAll(){
+    document.querySelectorAll('[data-fit]').forEach(function(el){
+      var box=el.parentElement,w=box.clientWidth*(box.classList.contains('banner')?1:0.96);
+      el.style.fontSize='100px';
+      var nat=el.scrollWidth||1;
+      el.style.fontSize=Math.min(w/nat*100,520)+'px';
+    });
+    /* a group of lines shares one size: the longest line fills the column */
+    document.querySelectorAll('[data-fitgroup]').forEach(function(g){
+      var lines=g.querySelectorAll('.wl'),w=g.clientWidth,max=1;
+      g.style.fontSize='100px';
+      lines.forEach(function(l){max=Math.max(max,l.firstElementChild.offsetWidth);});
+      g.style.fontSize=Math.min(w/max*100*0.99,300)+'px';
+    });
+  }
+  fitAll();
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fitAll();stack();});}
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){fitAll();stack();},120);});
+
+  /* ---- stacked cards: they arrive as one deck and fan out onto the grid ---- */
+  var rows=[].slice.call(document.querySelectorAll('[data-stack]'));
+  function stack(){
+    rows.forEach(function(row){
+      var cards=[].slice.call(row.children);
+      if(reduce||innerWidth<900||root.classList.contains('intro')){cards.forEach(function(c){c.style.transform='';});return;}
+      var r=row.getBoundingClientRect(),a=innerHeight*.98,b=innerHeight*.42;
+      var p=Math.max(0,Math.min(1,(a-r.top)/(a-b))),e=1-Math.pow(1-p,3);
+      var last=cards[cards.length-1],xl=last.offsetLeft;
+      cards.forEach(function(c,i){
+        var n=cards.length-1-i;
+        var dx=(xl-c.offsetLeft)-n*38;
+        var rot=-1.6*n;
+        c.style.transform='translateX('+(dx*(1-e)).toFixed(1)+'px) translateY('+(30*(1-e)).toFixed(1)+'px) rotate('+(rot*(1-e)).toFixed(2)+'deg)';
+      });
+    });
+  }
+  stack();
+
+  /* ---- torn edge for the menu ---- */
+  var torn=document.querySelector('#torn path');
+  if(torn){var d='M0 0 L0 10',x=0;while(x<1000){x+=6+Math.random()*14;d+=' L'+Math.min(x,1000).toFixed(1)+' '+(4+Math.random()*18).toFixed(1);}d+=' L1000 0 Z';torn.setAttribute('d',d);}
+
+  /* ---- menu ---- */
+  var menu=document.getElementById('menu'),veil=document.getElementById('veil'),burger=document.getElementById('burger');
+  function setMenu(o){menu.classList.toggle('open',o);veil.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+  document.getElementById('menuClose').addEventListener('click',function(){setMenu(false);});
+  veil.addEventListener('click',function(){setMenu(false);});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  /* ---- drag the reel sideways ---- */
+  var reel=document.getElementById('reel'),down=false,sx=0,sl=0,moved=0;
+  reel.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=reel.scrollLeft;reel.classList.add('drag');});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;moved=Math.abs(dx);reel.scrollLeft=sl-dx;});
+  addEventListener('pointerup',function(){down=false;reel.classList.remove('drag');});
+  reel.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+
+  /* ---- ticker loop ---- */
+  var tr=document.getElementById('track'); if(tr) tr.innerHTML+=tr.innerHTML;
+
+  /* ---- reveal below the fold only ---- */
+  var els=[].slice.call(document.querySelectorAll('[data-rv]'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el);}});
+  }
+
+  /* ---- scroll: floating CTA + card deck ---- */
+  var fab=document.getElementById('fab'),plans=document.getElementById('plans'),tk=false;
+  function onScroll(){tk=false;var r=plans.getBoundingClientRect();var inP=r.top<innerHeight*.85&&r.bottom>0;fab.classList.toggle('show',scrollY>700&&!inP);stack();}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll);}},{passive:true}); onScroll();
+
+  /* ---- toast ---- */
+  var toast=document.getElementById('toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},3400);}
+
+  /* ---- Checkout ----
+     INTEGRATION HOOK: once Razorpay is live, set RAZORPAY_KEY_ID (public key only,
+     never the secret) and CREATE_ORDER_URL (a server function that creates the order).
+     Access is granted only from the verified Razorpay webhook, never in the browser. */
+  var RAZORPAY_KEY_ID = "";
+  var CREATE_ORDER_URL = "/api/create-order";
+  var PLANS={"monthly":{label:"Monthly",amount:14900},"half-yearly":{label:"Half-yearly",amount:49900},"annual":{label:"Annual",amount:99900}};
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=PLANS[b.getAttribute('data-plan')]; if(!p)return;
+      if(!RAZORPAY_KEY_ID){say(p.label+' plan selected. Checkout opens here once Razorpay is connected.');return;}
+      /* live flow: fetch(CREATE_ORDER_URL) → new Razorpay({...}).open() */
+    });
+  });
+})();
+</script>
+</body>
+</html>
