@@ -241,9 +241,18 @@ a{color:inherit}
 .node::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .35s var(--ease)}
 .stop.on .node::after{transform:scale(1)}
 .stop:last-child.on .node{border-color:var(--g)}.stop:last-child.on .node::after{background:var(--green)}
-.stop .sh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.stop .t{font:600 clamp(1.9rem,3vw,2.7rem)/1 var(--mono);letter-spacing:-.04em}
-.stop img{width:62px;height:62px;object-fit:contain;margin-left:auto}
+
+
+
+.stop{display:flex;flex-direction:column}
+.sbox{flex:1;position:relative;border:2px solid var(--ink);border-radius:12px;background:rgba(26,26,24,.04);padding:24px 26px 26px;box-shadow:0 18px 28px -22px rgba(0,0,0,.5);transition:border-color .4s}
+.sbox::after{content:"";position:absolute;inset:8px;border:1.5px dashed var(--ink);border-radius:7px;pointer-events:none;opacity:.55}
+.sbox > *{position:relative;z-index:1}
+.stop .sh{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.stop img{flex:none;width:68px;height:68px;object-fit:contain;padding:7px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
+.stop .t{font:600 clamp(1.6rem,2.3vw,2.2rem)/1 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+@media(max-width:899px){.stop .t{font-size:1.45rem}.stop img{width:56px;height:56px}.sbox{padding:20px 20px 22px}}
+.stop:last-child.on .sbox{border-color:var(--g)}
 .stop h3{margin-bottom:6px}
 .stop p{font-size:1rem;color:var(--ink-2);max-width:40ch}
 @media(max-width:899px){.stops{grid-template-columns:1fr;gap:40px}.stop{position:relative;padding-left:50px}.node{position:absolute;left:0;top:2px;margin:0}}
@@ -316,9 +325,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="route" data-route>
       <svg class="rt" aria-hidden="true"><path class="p2"/><path class="p1"/><g class="pen" style="display:none"><polygon points="12,-4 46,-38 38,-46 4,-12" fill="#1A1A18"/><polygon points="46,-38 52,-44 44,-52 38,-46" fill="#9A968F"/><polygon points="52,-44 58,-50 50,-58 44,-52" fill="#C21B1B"/><polygon points="0,0 12,-4 4,-12" fill="#E3CFA6"/><polygon points="0,0 4.5,-1.5 1.5,-4.5" fill="#2B2B29"/></g></svg>
       <div class="stops">
-        <div class="stop"><span class="node"></span><div class="sh"><span class="t">07:00–07:30</span><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div>
-        <div class="stop"><span class="node"></span><div class="sh"><span class="t">08:00</span><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div>
-        <div class="stop"><span class="node"></span><div class="sh"><span class="t gr">09:15</span><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy"></div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"><span class="t">07:00–07:30</span></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"><span class="t">08:00</span></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy"><span class="t gr">09:15</span></div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div></div>
       </div>
     </div>
   </section>
