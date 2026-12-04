@@ -313,7 +313,9 @@ body{touch-action:none}
 
 /* sheets: front face and back face, turning on the spine */
 .leaf{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d}
-.cam.moving .zoom,.cam.moving .leaf{will-change:transform}
+/* sheets stay on their own layer all the time, so turns never rebuild them; the zoom gets one only while it moves */
+.leaf{will-change:transform}
+.cam.moving .zoom{will-change:transform}
 .fc{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--ink);box-shadow:var(--frame)}
 /* anything that animates on its own must hide with the face it sits on, or it shows through a turning sheet */
 .fc .ticker,.fc .track,.fface .ticker,.fface .track{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -331,8 +333,8 @@ body{touch-action:none}
     url(assets/pattern/grain-1.webp),
     radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);
   background-size:240px 240px,700px 700px,100% 100%}
-.wm{position:absolute;bottom:0;width:min(1060px,118%);aspect-ratio:1;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.17}
-.wm2{position:absolute;top:0;width:min(620px,70%);aspect-ratio:1;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.1}
+.wm{position:absolute;bottom:0;width:min(1060px,118%);aspect-ratio:1;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.17}
+.wm2{position:absolute;top:0;width:min(620px,70%);aspect-ratio:1;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.1}
 .fc.fr .wm2,.fface .wm2{left:0;transform:translate(-46%,-30%)}
 .fc.bk .wm2{right:0;transform:translate(46%,-30%)}
 
@@ -373,10 +375,10 @@ body{touch-action:none}
 
 /* the report on the front page sits on a faint banknote rosette */
 .front{position:relative;overflow:hidden;isolation:isolate}
-.front::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
+.front::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
 
 /* the table under the paper carries the same rosette, in the brand green */
-.desk{position:absolute;z-index:-1;pointer-events:none;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.065}
+.desk{position:absolute;z-index:-1;pointer-events:none;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.065}
 .fc .page,.fold .page{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
 .fc .page,.fold .page{container:page/inline-size}
 /* the route cards are narrower on a sheet than on the old full-width page: the times fit their card */
@@ -406,7 +408,7 @@ body{touch-action:none}
 .fc .page > .ad,.fold .page > .ad{flex:1 1 0;min-height:0;position:relative;overflow:hidden;margin:6px var(--pad) 10px;border:1.5px solid var(--ink);
   display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;
   background:url(assets/pattern/field.svg) 0 0/320px 120px,rgba(18,168,69,.05)}
-.ad::before{content:"";position:absolute;left:50%;top:50%;width:min(140%,760px);aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.45;z-index:-1}
+.ad::before{content:"";position:absolute;left:50%;top:50%;width:min(140%,760px);aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.45;z-index:-1}
 .ad::after{content:"";position:absolute;inset:6px;border:1px solid rgba(18,168,69,.6);pointer-events:none}
 .fc .page > .ad.tall,.fold .page > .ad.tall{align-items:flex-start;padding-top:44px}
 .ad-in{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(92%,560px);padding:18px 26px;background:var(--paper);box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(18,168,69,.65)}
@@ -873,11 +875,14 @@ function render(){
     const s=Math.sin(l.a*Math.PI/180);if(s>ls+.02){ls=s;lead=i;}
     lo=Math.max(lo,cl((l.a-120)/60));ro=Math.max(ro,cl((60-l.a)/60));
   });
-  /* a sheet lying flat under another is fully covered: skip drawing it */
+  /* Sheets that cannot be seen are not drawn. The sheets that the next turn either way would
+     lift or uncover stay drawn and ready, so a turn never has to prepare a sheet mid-move. */
   const topR=right.length?right[0]:-1,topL=left.length?left[0]:-1;
-  leaves.forEach((l,i)=>{const v=kbd||i===topR||i===topL||(l.a>0&&l.a<180);if(v!==l.vis){l.vis=v;l.el.style.visibility=v?'':'hidden';}
-    /* a sheet lying flat shows one face only: the other is not drawn at all */
-    const fv=kbd||l.a<180?'':'hidden',bv=kbd||l.a>0?'':'hidden';if(fv+bv!==l.fv){l.fv=fv+bv;FR[i].f.style.visibility=fv;BK[i].f.style.visibility=bv;}});
+  leaves.forEach((l,i)=>{
+    const lift=i===topR||i===topL,under=(topR>=0&&i===topR+1)||(topL>=0&&i===topL-1),moving=l.a>0&&l.a<180;
+    const v=kbd||lift||under||moving;if(v!==l.vis){l.vis=v;l.el.style.visibility=v?'':'hidden';}
+    const fv=kbd||lift||moving||l.a<90?'':'hidden',bv=kbd||lift||moving||l.a>=90?'':'hidden';
+    if(fv+bv!==l.fv){l.fv=fv+bv;FR[i].f.style.visibility=fv;BK[i].f.style.visibility=bv;}});
   const bk=`${right.length}|${left.length}`;
   if(bk!==bedKey){bedKey=bk;bedR.style.boxShadow=bedShadow(right.length,1);bedL.style.boxShadow=bedShadow(left.length,-1);}
   const bo=`${lo.toFixed(2)}|${ro.toFixed(2)}`;if(bo!==bedOp){bedOp=bo;bedL.style.opacity=lo;bedR.style.opacity=ro;}
@@ -1175,6 +1180,16 @@ addEventListener('resize',()=>{
   if(fold){fold.el.remove();fold.crease.remove();fold=null;}foldKey='';
   V=TV=cur===0?(V<g0().Z?V:V0(y)):Math.min(y,maxY[cur]);
 });
+/* speed meter for testing on real phones: open the page with ?fps on the end */
+if(/[?&]fps\b/.test(location.search)){
+  const m=el('fpsm','position:fixed;left:8px;top:8px;z-index:99;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.78);color:#7CFC9A;font:600 11px/1.35 ui-monospace,monospace;white-space:pre;pointer-events:none');
+  document.body.append(m);let l=performance.now(),fr=[],worst={read:0,turn:0,table:0,zoom:0},sl={read:0,turn:0,table:0,zoom:0};
+  const loop=t=>{const d=t-l;l=t;fr.push([t,d]);while(fr.length&&fr[0][0]<t-1000)fr.shift();
+    const ph=F&&!F.intro?'turn':cur===0&&!opened?(V<1?'table':'zoom'):'read';
+    if(d<250){worst[ph]=Math.max(worst[ph],d);if(d>34)sl[ph]++;}
+    m.textContent=`${fr.length} fps  now:${ph}  page ${cur+1}\nworst ms  table ${worst.table|0}  zoom ${worst.zoom|0}  read ${worst.read|0}  turn ${worst.turn|0}\nslow frames  table ${sl.table}  zoom ${sl.zoom}  read ${sl.read}  turn ${sl.turn}\n${innerWidth}x${innerHeight} @${devicePixelRatio}x`;
+    requestAnimationFrame(loop);};requestAnimationFrame(loop);
+}
 /* hooks for the review script */
 window.__paper={go,pause(v){paused=v;},view(k){Object.assign(C,{fx:sideX(k)+PW/2,fy:PH/2,s:(vh-16)/PH,tilt:0.001,rz:0});render();},
   seek(ms){if(!F||F.intro)return false;const n=performance.now();F.t0=n-ms;flightFrame(n);render();return true;},
