@@ -444,6 +444,23 @@ body{touch-action:none}
 .cue{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:45;transform:translate(-50%,8px);padding:10px 16px;border-radius:999px;background:rgba(7,7,8,.86);color:#EFEBE3;font:500 .76rem/1 var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 .cue.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:999px){.cue{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+
+/* ---------- phones and tablets: the light paper (see paper.js) ---------- */
+html.lite,html.lite body{height:auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:auto}
+html.lite{scroll-behavior:smooth;scroll-padding-top:12px}
+html.lite body{touch-action:auto}
+.lite .lpaper{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:10px 6px calc(84px + env(safe-area-inset-bottom,0px))}
+.lite .ls{position:relative;inset:auto;overflow:hidden;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:0 0 30px 2px rgba(37,224,101,.18);--bw:9px;--bo:3px}
+.lite .ls::after{display:none}
+.lite .fc .ticker,.lite .fc .track{backface-visibility:visible;-webkit-backface-visibility:visible}
+/* lighter print: no noise filters and no mask, the same faint line print all over */
+.lite .ls .tx{background:radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%)}
+.lite .ls .gf{-webkit-mask-image:none;mask-image:none;opacity:.13}
+.lite .ls .wm{width:min(700px,118%)}
+.lite .lpaper > .ls:first-child{animation:lin .7s var(--ease) both}
+@keyframes lin{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.lite .lpaper > .ls:first-child{animation:none}}
+.lite .cue,.lite .rail li.mock,.lite .rail .rl-replay{display:none}
 </style>
 </head>
 <body>
@@ -621,6 +638,40 @@ $$('.fcols li').forEach(li=>{if(li.children.length===0&&li.textContent.includes(
 /* ---------- build the paper: sheets bound at the spine ---------- */
 const pages=[...$('#src').children].filter(n=>n.classList.contains('page'));
 const LAST=pages.length-1;                       /* last readable page */
+
+/* ---------- phones and tablets: the light paper ----------
+   Touch screens get the same printed pages stacked as one long paper and scrolled
+   by the browser itself, which phones do smoothly. No camera, no 3D, no turns. */
+if(touchUI||innerWidth<700){
+  document.documentElement.classList.add('lite');
+  const wrap=el('lpaper'),MIC=('The Stonkzz Daily · Know the market before it opens · ').repeat(4);
+  pages.forEach((p,k)=>{const s=el('fc fr ls');const t=el('tx');t.append(el('tint'),el('gf'),el('wm'));
+    const b=el('bn'),n=String(104730+k*1117).padStart(6,'0');
+    b.innerHTML=`<i class="bl"></i><i class="br"></i><i class="mt">${MIC}</i><i class="mb">${MIC}</i><i class="ir"></i><i class="md m1"></i><i class="md m2"></i><i class="md m3"></i><i class="md m4"></i><i class="sn s1">SD ${n}</i><i class="sn s2">SD ${n}</i>`;
+    b.setAttribute('aria-hidden','true');s.append(t,p,b);wrap.append(s);});
+  document.body.insertBefore(wrap,grain);
+  const fit=()=>$$('[data-fit]').forEach(e=>{const p=e.parentElement,cs=getComputedStyle(p),w=(p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*(p.classList.contains('banner')?1:.94);e.style.fontSize='100px';e.style.fontSize=Math.min(w/e.scrollWidth*100,460)+'px';});
+  /* the How it works timeline: a plain ruled line from stop to stop */
+  const line=()=>{const host=$('[data-route]');if(!host)return;const p1=host.querySelector('.rt .p1');
+    const N=[...host.querySelectorAll('.stop')].map(s=>{s.classList.add('on');let n=s.querySelector('.node'),x=n.offsetWidth/2,y=n.offsetHeight/2;while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return x.toFixed(1)+' '+y.toFixed(1);});
+    p1.setAttribute('d','M'+N.join('L'));};
+  const ready=()=>{fit();line();};
+  (document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(ready);ready();
+  let LW=innerWidth;addEventListener('resize',()=>{if(innerWidth===LW)return;LW=innerWidth;ready();});
+  $$('details').forEach(d=>d.addEventListener('toggle',line));
+  /* the menu bar at the bottom: current section, and the full list on tap */
+  const items=$$('.rail ol .it[data-p]'),curB=$('.rail .rl-cur');
+  curB.addEventListener('click',e=>{e.stopPropagation();const o=rail.classList.toggle('open');curB.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',e=>{if(rail.classList.contains('open')&&(!e.target.closest('.rail')||e.target.closest('.rail ol'))){rail.classList.remove('open');curB.setAttribute('aria-expanded','false');}});
+  const secs=items.map(a=>document.getElementById(a.getAttribute('href').slice(1)));let on=-1;
+  const mark=()=>{const y=innerHeight*.35;let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<y)k=i;});
+    if(k!==on){on=k;items.forEach((a,i)=>a.classList.toggle('on',i===k));curB.textContent=items[k].textContent;}};
+  let mq=0;addEventListener('scroll',()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;mark();});},{passive:true});mark();
+  const toast=$('#toast');let tt;
+  $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{toast.textContent=(b.dataset.plan==='annual'?'Annual':'Monthly')+' plan selected. Checkout opens here once Razorpay is connected.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200);}));
+  window.__paper={lite:true};
+  return;
+}
 const back=el('page');back.id='back';
 back.innerHTML='<div class="backc"><img src="assets/logo.png" alt="" width="54" height="69"><b>The Stonkzz Daily</b><span>India</span></div>';
 pages.push(back);
