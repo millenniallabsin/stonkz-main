@@ -304,7 +304,8 @@ body{touch-action:none}
 /* camera rig */
 .cam{position:fixed;inset:0;z-index:2;overflow:hidden}
 .rig{position:absolute;inset:0}
-.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.world{position:absolute;left:0;top:0;will-change:transform}
+.zoom{position:absolute;left:0;top:0;transform-origin:0 0}
 .paper{position:relative}
 
 /* the two piles the sheets rest on: one glow per pile, and the edges of the sheets underneath */
@@ -312,7 +313,7 @@ body{touch-action:none}
 
 /* sheets: front face and back face, turning on the spine */
 .leaf{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d}
-.cam.moving .world,.cam.moving .leaf{will-change:transform}
+.cam.moving .zoom,.cam.moving .leaf{will-change:transform}
 .fc{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--ink);box-shadow:var(--frame)}
 /* anything that animates on its own must hide with the face it sits on, or it shows through a turning sheet */
 .fc .ticker,.fc .track,.fface .ticker,.fface .track{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -623,8 +624,9 @@ const LAST=pages.length-1;                       /* last readable page */
 const back=el('page');back.id='back';
 back.innerHTML='<div class="backc"><img src="assets/logo.png" alt="" width="54" height="69"><b>The Stonkzz Daily</b><span>India</span></div>';
 pages.push(back);
-const cam=el('cam'),rig=el('rig'),world=el('world'),paper=el('paper');
-cam.append(rig);rig.append(world);world.append(paper);
+const cam=el('cam'),rig=el('rig'),world=el('world'),zoom=el('zoom'),paper=el('paper');
+/* world only slides (a cheap move for the graphics card); zoom only scales, and is redrawn sharp when it settles */
+cam.append(rig);rig.append(world);world.append(zoom);zoom.append(paper);
 const paperTex=()=>{const t=el('tx');t.append(el('tint'),el('gf'),el('wm2'),el('wm'));return t;};
 /* the edge of the note, with a serial number of its own on every page */
 const MICRO=('The Stonkzz Daily \u00b7 Know the market before it opens \u00b7 ').repeat(14);
@@ -641,7 +643,7 @@ for(let i=0;i<pages.length/2;i++){
   const sf=el('shd','background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.22) 55%,rgba(0,0,0,.1))');
   const sb=el('shd','background:linear-gradient(270deg,rgba(0,0,0,.6),rgba(0,0,0,.22) 55%,rgba(0,0,0,.1))');
   fr.append(paperTex(),pages[2*i],bankFrame(2*i),sf);bk.append(paperTex(),pages[2*i+1],bankFrame(2*i+1),sb);lf.append(fr,bk);paper.append(lf);
-  leaves.push({el:lf,a:0,tf:'',z:-1,off:null,lift:null});FR.push({f:fr,s:sf,o:-1});BK.push({s:sb,o:-1});
+  leaves.push({el:lf,a:0,tf:'',z:-1,off:null,lift:null});FR.push({f:fr,s:sf,o:-1});BK.push({f:bk,s:sb,o:-1});
 }
 const NL=leaves.length;
 const turnedFor=k=>Math.ceil(k/2);              /* sheets turned while page k is open */
@@ -800,15 +802,17 @@ function applyFold(u){
 function openPaper(){opened=true;foldKey='';applyFold(1);}
 
 /* ---------- draw one frame ---------- */
-let wT='',rT='',pT='',wO='',bedKey='',bedOp='',moving=false;
+let kbd=false,wT='',zT='',rT='',pT='',wO='',bedKey='',bedOp='',moving=false;
 const bedShadow=(n,dir)=>{let s=[];for(let i=1;i<n&&i<=3;i++){const x=dir*3*i,y=2*i;s.push(`${x}px ${y}px 0 -1px var(--paper)`,`${x}px ${y}px 0 0 rgba(26,26,24,.6)`);}s.push('var(--paperglow)');return s.join(',');};
 function render(){
   const ax=vw/2,ay=vh/2;
   let tx=ax-C.fx*C.s,ty=ay-C.fy*C.s;
   const flat=!F&&C.tilt===0&&C.rz===0&&C.s===sR;
   if(flat){tx=Math.round(tx);ty=Math.round(ty);}
-  const w=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale3d(${C.s.toFixed(5)},${C.s.toFixed(5)},${C.s.toFixed(5)})`;
+  const w=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
   if(w!==wT){world.style.transform=wT=w;}
+  const z=`scale(${C.s.toFixed(5)})`;
+  if(z!==zT){zoom.style.transform=zT=z;}
   const r=flat?'none':`rotateX(${C.tilt.toFixed(3)}deg) rotateZ(${C.rz.toFixed(3)}deg)`;
   if(r!==rT){rig.style.transform=rT=r;}
   const p=flat?'none':persp+'px';
@@ -825,12 +829,17 @@ function render(){
     const s=Math.sin(l.a*Math.PI/180);if(s>ls+.02){ls=s;lead=i;}
     lo=Math.max(lo,cl((l.a-120)/60));ro=Math.max(ro,cl((60-l.a)/60));
   });
+  /* a sheet lying flat under another is fully covered: skip drawing it */
+  const topR=right.length?right[0]:-1,topL=left.length?left[0]:-1;
+  leaves.forEach((l,i)=>{const v=kbd||i===topR||i===topL||(l.a>0&&l.a<180);if(v!==l.vis){l.vis=v;l.el.style.visibility=v?'':'hidden';}
+    /* a sheet lying flat shows one face only: the other is not drawn at all */
+    const fv=kbd||l.a<180?'':'hidden',bv=kbd||l.a>0?'':'hidden';if(fv+bv!==l.fv){l.fv=fv+bv;FR[i].f.style.visibility=fv;BK[i].f.style.visibility=bv;}});
   const bk=`${right.length}|${left.length}`;
   if(bk!==bedKey){bedKey=bk;bedR.style.boxShadow=bedShadow(right.length,1);bedL.style.boxShadow=bedShadow(left.length,-1);}
   const bo=`${lo.toFixed(2)}|${ro.toFixed(2)}`;if(bo!==bedOp){bedOp=bo;bedL.style.opacity=lo;bedR.style.opacity=ro;}
   /* while the camera moves, the paper keeps the sharp image it already has instead of
      redrawing at every size; it is redrawn once the camera settles */
-  const mv=!!(F&&!F.intro);if(mv!==moving){moving=mv;cam.classList.toggle('moving',mv);}
+  const mv=!flat;if(mv!==moving){moving=mv;cam.classList.toggle('moving',mv);}
   /* light: a lifting sheet darkens, and throws a shadow on the pages under it */
   const shade=new Array(NL).fill(0).map(()=>[0,0]);
   leaves.forEach((l,i)=>{const a=l.a;shade[i][0]=a<90?a/90*.62:0;shade[i][1]=a>90?(180-a)/90*.62:0;});
@@ -1012,6 +1021,8 @@ addEventListener('touchend',()=>{
 cam.addEventListener('click',()=>{if(cur===0&&TV<g0().Z*.5&&!(F&&!F.intro)){TV=g0().Z;lastIn=performance.now();}});
 
 addEventListener('keydown',e=>{
+  /* keyboard users can tab into any page, so every sheet stays drawn for them */
+  if(e.key==='Tab'&&!kbd){kbd=true;render();}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.target.closest&&e.target.closest('button,summary,input,textarea,select')&&(e.key===' '||e.key==='Enter'))return;
   if(F&&!F.intro)return;
@@ -1058,7 +1069,7 @@ document.addEventListener('focusin',e=>{
   const y=offIn(t,pages[j]),cy=pageY(cur,V);
   if(j!==cur||y<cy+10||y>cy+win-80)go(j,y-win*.3);
 });
-const locked=n=>n===document.scrollingElement||n===document.body||n===cam||n===rig||n===world||n===paper||(n.classList&&(n.classList.contains('fc')||n.classList.contains('leaf')||n.classList.contains('page')||n.classList.contains('fhalf')||n.classList.contains('fface')));
+const locked=n=>n===document.scrollingElement||n===document.body||n===cam||n===rig||n===world||n===zoom||n===paper||(n.classList&&(n.classList.contains('fc')||n.classList.contains('leaf')||n.classList.contains('page')||n.classList.contains('fhalf')||n.classList.contains('fface')));
 document.addEventListener('scroll',e=>{const n=e.target===document?document.scrollingElement:e.target;if(n&&(n.scrollTop||n.scrollLeft)&&locked(n)){n.scrollTop=0;n.scrollLeft=0;}},true);
 
 /* ---------- route map: the pencil draws as the camera reads page 2 ---------- */
