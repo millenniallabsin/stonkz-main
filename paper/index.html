@@ -323,12 +323,12 @@ body{touch-action:none}
 .fc.bk::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
 .shd{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0}
 
-/* newsprint: fine grain, uneven paper, warmer edges, and a banknote rosette
+/* newsprint (grain tiles are the old SVG noise filters, drawn once to images so phones never run the filters): fine grain, uneven paper, warmer edges, and a banknote rosette
    watermarked into the outer bottom corner of every page */
 .tx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 .2 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .14 .16 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    url(assets/pattern/grain-0.webp),
+    url(assets/pattern/grain-1.webp),
     radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);
   background-size:240px 240px,700px 700px,100% 100%}
 .wm{position:absolute;bottom:0;width:min(1060px,118%);aspect-ratio:1;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.17}
@@ -340,6 +340,8 @@ body{touch-action:none}
    strongest at the edges and quiet behind the reading text */
 .gf{position:absolute;inset:0;background:url(assets/pattern/field.svg) 0 0/320px 120px;opacity:.34;
   -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%)}
+/* once paper.js has drawn the faded print into an image, pages use that image instead of the mask */
+.paper.gfb .fc .gf{background:var(--gfimg) 0 0/100% 100% no-repeat;opacity:1;-webkit-mask-image:none;mask-image:none}
 .tint{position:absolute;inset:0;background:radial-gradient(60% 40% at 100% 100%,rgba(18,168,69,.09),rgba(18,168,69,0) 70%),radial-gradient(50% 35% at 0 0,rgba(18,168,69,.06),rgba(18,168,69,0) 70%)}
 .fc.bk .tint{transform:scaleX(-1)}
 
@@ -659,6 +661,46 @@ const NOTICES=[
   '<b class="ad-h">1,50,000+ already learn with Stonkzz on YouTube.</b><a class="btn sm" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch on YouTube</a>'];
 function notice(k,tall,slim){const a=el('ad'+(tall?' tall':'')+(slim?' slim':''));a.innerHTML=`<div class="ad-in">${NOTICES[k]}</div>`;return a;}
 
+/* ---------- the line print, drawn once ----------
+   The green line print fades towards the middle of each page through a CSS mask. A mask is
+   slow for phones to draw, and it is redrawn at every zoom, so the same print and fade are
+   drawn once into an image the size of a page and used on every page instead. Until the
+   image is ready (and if anything fails), the mask version shows; the two look the same. */
+const fieldImg=new Image();fieldImg.src='assets/pattern/field.svg';
+let gfURL='',gfKey='',gfJob=0;
+function bakeGF(){
+  const tx=FR[0]&&FR[0].f.querySelector('.tx');if(!tx)return;
+  const cw=tx.clientWidth,ch=tx.clientHeight,d=Math.min(3,(devicePixelRatio||1)*sR);
+  const w=Math.round(cw*d),h=Math.round(ch*d),key=w+'x'+h;
+  if(key===gfKey)return;gfKey=key;const job=++gfJob;
+  paper.classList.remove('gfb');
+  if(!cw||!ch||w*h>16e6)return;                 /* phones cap canvas size: keep the mask */
+  const go=()=>{try{
+    if(job!==gfJob)return;
+    const tw=Math.round(320*d),th=Math.round(120*d),tc=document.createElement('canvas');tc.width=tw;tc.height=th;
+    tc.getContext('2d').drawImage(fieldImg,0,0,tw,th);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+    const pat=x.createPattern(tc,'repeat');if(pat.setTransform)pat.setTransform(new DOMMatrix().scale(320*d/tw,120*d/th));
+    x.globalAlpha=.34;x.fillStyle=pat;x.fillRect(0,0,w,h);x.globalAlpha=1;
+    /* the same fade as the mask: ellipse 72% x 66%, 28% strength up to 30% out, full at the edge */
+    const rx=.72*w,ry=.66*h;x.globalCompositeOperation='destination-in';
+    x.setTransform(1,0,0,ry/rx,w/2,h/2);
+    const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.3,'rgba(0,0,0,.28)');g.addColorStop(1,'#000');
+    x.fillStyle=g;x.fillRect(-w/2,-h/2*rx/ry,w,h*rx/ry);
+    tc.width=tc.height=0;
+    c.toBlob(b=>{c.width=c.height=0;if(!b||job!==gfJob)return;
+      const u=URL.createObjectURL(b),im=new Image();
+      im.onload=()=>{if(job!==gfJob){URL.revokeObjectURL(u);return;}
+        const old=gfURL;gfURL=u;paper.style.setProperty('--gfimg',`url(${u})`);paper.classList.add('gfb');
+        if(old)setTimeout(()=>URL.revokeObjectURL(old),1000);};
+      im.src=u;},'image/png');
+  }catch(e){paper.classList.remove('gfb');}};
+  /* wait for the pattern image, and for a quiet moment, so it never costs a frame of motion */
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,200));
+  const run=()=>idle(go,{timeout:1500});
+  if(fieldImg.complete&&fieldImg.naturalWidth)run();else fieldImg.addEventListener('load',run,{once:true});
+}
+
 /* ---------- measure ---------- */
 let vw,vh,mob,wide,PW,PH,sR=1,top0,H=[],END=[],maxY=[],persp=2400,foldY=0,win=0;
 const spineOrigin=()=>`${PW}px ${Math.round(PH*.45)}px`,foldOrigin=()=>`${Math.round(1.5*PW)}px ${foldY}px`;
@@ -700,6 +742,7 @@ function layout(){
   /* the index sits in the margin beside the page: centred in it, but never more than 96px from the paper */
   if(wide){const gut=(vw-PW*sR)/2-rail.offsetWidth;rail.style.left=Math.round(Math.max(20,gut-Math.min(gut/2,96)))+'px';}else rail.style.left='';
   foldKey='';
+  bakeGF();
 }
 
 /* ---------- page 1 runs on one track: zoom, read the top half, unfold, read on ---------- */
