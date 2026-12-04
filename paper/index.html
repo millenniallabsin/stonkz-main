@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Stonkzz Daily</title>
 <meta name="description" content="A morning paper on the Indian market, every trading day. NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the news that matters, on your phone by 8:00 AM IST.">
-<meta name="theme-color" content="#070708">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="The Stonkzz Daily: know the market before it opens">
-<meta property="og:description" content="A morning paper on the Indian market, on your phone by 8:00 AM IST.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5..100,600..800&family=Hanken+Grotesk:wght@400;500;600&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
@@ -25,7 +21,7 @@
   --green:#12A845;--g:#0B6B30;--red:#C21B1B;
   --head:'Noto Serif Display',Georgia,serif;--sub:'Bricolage Grotesque',system-ui,sans-serif;
   --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--black:'UnifrakturMaguntia',Georgia,serif;
-  --m:10px;--pad:clamp(18px,3.4vw,48px);--gap:clamp(20px,2.6vw,36px);--ease:cubic-bezier(.22,.61,.36,1)
+  --m:10px;--pad:clamp(18px,3.4cqi,48px);--gap:clamp(20px,2.6cqi,36px);--ease:cubic-bezier(.22,.61,.36,1)
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--edge);-webkit-text-size-adjust:100%;scroll-padding-top:118px}
@@ -55,19 +51,19 @@ a{color:inherit}
 .mast img{width:18px}
 .mast span{font:1.5rem/1 var(--black)}
 .bar .act{justify-self:end}
-.nav{display:flex;justify-content:center;gap:clamp(18px,4vw,56px);border-top:1px solid var(--soft);height:44px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav{display:flex;justify-content:center;gap:clamp(18px,4cqi,56px);border-top:1px solid var(--soft);height:44px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font:600 1rem var(--sub);text-decoration:none;color:var(--ink-2);white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--ink)}
 .nav a.on{color:var(--ink);border-color:var(--green)}
-@media(max-width:640px){.bar{grid-template-columns:auto 1fr auto}.bar .loc{display:none}.mast{grid-column:1}.mast span{font-size:1.25rem}.nav{justify-content:space-between;gap:14px}.nav a{font-size:.92rem}}
+@container page (max-width:540px){.bar{grid-template-columns:auto 1fr auto}.bar .loc{display:none}.mast{grid-column:1}.mast span{font-size:1.25rem}.nav{justify-content:space-between;gap:14px}.nav a{font-size:.92rem}}
 
 /* type */
-.h{font-family:var(--sub);font-weight:700;line-height:1;letter-spacing:-.045em;font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.h{font-family:var(--sub);font-weight:700;line-height:1;letter-spacing:-.045em;font-size:clamp(2.3rem,4.6cqi,4.4rem)}
 .h span{display:block}
 .gr{color:var(--g)}.rd{color:var(--red)}
-.sub{font:700 clamp(1.25rem,1.7vw,1.5rem)/1.2 var(--sub);letter-spacing:-.02em}
-.deck{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink-2);max-width:52ch}
+.sub{font:700 clamp(1.25rem,1.7cqi,1.5rem)/1.2 var(--sub);letter-spacing:-.02em}
+.deck{font-size:clamp(1.1rem,1.4cqi,1.3rem);line-height:1.5;color:var(--ink-2);max-width:52ch}
 .read{max-width:62ch}
 .small{font-size:.95rem;color:var(--ink-2)}
 .art{filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply}
@@ -86,21 +82,21 @@ a{color:inherit}
 .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 35%,rgba(0,0,0,0) 70%,rgba(255,255,255,.35));opacity:var(--c,0);z-index:6}
 .folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 10px;border-bottom:1px solid var(--rule);font:500 .78rem var(--mono);color:var(--ink-3);letter-spacing:.03em}
 .folio b{font:1.05rem/1 var(--black);color:var(--ink);letter-spacing:0;font-weight:400}
-.sec{padding-block:clamp(48px,6vw,88px)}
+.sec{padding-block:clamp(48px,6cqi,88px)}
 .sec + .sec{border-top:1px solid var(--rule)}
-.head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:16px;margin-bottom:clamp(28px,3.4vw,44px);align-items:end}
-.head .h{grid-column:span 8;font-size:clamp(2.2rem,3.9vw,3.8rem)}.head .deck{grid-column:span 4}
-@media(max-width:899px){.head .h,.head .deck{grid-column:1/-1}}
+.head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:16px;margin-bottom:clamp(28px,3.4cqi,44px);align-items:end}
+.head .h{grid-column:span 8;font-size:clamp(2.2rem,3.9cqi,3.8rem)}.head .deck{grid-column:span 4}
+@container page (max-width:760px){.head .h,.head .deck{grid-column:1/-1}}
 
 /* 1 front page */
 .block{background:var(--ink);color:var(--paper);margin-top:var(--pad);overflow:hidden}
-.fit{display:block;width:max-content;margin:0 auto;white-space:nowrap;font-family:var(--sub);font-weight:800;letter-spacing:-.05em;line-height:.92;font-size:18vw}
+.fit{display:block;width:max-content;margin:0 auto;white-space:nowrap;font-family:var(--sub);font-weight:800;letter-spacing:-.05em;line-height:.92;font-size:18cqi}
 .block .fit{font-family:var(--head);font-stretch:62.5%;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:.84;padding:.06em 0 .02em}
-.mbr{display:none}@media(max-width:640px){.mbr{display:inline}}
+.mbr{display:none}@container page (max-width:540px){.mbr{display:inline}}
 .dbl{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(28px,3.4vw,48px)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(28px,3.4cqi,48px)}
 .hero-l{display:flex;flex-direction:column;gap:22px}
-.hero .h{font-size:clamp(2.7rem,5.2vw,5.4rem)}
+.hero .h{font-size:clamp(2.7rem,5.2cqi,5.4rem)}
 .cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .proof{display:flex;gap:10px;align-items:center;border-top:1px solid var(--soft);padding-top:16px;margin-top:auto;font-size:1rem}
 .proof b{font:800 1.5rem/1 var(--sub);letter-spacing:-.02em}
@@ -108,7 +104,7 @@ a{color:inherit}
 .hero-r{border-left:1px solid var(--rule);padding-left:var(--gap);display:flex;flex-direction:column;gap:10px}
 .front{flex:1;background:rgba(26,26,24,.05);display:flex;align-items:center;justify-content:center;padding:28px;min-height:420px}
 .front img{width:min(66%,400px);box-shadow:0 26px 50px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.08)}
-@media(max-width:899px){.hero{grid-template-columns:1fr}.hero-r{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px}.front{min-height:0}}
+@container page (max-width:760px){.hero{grid-template-columns:1fr}.hero-r{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px}.front{min-height:0}}
 .ticker{background:var(--red);color:#F6F0E8;overflow:hidden;border-block:1.5px solid var(--ink)}
 .track{display:flex;width:max-content;padding:11px 0;animation:tick 55s linear infinite;font:500 .8rem var(--mono);letter-spacing:.05em;white-space:nowrap}
 .track span{padding-right:34px}
@@ -120,7 +116,7 @@ a{color:inherit}
 /* 2 problem + how */
 .prob{display:grid;grid-template-columns:7fr 5fr;gap:var(--gap)}
 .prob .read p+p{margin-top:14px}
-@media(max-width:899px){.prob{grid-template-columns:1fr}}
+@container page (max-width:760px){.prob{grid-template-columns:1fr}}
 .box{border:1.5px solid var(--ink);background:rgba(26,26,24,.04);padding:22px 24px}
 .box table{width:100%;border-collapse:collapse;font-size:1rem}
 .box td{padding:8px 0;border-bottom:1px solid var(--soft)}
@@ -142,12 +138,12 @@ a{color:inherit}
 .cell.w8{grid-column:span 8}.cell.w6{grid-column:span 6}.cell.w12{grid-column:span 12}
 .cell .small{margin-top:4px;max-width:48ch}
 .viz{margin-top:16px}
-@media(max-width:899px){.grid{grid-template-columns:1fr}.cell,.cell.w8,.cell.w6,.cell.w12{grid-column:1/-1;padding:22px 0!important;border-left:0!important}}
+@container page (max-width:760px){.grid{grid-template-columns:1fr}.cell,.cell.w8,.cell.w6,.cell.w12{grid-column:1/-1;padding:22px 0!important;border-left:0!important}}
 .gauge{width:100%;max-width:260px;margin:0 auto;display:block}
 .gv{text-align:center;font:800 1.5rem var(--sub);letter-spacing:-.02em;color:var(--g)}
 .gs{text-align:center;font-size:.92rem;color:var(--ink-3)}
 .heat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-@media(max-width:520px){.heat{grid-template-columns:repeat(2,1fr)}}
+@container page (max-width:440px){.heat{grid-template-columns:repeat(2,1fr)}}
 .heat div{padding:12px 10px 10px;font:500 .78rem var(--mono);color:#F6F0E8}
 .heat b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p3{background:#0E7A36}.p2{background:#2E9450}.n3{background:#A81818}.n2{background:#C24A3E}
@@ -169,15 +165,15 @@ a{color:inherit}
 .rule + .rule{padding-left:var(--gap);border-left:1px solid var(--soft)}
 .rule img{width:96px;height:96px;object-fit:contain}
 .rule p{font-size:1rem;color:var(--ink-2)}
-@media(max-width:899px){.rules{grid-template-columns:1fr}.rule,.rule+.rule{padding:22px 0;border-left:0;border-bottom:1px solid var(--soft)}}
+@container page (max-width:760px){.rules{grid-template-columns:1fr}.rule,.rule+.rule{padding:22px 0;border-left:0;border-bottom:1px solid var(--soft)}}
 
 /* 4 plans */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:var(--gap);justify-content:center}
-@media(max-width:760px){.plans{grid-template-columns:1fr}}
+@container page (max-width:640px){.plans{grid-template-columns:1fr}}
 .plan .top2{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tag{font:700 .8rem/1 var(--sub);background:var(--ink);color:var(--paper);padding:7px 10px;border-radius:3px}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px}
-.price b{font:800 clamp(3rem,4.6vw,4rem)/1 var(--sub);letter-spacing:-.04em}
+.price b{font:800 clamp(3rem,4.6cqi,4rem)/1 var(--sub);letter-spacing:-.04em}
 .price s{color:var(--ink-3)}
 .per{color:var(--g);font-weight:500}
 .plan ul{list-style:none;border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:6px;margin-bottom:8px;font-size:1rem}
@@ -187,10 +183,10 @@ a{color:inherit}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
 .stat{padding:24px var(--gap) 4px 0}
 .stat + .stat{padding-left:var(--gap);border-left:1px solid var(--soft)}
-.stat b{display:block;font:800 clamp(2.4rem,3.8vw,3.4rem)/1 var(--sub);letter-spacing:-.04em}
+.stat b{display:block;font:800 clamp(2.4rem,3.8cqi,3.4rem)/1 var(--sub);letter-spacing:-.04em}
 .stat .sub{margin:10px 0 4px;color:var(--g)}
 .stat p{font-size:1rem;color:var(--ink-2)}
-@media(max-width:899px){.stats{grid-template-columns:1fr}.stat,.stat+.stat{padding:20px 0;border-left:0;border-bottom:1px solid var(--soft)}}
+@container page (max-width:760px){.stats{grid-template-columns:1fr}.stat,.stat+.stat{padding:20px 0;border-left:0;border-bottom:1px solid var(--soft)}}
 .faq{max-width:860px;margin-inline:auto;border-top:1.5px solid var(--ink)}
 #faq .head{display:block;text-align:center}
 /* plans: heading, note and the two cards share one centre line */
@@ -204,18 +200,18 @@ a{color:inherit}
 .faq .a{padding:0 40px 20px 0;color:var(--ink-2)}
 .final{display:grid;grid-template-columns:auto 1fr auto;gap:var(--gap);align-items:center}
 .final img{width:130px;height:130px;object-fit:contain}
-@media(max-width:760px){.final{grid-template-columns:1fr}}
+@container page (max-width:640px){.final{grid-template-columns:1fr}}
 .foot{border-top:1.5px solid var(--ink);padding-block:40px calc(28px + env(safe-area-inset-bottom,0px))}
-.foot .nm{font:clamp(2.6rem,7vw,5.6rem)/1 var(--black);text-align:center;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.foot .nm{font:clamp(2.6rem,7cqi,5.6rem)/1 var(--black);text-align:center;padding-bottom:22px;border-bottom:1px solid var(--rule)}
 .fcols{display:grid;grid-template-columns:5fr 2fr 3fr 2fr;gap:var(--gap);padding-block:24px;border-bottom:1px solid var(--rule)}
 .fcols .motto{font:700 1.5rem/1.15 var(--sub);letter-spacing:-.02em}
 .fcols h4{font:700 1rem var(--sub);margin-bottom:8px}
 .fcols ul{list-style:none;display:grid;gap:4px;font-size:1rem}
 .fcols a{text-decoration:none}.fcols a:hover{color:var(--g)}
-@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>:first-child{grid-column:1/-1}}
+@container page (max-width:640px){.fcols{grid-template-columns:1fr 1fr}.fcols>:first-child{grid-column:1/-1}}
 .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;padding-top:18px;font-size:.88rem;color:var(--ink-2)}
 .fine span:first-child{max-width:72ch}
-.toast{position:fixed;left:50%;top:130px;transform:translate(-50%,-20px);opacity:0;z-index:90;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:.98rem;max-width:min(92vw,460px);transition:.3s;pointer-events:none}
+.toast{position:fixed;left:50%;top:130px;transform:translate(-50%,-20px);opacity:0;z-index:90;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:.98rem;max-width:min(92cqi,460px);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* crumpled paper (real texture image, soft-light so it both lifts and shades) */
 /* header hides while reading down, comes back on scroll up or when the pointer goes to the top */
@@ -230,7 +226,7 @@ a{color:inherit}
 .tl .pb{z-index:1}.tl .sb{z-index:2}.tl .pa{z-index:3}.tl .sa{z-index:4}.tl .fl{z-index:5}
 .sheet.turning > .page{visibility:hidden}
 /* route map: 07:00 -> 08:00 -> 09:15, drawn in pencil */
-.route{position:relative;margin-top:clamp(36px,4.4vw,60px)}
+.route{position:relative;margin-top:clamp(36px,4.4cqi,60px)}
 .rt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .rt path{fill:none;stroke:#2B2B29;stroke-linecap:round;stroke-linejoin:round}
 .rt .p1{stroke-width:2.2;opacity:.85}.rt .p2{stroke-width:1.1;opacity:.45}
@@ -251,24 +247,208 @@ a{color:inherit}
 .sbox > *{position:relative;z-index:1}
 .stop .sh{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
 .stop img{flex:none;width:68px;height:68px;object-fit:contain;padding:7px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
-.stop .t{font:600 clamp(1.6rem,2.3vw,2.2rem)/1 var(--mono);letter-spacing:-.04em;white-space:nowrap}
-@media(max-width:899px){.stop .t{font-size:1.45rem}.stop img{width:56px;height:56px}.sbox{padding:20px 20px 22px}}
+.stop .t{font:600 clamp(1.6rem,2.3cqi,2.2rem)/1 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+@container page (max-width:760px){.stop .t{font-size:1.45rem}.stop img{width:56px;height:56px}.sbox{padding:20px 20px 22px}}
 .stop:last-child.on .sbox{border-color:var(--g)}
 .stop h3{margin-bottom:6px}
 .stop p{font-size:1rem;color:var(--ink-2);max-width:40ch}
-@media(max-width:899px){.stops{grid-template-columns:1fr;gap:40px}.stop{position:relative;padding-left:50px}.node{position:absolute;left:0;top:2px;margin:0}}
+@container page (max-width:760px){.stops{grid-template-columns:1fr;gap:40px}.stop{position:relative;padding-left:50px}.node{position:absolute;left:0;top:2px;margin:0}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== Mock v3: the paper is an object on the table, the screen is a camera ===== */
+:root{--paperglow:0 0 46px 4px rgba(37,224,101,.22),0 50px 90px -40px rgba(0,0,0,.9);--frame:inset 0 0 0 0 transparent;--bw:12px;--bo:4px}
+html,body{height:100%;overflow:hidden;background:var(--edge);overscroll-behavior:none;color-scheme:light}
+body{touch-action:none}
+.hint{display:none}
+#src{display:none}
+#plans .head{display:block;text-align:center}
+#plans .deck{margin:14px auto 0}
+
+/* the site bar is printed on the front page only */
+.page > .top{position:relative;top:auto;z-index:1;background:transparent}
+
+/* the index: the sections of the paper, outside it, on the table */
+.rail{position:fixed;top:50%;left:32px;transform:translateY(-50%);z-index:45;width:156px;display:flex;flex-direction:column;gap:22px;color:#EFEBE3;--pr:0}
+.rail ol{list-style:none;display:flex;flex-direction:column;margin:0;padding:0;border-left:1px solid rgba(239,235,227,.16)}
+.rail li{position:relative}
+.rail .it{display:block;width:100%;padding:9px 0 9px 18px;background:none;border:0;cursor:pointer;text-decoration:none;color:rgba(239,235,227,.42);font:500 .9rem/1.25 var(--sub);letter-spacing:-.005em;text-align:left;transition:color .3s var(--ease)}
+.rail .it:hover{color:rgba(239,235,227,.85)}
+.rail .it.on{color:#EFEBE3}
+.rail .it.on::before,.rail .it.on::after{content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:2px}
+.rail .it.on::before{background:rgba(239,235,227,.22)}
+.rail .it.on::after{background:var(--green);transform-origin:top;transform:scaleY(var(--pr))}
+.rail .rl-sub{display:block;text-align:center;font:700 .84rem/1 var(--sub);color:#EFEBE3;text-decoration:none;border:1px solid rgba(239,235,227,.4);border-radius:4px;padding:12px 0;transition:background .25s,color .25s,border-color .25s}
+.rail .rl-sub:hover{background:#EFEBE3;color:#070708;border-color:#EFEBE3}
+.rail .rl-replay{align-self:flex-start;margin-top:-8px;padding:4px 0;background:none;border:0;cursor:pointer;font:500 .68rem/1 var(--mono);letter-spacing:.05em;color:rgba(239,235,227,.32);transition:color .25s}
+.rail .rl-replay:hover{color:rgba(239,235,227,.75)}
+.rail .it:focus-visible,.rail .rl-sub:focus-visible,.rail .rl-cur:focus-visible,.rail .rl-replay:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.rail .rl-cur,.rail li.mock{display:none}
+@media(max-width:999px){
+  .rail{top:auto;left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
+  .rail .rl-cur,.rail .rl-sub{display:flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid rgba(239,235,227,.18);border-radius:999px;background:rgba(7,7,8,.88);color:#EFEBE3;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .rail .rl-cur{gap:10px;font:600 .88rem/1 var(--sub);cursor:pointer}
+  .rail .rl-cur::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .rail .rl-sub{font:700 .86rem/1 var(--sub)}
+  .rail .rl-replay{display:none}
+  .rail ol{display:none;position:absolute;left:0;bottom:52px;min-width:210px;padding:8px 0;border:1px solid rgba(239,235,227,.14);border-radius:14px;background:rgba(7,7,8,.95);box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
+  .rail.open ol{display:flex}
+  .rail .it{padding:12px 20px;font-size:.96rem}
+  .rail .it.on::before{left:8px;top:50%;bottom:auto;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--green)}
+  .rail .it.on::after{display:none}
+  .rail li.mock{display:block;border-top:1px solid rgba(239,235,227,.12);margin-top:6px;padding-top:6px}
+  .rail li.mock .it{font:500 .74rem/1.2 var(--mono);letter-spacing:.05em;color:rgba(239,235,227,.4)}
+}
+
+/* camera rig */
+.cam{position:fixed;inset:0;z-index:2;overflow:hidden}
+.rig{position:absolute;inset:0}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.paper{position:relative}
+
+/* the two piles the sheets rest on: one glow per pile, and the edges of the sheets underneath */
+.bed{position:absolute;top:0;background:var(--paper);border:1.5px solid var(--ink);z-index:0;pointer-events:none}
+
+/* sheets: front face and back face, turning on the spine */
+.leaf{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d}
+.cam.moving .world,.cam.moving .leaf{will-change:transform}
+.fc{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--ink);box-shadow:var(--frame)}
+/* anything that animates on its own must hide with the face it sits on, or it shows through a turning sheet */
+.fc .ticker,.fc .track,.fface .ticker,.fface .track{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc.bk{transform:rotateY(180deg)}
+.fc.fr::after,.fc.bk::after{content:"";position:absolute;top:0;bottom:0;width:70px;pointer-events:none;z-index:5}
+.fc.fr::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.fc.bk::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.shd{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0}
+
+/* newsprint: fine grain, uneven paper, warmer edges, and a banknote rosette
+   watermarked into the outer bottom corner of every page */
+.tx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 .2 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .14 .16 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);
+  background-size:240px 240px,700px 700px,100% 100%}
+.wm{position:absolute;bottom:0;width:min(1060px,118%);aspect-ratio:1;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.17}
+.wm2{position:absolute;top:0;width:min(620px,70%);aspect-ratio:1;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.1}
+.fc.fr .wm2,.fface .wm2{left:0;transform:translate(-46%,-30%)}
+.fc.bk .wm2{right:0;transform:translate(46%,-30%)}
+
+/* a newspaper printed on banknote paper: a fine green line print over the whole sheet,
+   strongest at the edges and quiet behind the reading text */
+.gf{position:absolute;inset:0;background:url(assets/pattern/field.svg) 0 0/320px 120px;opacity:.34;
+  -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%)}
+.tint{position:absolute;inset:0;background:radial-gradient(60% 40% at 100% 100%,rgba(18,168,69,.09),rgba(18,168,69,0) 70%),radial-gradient(50% 35% at 0 0,rgba(18,168,69,.06),rgba(18,168,69,0) 70%)}
+.fc.bk .tint{transform:scaleX(-1)}
+
+/* the frame of the note: microprint along the top and bottom, rope along the sides,
+   medallions in the corners and a red serial number, like the edge of a currency note */
+.bn{position:absolute;inset:0;pointer-events:none;z-index:4}
+.bn i{position:absolute;display:block;font-style:normal}
+.bn .bl,.bn .br{top:var(--bo);bottom:var(--bo);width:var(--bw);background:url(assets/pattern/band-v.svg) 0 0/100% auto repeat-y}
+.bn .bl{left:var(--bo)}.bn .br{right:var(--bo)}
+.bn .mt,.bn .mb{left:calc(var(--bo) + var(--bw));right:calc(var(--bo) + var(--bw));height:var(--bw);overflow:hidden;white-space:nowrap;text-align:center;
+  font:600 calc(var(--bw)*.5)/var(--bw) var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--green);border-block:.6px solid rgba(18,168,69,.7)}
+.bn .mt{top:var(--bo)}.bn .mb{bottom:var(--bo)}
+.bn .ir{inset:calc(var(--bo) + var(--bw) + 3px);border:1px solid rgba(18,168,69,.55)}
+.bn .md{width:calc(var(--bw)*2.6);aspect-ratio:1;background:url(assets/pattern/medal.svg) center/contain no-repeat;transform:translate(-50%,-50%)}
+.bn .m1{left:calc(var(--bo) + var(--bw)/2);top:calc(var(--bo) + var(--bw)/2)}
+.bn .m2{left:calc(100% - var(--bo) - var(--bw)/2);top:calc(var(--bo) + var(--bw)/2)}
+.bn .m3{left:calc(var(--bo) + var(--bw)/2);top:calc(100% - var(--bo) - var(--bw)/2)}
+.bn .m4{left:calc(100% - var(--bo) - var(--bw)/2);top:calc(100% - var(--bo) - var(--bw)/2)}
+.bn .sn{height:var(--bw);padding:0 8px;background:var(--paper);font:600 calc(var(--bw)*.8)/var(--bw) var(--mono);letter-spacing:.08em;color:var(--red)}
+.bn .s1{top:var(--bo);left:calc(var(--bo) + var(--bw)*2.4)}
+.bn .s2{bottom:var(--bo);right:calc(var(--bo) + var(--bw)*2.4)}
+
+/* the printed page keeps clear of the frame */
+.fc .page,.fold .page{--pad:clamp(26px,4.4cqi,54px);padding-top:calc(var(--bo) + var(--bw) + 8px);padding-bottom:calc(var(--bo) + var(--bw) + 8px)}
+/* the masthead is engraved, like the portrait panel of a note */
+.block{background:url(assets/pattern/field-dark.svg) 0 0/320px 120px,var(--ink)}
+.fc.fr .wm,.fface .wm{right:0;transform:translate(40%,42%)}
+.fc.bk .wm{left:0;transform:translate(-40%,42%)}
+
+/* the report on the front page sits on a faint banknote rosette */
+.front{position:relative;overflow:hidden;isolation:isolate}
+.front::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
+
+/* the table under the paper carries the same rosette, in the brand green */
+.desk{position:absolute;z-index:-1;pointer-events:none;background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.065}
+.fc .page,.fold .page{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
+.fc .page,.fold .page{container:page/inline-size}
+/* the route cards are narrower on a sheet than on the old full-width page: the times fit their card */
+/* long addresses in the imprint break at the @ rather than run off the sheet */
+.fcols li{overflow-wrap:anywhere}
+@container page (max-width:440px){.stop .sh{gap:10px}.stop img{width:48px;height:48px}.stop .t{font-size:1.2rem}}
+@container page (min-width:760px){.stop .sh{gap:14px}.stop img{width:60px;height:60px}.stop .t{font-size:clamp(1.25rem,2.3cqi,2.1rem)}}
+.page + .page{border-top:0}
+.page::after{display:none}
+.paper.closed .leaf:not(.l0),.paper.closed .bed{visibility:hidden}
+
+/* a tighter, newspaper rhythm: less air between stories */
+.fc .sec,.fold .sec{padding-block:clamp(22px,3cqi,38px)}
+.fc .head,.fold .head{margin-bottom:clamp(16px,2.2cqi,28px)}
+.fc .foot,.fold .foot{padding-block:24px 4px}
+/* questions run in two columns across the sheet, like a column of letters */
+@container page (min-width:760px){
+  #faq .head{display:grid;text-align:left}
+  #faq .faq{max-width:none;columns:2;column-gap:calc(var(--gap)*1.4);column-rule:1px solid var(--soft)}
+  #faq .faq details{break-inside:avoid}
+}
+/* the route is a plain timeline: no pencil */
+.rt .pen,.rt .p2{display:none}
+.rt .p1{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:.85}
+
+/* notices at the foot of a page, set like a panel on a banknote */
+.fc .page > .ad,.fold .page > .ad{flex:1 1 0;min-height:0;position:relative;overflow:hidden;margin:6px var(--pad) 10px;border:1.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;
+  background:url(assets/pattern/field.svg) 0 0/320px 120px,rgba(18,168,69,.05)}
+.ad::before{content:"";position:absolute;left:50%;top:50%;width:min(140%,760px);aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.png) center/contain no-repeat;opacity:.45;z-index:-1}
+.ad::after{content:"";position:absolute;inset:6px;border:1px solid rgba(18,168,69,.6);pointer-events:none}
+.fc .page > .ad.tall,.fold .page > .ad.tall{align-items:flex-start;padding-top:44px}
+.ad-in{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(92%,560px);padding:18px 26px;background:var(--paper);box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(18,168,69,.65)}
+.ad-h{font:700 clamp(1.2rem,2.4cqi,1.7rem)/1.15 var(--sub);letter-spacing:-.02em}
+.ad-in p{color:var(--ink-2);font-size:.98rem;max-width:44ch}
+.ad-in:has(.ad-ix){width:min(92%,400px)}
+.ad-ix{list-style:none;margin:0;padding:0;width:100%;text-align:left}
+/* a short gap gets a one-line notice */
+.ad.slim .ad-in{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:12px 22px}
+.ad.slim .ad-in p{display:none}
+.ad.slim .ad-h{font-size:clamp(1.05rem,1.9cqi,1.35rem)}
+.ad.slim .ad-ix{display:none}
+.ad-ix li{display:flex;justify-content:space-between;gap:24px;padding:7px 0;border-bottom:1px solid var(--soft);font:600 .98rem/1.2 var(--sub)}
+.ad-ix li:last-child{border-bottom:0}
+.ad-ix a{color:var(--ink);text-decoration:none}
+.ad-ix a:hover{text-decoration:underline}
+.ad-ix span{font:500 .78rem/1.2 var(--mono);color:var(--ink-3)}
+
+/* back page: the outside of the last sheet */
+#back{justify-content:center;align-items:center}
+.backc{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink)}
+.backc img{width:54px;height:auto}
+.backc b{font:400 clamp(2rem,4vw,3rem)/1 var(--black)}
+.backc span{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* the folded paper: the real top half, and a still copy of the bottom half folded under it */
+.fold{position:absolute;top:0;z-index:0;transform-style:preserve-3d;pointer-events:none}
+.fhalf,.fface{position:absolute;left:0;right:0;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);box-shadow:var(--frame),var(--paperglow)}
+.fhalf{top:0}
+.fflap{position:absolute;left:0;right:0;transform-origin:50% 0;transform-style:preserve-3d}
+.fface{top:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fface::after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.fold .page{position:absolute;left:0;top:0}
+.crease{position:absolute;height:22px;pointer-events:none;z-index:9;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.2));border-bottom:1.5px solid var(--ink)}
+
+/* a one-line cue that teaches the gesture, then gets out of the way */
+.cue{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:45;transform:translate(-50%,8px);padding:10px 16px;border-radius:999px;background:rgba(7,7,8,.86);color:#EFEBE3;font:500 .76rem/1 var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.cue.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:999px){.cue{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
 <div class="table" id="table" aria-hidden="true"></div>
-<div class="hint" id="hint" aria-hidden="true">Scroll to open today's paper<i>↓</i></div>
-
-<div class="wrap" id="wrap">
-<div class="sheet" id="sheet">
-
-<header class="top">
+<div id="src">
+<div class="page" id="front"><header class="top">
   <div class="bar in">
     <span class="loc">India</span>
     <a class="mast" href="#front" aria-label="The Stonkzz Daily, top of page"><img src="assets/logo.png" alt="" width="18" height="23"><span>The Stonkzz Daily</span></a>
@@ -279,8 +459,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   </nav>
 </header>
 
-<!-- ===== PAGE 1: FRONT PAGE ===== -->
-<div class="page" id="front">
+
   <div class="in">
     <div class="block"><h1 class="fit" data-fit>Stonkzz<br class="mbr"> Daily</h1></div>
     <div class="dbl"></div>
@@ -288,7 +467,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <div class="hero-l">
         <h2 class="h"><span>Know the market</span><span class="gr">before it opens.</span></h2>
         <p class="deck">A morning paper on the Indian market, every trading day. NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the news that matters, on your phone by 8:00 AM IST.</p>
-        <div class="cta"><a class="btn" href="#plans">Subscribe from ₹149</a><a class="link" href="#inside">See what's inside</a></div>
+        <div class="cta"><a class="btn" href="#plans">Subscribe from ₹199</a><a class="link" href="#inside">See what's inside</a></div>
         <p class="small">No auto-renewal. 5-day refund. Secure payment by Razorpay.</p>
         <div class="proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg><span><b>1,50,000+</b> already learn with Stonkzz on YouTube</span></div>
       </div>
@@ -299,12 +478,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
   </div>
   <div class="ticker" aria-label="What the report covers"><div class="track" id="track"><span>NIFTY 50</span><span>Market Mood Index</span><span>GIFT NIFTY</span><span>India VIX</span><span>FII / DII flows</span><span>Open interest</span><span>PCR</span><span>Sector heatmap</span><span>Gold</span><span>Silver</span><span>USD / INR</span><span>Global indices</span><span>Crypto</span><span>Market news</span></div></div>
-</div>
-
-<!-- ===== PAGE 2: HOW IT WORKS ===== -->
-<div class="page" id="how">
-  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 2 of 4</span></div>
-  <section class="sec in">
+<section class="sec in">
     <div class="prob">
       <div>
         <h2 class="h" style="margin-bottom:22px"><span>Too many tabs</span><span class="rd">before 9:15.</span></h2>
@@ -319,25 +493,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <div class="vs"><span>With Stonkzz Daily</span><b>1 report</b></div>
       </div>
     </div>
-  </section>
-  <section class="sec in">
+  </section></div>
+<div class="page" id="how"><div class="folio in"><b>The Stonkzz Daily</b><span>Page 2 of 5</span></div><section class="sec in">
     <h2 class="banner"><span class="fit h" data-fit>Collect.<br class="mbr"> Compile.<br class="mbr"> <span class="gr">Deliver.</span></span></h2>
     <p class="deck">We do the reading overnight. You get the result before the market wakes up.</p>
     <div class="route" data-route>
       <svg class="rt" aria-hidden="true"><path class="p2"/><path class="p1"/><g class="pen" style="display:none"><polygon points="12,-4 46,-38 38,-46 4,-12" fill="#1A1A18"/><polygon points="46,-38 52,-44 44,-52 38,-46" fill="#9A968F"/><polygon points="52,-44 58,-50 50,-58 44,-52" fill="#C21B1B"/><polygon points="0,0 12,-4 4,-12" fill="#E3CFA6"/><polygon points="0,0 4.5,-1.5 1.5,-4.5" fill="#2B2B29"/></g></svg>
       <div class="stops">
-        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480" loading="lazy"><span class="t">07:00–07:30</span></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div></div>
-        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480" loading="lazy"><span class="t">08:00</span></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div></div>
-        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480" loading="lazy"><span class="t gr">09:15</span></div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/clock.webp" alt="" width="480" height="480"><span class="t">07:00–07:30</span></div><h3 class="sub">We collect and compile</h3><p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p></div></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/envelope.webp" alt="" width="480" height="480"><span class="t">08:00</span></div><h3 class="sub">It lands on your phone</h3><p>The report arrives in the private subscriber channel. Open it with your morning tea.</p></div></div>
+        <div class="stop"><span class="node"></span><div class="sbox"><div class="sh"><img class="art" src="assets/art/bank.webp" alt="" width="480" height="480"><span class="t gr">09:15</span></div><h3 class="sub">Market opens</h3><p>You already know the levels, the flows and the headlines. No scrambling.</p></div></div>
       </div>
     </div>
-  </section>
-</div>
-
-<!-- ===== PAGE 3: WHAT'S INSIDE ===== -->
-<div class="page" id="inside">
-  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 3 of 4</span></div>
-  <section class="sec in">
+  </section><section class="sec in">
+    <div class="head"><h2 class="h"><span>We give you the data.</span><span class="gr">You make the call.</span></h2></div>
+    <div class="rules">
+      <div class="rule"><img class="art" src="assets/art/umbrella.webp" alt="" width="480" height="480"><h3 class="sub">No tips. No calls.</h3><p>We never tell you what to buy or sell. The report shows what happened and what to watch, and the decision stays yours.</p></div>
+      <div class="rule"><img class="art" src="assets/art/book.webp" alt="" width="480" height="480"><h3 class="sub">Sources named, every day</h3><p>Market data comes from NSE and BSE and from platforms like Moneycontrol, Investing.com, Trendlyne and Sensibull. Every report lists them.</p></div>
+      <div class="rule"><img class="art" src="assets/art/bulb.webp" alt="" width="480" height="480"><h3 class="sub">Simple enough for a beginner</h3><p>Clean charts and plain words. If you're new to the market, you'll still understand the page.</p></div>
+    </div>
+  </section></div>
+<div class="page" id="inside"><div class="folio in"><b>The Stonkzz Daily</b><span>Page 3 of 5</span></div><section class="sec in">
     <div class="head"><h2 class="h"><span>Everything you check.</span><span class="gr">In one morning paper.</span></h2><p class="deck">Around 11 pages, in the same order every day. Here is what's inside, with figures from the 13 November 2026 edition.</p></div>
     <div class="grid">
       <div class="cell nl"><h3 class="sub">Market Mood Index</h3><p class="small">Fear or greed, scored from 0 to 100, with last week's reading next to this week's.</p>
@@ -357,40 +533,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <div class="cell w12 nl"><h3 class="sub">The rest of your checklist</h3><ul class="also"><li>NIFTY technical analysis</li><li>Support and resistance</li><li>Top gainers and losers</li><li>52-week highs and lows</li><li>India VIX</li><li>Crypto</li><li>Global indices</li><li>Currency rates</li></ul></div>
     </div>
     <p class="note">Figures from The Stonkzz Daily, 13 November 2026. Not live market data.</p>
-  </section>
-  <section class="sec in">
-    <div class="head"><h2 class="h"><span>We give you the data.</span><span class="gr">You make the call.</span></h2></div>
-    <div class="rules">
-      <div class="rule"><img class="art" src="assets/art/umbrella.webp" alt="" width="480" height="480" loading="lazy"><h3 class="sub">No tips. No calls.</h3><p>We never tell you what to buy or sell. The report shows what happened and what to watch, and the decision stays yours.</p></div>
-      <div class="rule"><img class="art" src="assets/art/book.webp" alt="" width="480" height="480" loading="lazy"><h3 class="sub">Sources named, every day</h3><p>Market data comes from NSE and BSE and from platforms like Moneycontrol, Investing.com, Trendlyne and Sensibull. Every report lists them.</p></div>
-      <div class="rule"><img class="art" src="assets/art/bulb.webp" alt="" width="480" height="480" loading="lazy"><h3 class="sub">Simple enough for a beginner</h3><p>Clean charts and plain words. If you're new to the market, you'll still understand the page.</p></div>
-    </div>
-  </section>
-</div>
-
-<!-- ===== PAGE 4: PLANS ===== -->
-<div class="page" id="plans">
-  <div class="folio in"><b>The Stonkzz Daily</b><span>Page 4 of 4</span></div>
-  <section class="sec in">
+  </section></div>
+<div class="page" id="pg4"><div class="folio in"><b>The Stonkzz Daily</b><span>Page 4 of 5</span></div><section class="sec in" id="plans">
     <div class="head"><h2 class="h"><span>Less than a cup of tea.</span><span class="gr">Every trading day.</span></h2><p class="deck">Pay once for the period you choose. Nothing renews on its own, and we remind you before your plan ends.</p></div>
     <div class="plans">
-      <div class="card plan"><div class="top2"><h3 class="sub">Monthly</h3><span class="tag">Most popular</span></div><div class="price"><b>₹149</b><s>₹300</s><span>/ month</span></div><div class="per">About ₹5 a day</div><ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>Try it with no long commitment</li></ul><button class="btn full" type="button" data-plan="monthly">Start monthly</button></div>
-      <div class="card plan"><div class="top2"><h3 class="sub">Annual</h3></div><div class="price"><b>₹1,000</b><s>₹1,800</s><span>/ 12 months</span></div><div class="per">About ₹83 a month</div><ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>One payment for the whole year</li></ul><button class="btn line full" type="button" data-plan="annual">Choose annual</button></div>
+      <div class="card plan"><div class="top2"><h3 class="sub">Monthly</h3><span class="tag">Most popular</span></div><div class="price"><b>₹199</b><s>₹300</s><span>/ month</span></div><div class="per">About ₹7 a day</div><ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>Try it with no long commitment</li></ul><button class="btn full" type="button" data-plan="monthly">Start monthly</button></div>
+      <div class="card plan"><div class="top2"><h3 class="sub">Annual</h3></div><div class="price"><b>₹999</b><s>₹1,800</s><span>/ 12 months</span></div><div class="per">About ₹83 a month</div><ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>One payment for the whole year</li></ul><button class="btn line full" type="button" data-plan="annual">Choose annual</button></div>
     </div>
     <p class="trust">Secure payment by Razorpay. 5-day money-back guarantee. No auto-renewal.</p>
-  </section>
-  <section class="sec in">
+  </section><section class="sec in">
     <div class="head"><h2 class="h"><span>Made by the team</span><span class="gr">behind Stonkzz.</span></h2><p class="deck">Stonkzz started on YouTube with one goal: helping India achieve financial independence. The daily report is the same idea, delivered every morning.</p></div>
     <div class="stats">
       <div class="stat"><b>1,50,000+</b><h3 class="sub">Learners</h3><p>People learning about money with Stonkzz on YouTube.</p></div>
       <div class="stat"><b>NISM</b><h3 class="sub">Certified</h3><p>Series XV (Research Analyst).</p></div>
       <div class="stat"><b>8:00 AM</b><h3 class="sub">Every trading day</h3><p>The report arrives before the market opens at 9:15.</p></div>
     </div>
-  </section>
-  <section class="sec in" id="faq">
+  </section></div>
+<div class="page" id="pg5"><div class="folio in"><b>The Stonkzz Daily</b><span>Page 5 of 5</span></div><section class="sec in" id="faq">
     <div class="head"><h2 class="h"><span>Questions,</span><span class="gr">answered.</span></h2></div>
     <div class="faq">
-      <details><summary>What is Stonkzz Daily?</summary><p class="a">A pre-market report on the Indian stock market, laid out like a morning newspaper. Around 11 pages cover NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the day's important news.</p></details>
+      <details><summary>What is Stonkzz Daily?</summary><p class="a">A daily report on the Indian stock market, laid out like a morning newspaper. Around 11 pages cover NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the day's important news.</p></details>
       <details><summary>Who is it for?</summary><p class="a">Investors, traders and anyone learning about the market who wants a clear picture every morning without checking ten apps. Beginners are welcome; the report is written in plain language.</p></details>
       <details><summary>When and where do I get the report?</summary><p class="a">By 8:00 AM IST on every trading day, in our private subscriber channel. You get your personal join link right after payment. There is no report on weekends or market holidays.</p></details>
       <details><summary>Do you give stock tips or buy/sell calls?</summary><p class="a">No. Stonkzz Daily does not give recommendations, tips or investment advice. It presents market data and news so you can make your own decisions.</p></details>
@@ -399,15 +561,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <details><summary>Can I get a refund?</summary><p class="a">Yes. If you're not happy within 5 days of your first payment, email us with your registered mobile number and we'll refund you in full.</p></details>
       <details><summary>What happens when my plan ends?</summary><p class="a">Your access to the subscriber channel ends on the last day of your plan. Renew any time and you're back in straight away.</p></details>
     </div>
-  </section>
-  <section class="sec in">
+  </section><section class="sec in">
     <div class="final">
-      <img class="art" src="assets/art/calendar.webp" alt="" width="480" height="480" loading="lazy">
+      <img class="art" src="assets/art/calendar.webp" alt="" width="480" height="480">
       <div><h2 class="h"><span>Your first report is</span><span class="gr">one step away.</span></h2><p class="deck" style="margin-top:14px">Subscribe today and wake up to the full picture tomorrow morning.</p></div>
       <a class="btn" href="#plans">See plans</a>
     </div>
-  </section>
-  <footer class="foot in">
+  </section><footer class="foot in">
     <div class="nm">The Stonkzz Daily</div>
     <div class="fcols">
       <div class="motto">Helping India achieve <span class="gr">financial independence.</span></div>
@@ -416,186 +576,557 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <div><h4>Legal</h4><ul><li><a href="/terms-conditions">Terms</a></li><li><a href="/privacy-policy">Privacy</a></li><li><a href="/refund-policy">Refunds</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>
     </div>
     <div class="fine"><span>Stonkzz Daily is for information and education only. Nothing in the report or on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</span><span>© <span id="yr">2026</span> Stonkzz</span></div>
-  </footer>
-</div>
-
-</div>
+  </footer></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cue" id="cue" role="status" aria-live="polite"></div>
+<nav class="rail" id="rail" aria-label="Sections of the paper">
+  <button class="rl-cur" type="button" aria-expanded="false">Home</button>
+  <ol>
+    <li><a class="it" href="#front" data-p="0">Home</a></li>
+    <li><a class="it" href="#how" data-p="1">How it works</a></li>
+    <li><a class="it" href="#inside" data-p="2">What's inside</a></li>
+    <li><a class="it" href="#plans" data-p="3">Plans</a></li>
+    <li><a class="it" href="#faq" data-p="4">FAQ</a></li>
+    <li class="mock"><button class="it" type="button" data-replay>Replay intro</button></li>
+  </ol>
+  <a class="rl-sub" href="#plans">Subscribe</a>
+  <button class="rl-replay" type="button" data-replay>Replay intro</button>
+</nav>
 
 <script>
-{
-/* Performance rule for this script: layout is measured once (load, width change, FAQ toggle).
-   The scroll handler only reads scrollY and writes styles, so the browser never has to re-layout mid-scroll. */
+(()=>{
+/* The paper is an object on the table. The screen is a camera over it.
+   One scroll does everything, in order, and runs backwards too:
+   zoom in until the front page fills the screen, read down the top half,
+   unfold the bottom half when you reach the fold, keep reading, and at the
+   end of a page pull back while the sheet turns on the spine. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sheet=$('#sheet'),wrap=$('#wrap'),table=$('#table'),hint=$('#hint'),topbar=$('.top');
-const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const touchUI=matchMedia('(pointer: coarse)').matches;
+const grain=$('.grain'),cue=$('#cue'),rail=$('#rail');
+const el=(cls,css)=>{const d=document.createElement('div');d.className=cls;if(css)d.style.cssText=css;return d;};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eo=t=>1-Math.pow(1-t,3);
+const eTurn=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const offIn=(n,stop)=>{let y=0;while(n&&n!==stop){y+=n.offsetTop;n=n.offsetParent;}return y;};
 $('#yr').textContent=new Date().getFullYear();
 $('#track').innerHTML+=$('#track').innerHTML;
+$$('.fcols li').forEach(li=>{if(li.children.length===0&&li.textContent.includes('@'))li.innerHTML=li.textContent.replace('@','<wbr>@');});
 
-function fitAll(){$$('[data-fit]').forEach(el=>{const w=el.parentElement.clientWidth*(el.parentElement.classList.contains('banner')?1:.96);el.style.fontSize='100px';el.style.fontSize=Math.min(w/el.scrollWidth*100,460)+'px';});}
+/* ---------- build the paper: sheets bound at the spine ---------- */
+const pages=[...$('#src').children].filter(n=>n.classList.contains('page'));
+const LAST=pages.length-1;                       /* last readable page */
+const back=el('page');back.id='back';
+back.innerHTML='<div class="backc"><img src="assets/logo.png" alt="" width="54" height="69"><b>The Stonkzz Daily</b><span>India</span></div>';
+pages.push(back);
+const cam=el('cam'),rig=el('rig'),world=el('world'),paper=el('paper');
+cam.append(rig);rig.append(world);world.append(paper);
+const paperTex=()=>{const t=el('tx');t.append(el('tint'),el('gf'),el('wm2'),el('wm'));return t;};
+/* the edge of the note, with a serial number of its own on every page */
+const MICRO=('The Stonkzz Daily \u00b7 Know the market before it opens \u00b7 ').repeat(14);
+const bankFrame=k=>{const b=el('bn'),n=String(104730+k*1117).padStart(6,'0');
+  b.innerHTML=`<i class="bl"></i><i class="br"></i><i class="mt">${MICRO}</i><i class="mb">${MICRO}</i><i class="ir"></i>`+
+    `<i class="md m1"></i><i class="md m2"></i><i class="md m3"></i><i class="md m4"></i>`+
+    `<i class="sn s1">SD ${n}</i><i class="sn s2">SD ${n}</i>`;b.setAttribute('aria-hidden','true');return b;};
+const desk=el('desk');paper.append(desk);
+document.body.insertBefore(cam,grain);
+const bedR=el('bed'),bedL=el('bed');paper.append(bedL,bedR);
+const leaves=[],FR=[],BK=[];
+for(let i=0;i<pages.length/2;i++){
+  const lf=el('leaf l'+i),fr=el('fc fr'),bk=el('fc bk');
+  const sf=el('shd','background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.22) 55%,rgba(0,0,0,.1))');
+  const sb=el('shd','background:linear-gradient(270deg,rgba(0,0,0,.6),rgba(0,0,0,.22) 55%,rgba(0,0,0,.1))');
+  fr.append(paperTex(),pages[2*i],bankFrame(2*i),sf);bk.append(paperTex(),pages[2*i+1],bankFrame(2*i+1),sb);lf.append(fr,bk);paper.append(lf);
+  leaves.push({el:lf,a:0,tf:'',z:-1,off:null,lift:null});FR.push({f:fr,s:sf,o:-1});BK.push({s:sb,o:-1});
+}
+const NL=leaves.length;
+const turnedFor=k=>Math.ceil(k/2);              /* sheets turned while page k is open */
+const sideX=k=>k%2===0?PW:0;                    /* even pages sit right of the spine */
 
-/* ---------- cached layout ---------- */
-const pages=$$('.page'),links=$$('.nav a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
-const off=(el,stop)=>{let y=0;while(el&&el!==stop){y+=el.offsetTop;el=el.offsetParent;}return y;};
-let VW=innerWidth,D=0,M={st:0,sh:0,sw:0,pt:[],ph:[],sec:[]};
-function layout(){D=reduce?0:Math.round(innerHeight*.9);wrap.style.paddingTop=D+'px';if(!D){table.style.display='none';hint.style.display='none';}}
-function measure(){
-  const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||10;
-  M.sw=sheet.offsetWidth;M.pt=pages.map(p=>p.offsetTop);M.ph=pages.map(p=>p.offsetHeight);
-  M.st=D+m;M.sh=M.pt[M.pt.length-1]+M.ph[M.ph.length-1]+2;
-  M.sec=secs.map(s=>s?off(s,sheet):1e9);
-  if(RM)RM.top=off(RM.el,sheet);
+/* ---------- notices that fill the foot of a page ---------- */
+const NOTICES=[
+  '<b class="ad-h">Inside this paper</b><ul class="ad-ix"><li><a href="#how">How it works</a><span>Page 2</span></li><li><a href="#inside">What\'s inside</a><span>Page 3</span></li><li><a href="#plans">Plans</a><span>Page 4</span></li><li><a href="#faq">Questions</a><span>Page 5</span></li></ul>',
+  '<b class="ad-h">On your phone by 8:00 AM IST.</b><p>Every trading day, before the opening bell.</p><a class="btn sm" href="#plans">See plans</a>',
+  '<b class="ad-h">On your phone by 8:00 AM IST.</b><p>Every trading day, before the opening bell.</p><a class="btn sm" href="#plans">See plans</a>',
+  '<b class="ad-h">Subscribe from \u20b9199.</b><p>No auto-renewal. 5-day refund. Secure payment by Razorpay.</p><a class="btn sm" href="#plans">Choose a plan</a>',
+  '<b class="ad-h">1,50,000+ already learn with Stonkzz on YouTube.</b><a class="btn sm" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch on YouTube</a>'];
+function notice(k,tall,slim){const a=el('ad'+(tall?' tall':'')+(slim?' slim':''));a.innerHTML=`<div class="ad-in">${NOTICES[k]}</div>`;return a;}
+
+/* ---------- measure ---------- */
+let vw,vh,mob,wide,PW,PH,sR=1,top0,H=[],END=[],maxY=[],persp=2400,foldY=0,win=0;
+const spineOrigin=()=>`${PW}px ${Math.round(PH*.45)}px`,foldOrigin=()=>`${Math.round(1.5*PW)}px ${foldY}px`;
+function fitAll(){$$('[data-fit]').forEach(e=>{const p=e.parentElement,cs=getComputedStyle(p),w=(p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*(p.classList.contains('banner')?1:.94);e.style.fontSize='100px';e.style.fontSize=Math.min(w/e.scrollWidth*100,460)+'px';});}
+function layout(){
+  vw=innerWidth;vh=innerHeight;mob=vw<700;
+  const m=mob?6:10;wide=vw>=1000;
+  PW=mob?vw-2*m:Math.round(cl(vw-2*(wide?Math.max(190,vw*.15):Math.max(40,vw*.06)),640,980));
+  /* on big screens the camera reads a little closer, so the page is not lost in the table */
+  sR=wide?cl((vw-2*Math.max(300,vw*.2))/PW,1,1.2):1;
+  persp=Math.round(Math.max(vw,vh)*1.7);
+  paper.style.setProperty('--bw',(mob?9:12)+'px');paper.style.setProperty('--bo',(mob?3:4)+'px');
+  paper.style.width=2*PW+'px';
+  leaves.forEach(l=>{l.el.style.left=PW+'px';l.el.style.width=PW+'px';});
+  /* measure each page as written, then fill what is left at its foot with a notice,
+     the way a printed paper never leaves a column empty */
+  pages.forEach(p=>{p.style.height='auto';p.querySelectorAll(':scope > .ad').forEach(a=>a.remove());});
+  fitAll();
+  H=pages.map(p=>p.offsetHeight);
+  PH=Math.max(...H.slice(0,LAST+1));
+  top0=mob?10:22;
+  win=(vh-top0-(wide?18:66))/sR;          /* on smaller screens the index bar sits at the bottom */
+  const minAd=mob?170:96;
+  END=pages.map((p,k)=>{
+    p.style.height=PH+'px';
+    const left=PH-H[k];if(k>LAST||left<minAd)return PH;
+    const ad=notice(k,left>Math.max(560,win*.75),left<210);
+    p.append(ad);
+    /* a very tall notice is read only as far as its message; the rest is seen when the page turns */
+    return left>Math.max(560,win*.75)?Math.min(PH,H[k]+Math.max(300,win*.55)):PH;
+  });
+  leaves.forEach(l=>l.el.style.height=PH+'px');paper.style.height=PH+'px';
+  bedR.style.cssText=`left:${PW}px;width:${PW}px;height:${PH}px`;bedL.style.cssText=`left:0;width:${PW}px;height:${PH}px`;bedKey='';
+  /* folded exactly in half, like a real paper */
+  foldY=Math.round(PH/2);
+  const D=Math.round(1.7*Math.max(2*PW,PH));desk.style.cssText=`left:${PW-D/2}px;top:${Math.round(PH/2-D/2)}px;width:${D}px;height:${D}px`;
+  paper.style.perspective=Math.round(3*PW)+'px';
+  maxY=pages.map((p,k)=>Math.max(0,Math.ceil(END[k]-win)));
+  /* the index sits in the margin beside the page: centred in it, but never more than 96px from the paper */
+  if(wide){const gut=(vw-PW*sR)/2-rail.offsetWidth;rail.style.left=Math.round(Math.max(20,gut-Math.min(gut/2,96)))+'px';}else rail.style.left='';
+  foldKey='';
 }
 
-/* ---------- intro: paper on the table, scroll lifts it in ---------- */
-let fxOn=false,lastT='';
-function intro(y){
-  if(!D)return true;
-  const p=cl(y/D),e=ease(p),mob=VW<700,t=(1-e).toFixed(3);
-  if(t!==lastT){table.style.opacity=t;hint.style.opacity=cl(1-p*4);lastT=t;}
-  if(p<1){
-    /* only the front page is lifted, so the moving layer stays small */
-    if(!fxOn){fxOn=true;wrap.style.height=(D+M.sh+40)+'px';sheet.style.setProperty('--fxh',M.pt[1]+'px');sheet.classList.add('fx');}
-    const s0=mob?.74:.46,sc=s0+(1-s0)*e;
-    sheet.style.transform=`translateY(${((1-e)*(mob?13:11)).toFixed(2)}vh) perspective(1800px) rotateX(${((1-e)*(mob?8:26)).toFixed(2)}deg) rotate(${((1-e)*-3).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-    return false;
+/* ---------- page 1 runs on one track: zoom, read the top half, unfold, read on ---------- */
+let opened=false;
+function g0(){
+  const Z=Math.round(vh*.7),U=Math.round(vh*.95),gap=mob?70:96;
+  const yA=cl(foldY-(vh-top0-gap)/sR,0,maxY[0]);
+  const yB=cl(Math.max(yA+40,foldY-(vh*.32-top0)/sR),0,maxY[0]);
+  const V1=Z+yA,V2=V1+U;
+  return {Z,U,yA,yB,V1,V2,max:opened?Z+maxY[0]:V2+Math.max(0,maxY[0]-yB)};
+}
+const vMax=k=>k===0?g0().max:maxY[k];
+function y0(V){const g=g0();if(V<=g.Z)return 0;if(opened||V<=g.V1)return V-g.Z;if(V<g.V2)return lerp(g.yA,g.yB,eio((V-g.V1)/g.U));return g.yB+V-g.V2;}
+function V0(y){const g=g0();if(opened||y<=g.yA)return g.Z+y;if(y<=g.yB)return g.V2;return g.V2+(y-g.yB);}
+const pageY=(k,V)=>k===0?y0(V):V;
+/* open: scrolling back above the top folds it up while the camera pulls away to the table */
+const unfoldAt=V=>{const g=g0();if(opened)return V>=g.Z?1:cl((V/g.Z-.24)/.68);return cl((V-g.V1)/g.U);};
+
+/* ---------- camera poses ---------- */
+const C={fx:0,fy:0,s:1,tilt:0,rz:0};
+function readPose(k,y,o=0){
+  const a=Math.abs(o);
+  return {fx:sideX(k)+PW/2,fy:y+(vh/2-top0)/sR+o*44,s:sR*(1-.06*a),tilt:4*a,rz:-.6*a};
+}
+function overPose(){
+  const g=mob?14:72,sW=(vw-2*g)/(2*PW),sH=(vh-2*g)/PH;
+  if(sH>=sW*.62){const s=Math.min(sW,sH)*.95;return {fx:PW,fy:PH/2,s,tilt:9,rz:-1.2};}
+  const s=sW*.95;return {fx:PW,fy:(vh/2-(mob?70:84))/s,s,tilt:7,rz:-.9};
+}
+function tablePoses(){
+  const g=mob?14:60,sFold=Math.min((vw-2*g)/PW,(vh-2*g)/foldY,(mob?.7:.6)*sR)*(mob?.92:1);
+  /* on a phone the open page is far taller than the screen, so the camera keeps to its upper part */
+  const sPage=mob?sFold*.62:Math.min((vw-2*g)/PW,(vh-2*g)/PH)*.9;
+  return {far:{fx:1.5*PW,fy:foldY/2,s:sFold*.36,tilt:42,rz:-11},
+          fold:{fx:1.5*PW,fy:foldY/2+(mob?0:30),s:sFold,tilt:14,rz:-3.2},
+          open:{fx:1.5*PW,fy:mob?(vh/2-48)/sPage:PH/2,s:sPage,tilt:6,rz:-1.1}};
+}
+const mix=(p,q,e)=>({fx:lerp(p.fx,q.fx,e),fy:lerp(p.fy,q.fy,e),s:Math.exp(lerp(Math.log(p.s),Math.log(q.s),e)),tilt:lerp(p.tilt,q.tilt,e),rz:lerp(p.rz,q.rz,e)});
+const drift=(p,u)=>({...p,s:p.s*(1+.03*u),rz:p.rz+.5*u});
+function pose0(V,o,now){
+  const g=g0();
+  if(V<g.Z){
+    const P=mix(tablePoses().fold,readPose(0,0),eio(V/g.Z));
+    /* while it waits on the table the camera breathes a little */
+    const b=reduce?0:cl(1-V/(g.Z*.12));
+    if(b>0){const t=now/1000;P.rz+=Math.sin(t*.8)*.4*b;P.tilt+=Math.sin(t*.55+1)*.8*b;P.s*=1+Math.sin(t*.65)*.008*b;}
+    return P;
   }
-  if(fxOn){fxOn=false;sheet.classList.remove('fx');sheet.style.transform='';wrap.style.height='';}
-  return true;
+  if(!opened&&V>g.V1&&V<g.V2){
+    /* at the fold the camera eases back a little so you see the bottom half swing out */
+    const u=(V-g.V1)/g.U,b=Math.sin(Math.PI*u),P=readPose(0,lerp(g.yA,g.yB,eio(u)));
+    P.s*=1-.2*b;P.tilt+=7*b;P.rz-=.7*b;return P;
+  }
+  return readPose(0,y0(V),o);
+}
+const poseAt=(k,V,o,now)=>k===0?pose0(V,o,now):readPose(k,V,o);
+
+/* ---------- state ---------- */
+let cur=0,V=0,TV=0,over=0,lastIn=0,cool=0,F=null,last=performance.now();
+let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1;
+const OVER=150;
+
+/* ---------- the folded paper ---------- */
+let fold=null,foldKey='';
+function buildFold(){
+  if(fold){fold.el.remove();fold.crease.remove();}
+  const f=el('fold',`left:${PW}px;width:${PW}px;height:${PH}px`);
+  const half=el('fhalf',`height:${foldY}px`);
+  const flap=el('fflap',`top:${foldY}px;height:${PH-foldY}px;transform:rotateX(-180deg)`);
+  const face=el('fface');
+  const c=pages[0].cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  c.style.cssText=`width:${PW}px;height:${PH}px;top:${-foldY}px`;c.setAttribute('aria-hidden','true');c.inert=true;
+  /* keep the copy's ticker in step with the real one, so the swap is invisible */
+  const an=$('#track').getAnimations?$('#track').getAnimations()[0]:null,ms=an&&an.currentTime!=null?an.currentTime%55000:0;
+  c.querySelectorAll('.track').forEach(t=>t.style.animationDelay=`-${ms}ms`);
+  const ftx=paperTex(),fbn=bankFrame(0);ftx.style.cssText=fbn.style.cssText=`top:${-foldY}px;height:${PH}px;bottom:auto`;
+  face.append(ftx,c,fbn);
+  const sh=el('shd','background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.18));opacity:1');face.append(sh);
+  flap.append(face);f.append(half,flap);paper.insertBefore(f,leaves[0].el);
+  const crease=el('crease',`left:${PW}px;width:${PW}px;top:${foldY-22}px`);paper.append(crease);
+  foldKey='';
+  return {el:f,flap,sh,crease};
+}
+function applyFold(u){
+  const key=u>=1?'o':u.toFixed(4);if(key===foldKey)return;
+  if(u>=1){
+    if(fold){fold.el.remove();fold.crease.remove();fold=null;}
+    FR[0].f.style.clipPath='';paper.classList.remove('closed');paper.style.perspectiveOrigin=spineOrigin();foldKey=key;return;
+  }
+  if(!fold)fold=buildFold();
+  foldKey=key;
+  paper.classList.add('closed');
+  FR[0].f.style.clipPath=`inset(0 0 ${PH-foldY}px 0)`;
+  /* the bottom half comes out from under the top half and falls flat */
+  const k=u<.06?1-(u/.06)*.47:.53*(1-eo((u-.06)/.94));
+  fold.flap.style.transform=`rotateX(${(-180*k).toFixed(2)}deg)`;
+  fold.sh.style.opacity=cl(k*1.5).toFixed(3);
+  fold.crease.style.opacity=cl(1-u*1.8).toFixed(3);
+  paper.style.perspectiveOrigin=foldOrigin();
+}
+function openPaper(){opened=true;foldKey='';applyFold(1);}
+
+/* ---------- draw one frame ---------- */
+let wT='',rT='',pT='',wO='',bedKey='',bedOp='',moving=false;
+const bedShadow=(n,dir)=>{let s=[];for(let i=1;i<n&&i<=3;i++){const x=dir*3*i,y=2*i;s.push(`${x}px ${y}px 0 -1px var(--paper)`,`${x}px ${y}px 0 0 rgba(26,26,24,.6)`);}s.push('var(--paperglow)');return s.join(',');};
+function render(){
+  const ax=vw/2,ay=vh/2;
+  let tx=ax-C.fx*C.s,ty=ay-C.fy*C.s;
+  const flat=!F&&C.tilt===0&&C.rz===0&&C.s===sR;
+  if(flat){tx=Math.round(tx);ty=Math.round(ty);}
+  const w=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale3d(${C.s.toFixed(5)},${C.s.toFixed(5)},${C.s.toFixed(5)})`;
+  if(w!==wT){world.style.transform=wT=w;}
+  const r=flat?'none':`rotateX(${C.tilt.toFixed(3)}deg) rotateZ(${C.rz.toFixed(3)}deg)`;
+  if(r!==rT){rig.style.transform=rT=r;}
+  const p=flat?'none':persp+'px';
+  if(p!==pT){cam.style.perspective=pT=p;}
+  /* sheets are drawn in the order a hand would stack them: the most lifted on top,
+     then the right pile top-down and the left pile bottom-up */
+  const order=leaves.map((l,i)=>({i,k:Math.min(l.a,180-l.a)+(l.a<90?-i:i)*.001})).sort((p,q)=>p.k-q.k);
+  order.forEach((o,r)=>{const l=leaves[o.i];if(l.z!==r+1){l.el.style.zIndex=l.z=r+1;}});
+  const right=[],left=[];leaves.forEach((l,i)=>(l.a<90?right:left).push(i));left.reverse();
+  let lead=-1,ls=0,lo=0,ro=0;
+  leaves.forEach((l,i)=>{
+    const t=l.a===0?'none':`rotateY(${(-l.a).toFixed(2)}deg)`;
+    if(t!==l.tf){l.el.style.transform=l.tf=t;}
+    const s=Math.sin(l.a*Math.PI/180);if(s>ls+.02){ls=s;lead=i;}
+    lo=Math.max(lo,cl((l.a-120)/60));ro=Math.max(ro,cl((60-l.a)/60));
+  });
+  const bk=`${right.length}|${left.length}`;
+  if(bk!==bedKey){bedKey=bk;bedR.style.boxShadow=bedShadow(right.length,1);bedL.style.boxShadow=bedShadow(left.length,-1);}
+  const bo=`${lo.toFixed(2)}|${ro.toFixed(2)}`;if(bo!==bedOp){bedOp=bo;bedL.style.opacity=lo;bedR.style.opacity=ro;}
+  /* while the camera moves, the paper keeps the sharp image it already has instead of
+     redrawing at every size; it is redrawn once the camera settles */
+  const mv=!!(F&&!F.intro);if(mv!==moving){moving=mv;cam.classList.toggle('moving',mv);}
+  /* light: a lifting sheet darkens, and throws a shadow on the pages under it */
+  const shade=new Array(NL).fill(0).map(()=>[0,0]);
+  leaves.forEach((l,i)=>{const a=l.a;shade[i][0]=a<90?a/90*.62:0;shade[i][1]=a>90?(180-a)/90*.62:0;});
+  if(lead>=0){
+    const a=leaves[lead].a,s=Math.sin(a*Math.PI/180);
+    for(let i=lead+1;i<NL;i++){if(leaves[i].a<a-1){shade[i][0]=Math.max(shade[i][0],.42*s*(a<90?1:.55));break;}}
+    for(let i=lead-1;i>=0;i--){if(leaves[i].a>a+1){shade[i][1]=Math.max(shade[i][1],.42*s*(a>90?1:.55));break;}}
+  }
+  leaves.forEach((l,i)=>{
+    const f=shade[i][0].toFixed(3),b=shade[i][1].toFixed(3);
+    if(FR[i].o!==f){FR[i].s.style.opacity=FR[i].o=f;}
+    if(BK[i].o!==b){BK[i].s.style.opacity=BK[i].o=b;}
+  });
 }
 
-/* ---------- page turn (corner curl on a fixed layer) ---------- */
-const tl=document.createElement('div');tl.className='tl';tl.setAttribute('aria-hidden','true');
-tl.innerHTML='<div class="pb"></div><div class="sb"></div><div class="pa"></div><div class="sa"></div><div class="fl"></div>';
-sheet.appendChild(tl);
-const [lb,lsb,la,lsa,lfl]=[...tl.children];
-let cur=-1,TW=0,TH=0,jumping=false;
-function snap(pg){const c=pg.cloneNode(true);c.removeAttribute('id');c.style.cssText='';
-  c.querySelectorAll('[id],[data-fit],[data-route]').forEach(x=>{x.removeAttribute('id');x.removeAttribute('data-fit');x.removeAttribute('data-route');});
-  c.querySelectorAll('img[loading]').forEach(i=>i.removeAttribute('loading'));return c;}
-/* snapshots are made ahead of time (when the browser is idle), so starting a turn costs nothing */
-let SN={};
-function role(c,full){c.querySelectorAll('.rt .p1,.rt .p2').forEach(x=>x.style.strokeDashoffset=full?0:'');
-  c.querySelectorAll('.stop').forEach(x=>x.classList.toggle('on',full));const pen=c.querySelector('.rt .pen');if(pen)pen.style.opacity=0;return c;}
-function getSnap(i,asA){const k=(asA?'a':'b')+i;if(!SN[k]){const c=snap(pages[i]);if(RM&&RM.pi===i)role(c,asA);SN[k]=c;}return SN[k];}
-function prepSnaps(){SN={};const go=()=>{for(let i=0;i<pages.length-1;i++){getSnap(i,true);getSnap(i+1,false);}};
-  (window.requestIdleCallback||setTimeout)(go,{timeout:1500});}
-function startTurn(i){
-  const vh=innerHeight;
-  tl.style.left=(sheet.offsetLeft+sheet.clientLeft)+'px';tl.style.width=sheet.clientWidth+'px';
-  const ca=getSnap(i,true);ca.style.transform=`translateY(${vh-M.ph[i]}px)`;
-  /* keep the copied ticker in step with the real one */
-  const rt=$('#track'),an=rt&&rt.getAnimations?rt.getAnimations()[0]:null,ms=an?an.currentTime%55000:0;
-  [ca,getSnap(i+1,false)].forEach(c=>c.querySelectorAll('.track').forEach(t=>t.style.animationDelay=`-${ms}ms`));
-  la.replaceChildren(ca);lb.replaceChildren(getSnap(i+1,false));
-  /* line the paper texture up with the real sheet so it doesn't jump */
-  la.style.backgroundPosition=`0 ${-(M.pt[i]+M.ph[i]-vh)}px`;lb.style.backgroundPosition=`0 ${-M.pt[i+1]}px`;
-  tl.classList.add('on');sheet.classList.add('turning');cur=i;TW=sheet.clientWidth;TH=tl.offsetHeight;
+/* ---------- the loop ---------- */
+let paused=false;
+function readStep(now,dt){
+  V+=(TV-V)*(1-Math.exp(-dt/90));if(Math.abs(TV-V)<.25)V=TV;
+  if(now-lastIn>130)over*=Math.exp(-dt/110);
+  if(Math.abs(over)<1.5)over=0;
+  if(cur===0){
+    const g=g0();
+    /* let go halfway through the zoom or the unfold and it settles, like paper does */
+    if(!touching&&now-lastIn>260){
+      if(TV>0&&TV<g.Z)TV=lastDir>0?g.Z:0;
+      else if(!opened&&TV>g.V1&&TV<g.V2)TV=lastDir>0?g.V2:g.V1;
+    }
+    if(!opened&&V>=g.V2-.5){const sh=g.V2-(g.Z+g.yB);openPaper();V-=sh;TV-=sh;}
+    /* folded all the way back on the table: the next scroll starts the paper from the beginning */
+    if(opened&&V<=.5&&TV<=.5)opened=false;
+    applyFold(unfoldAt(V));
+  }
+  /* push past the end of a page and the sheet starts to lift before it turns */
+  const o=cl(over/OVER,-1,1);
+  leaves.forEach((l,i)=>l.a=i<turnedFor(cur)?180:0);
+  if(o>0&&cur<LAST&&turnedFor(cur+1)>turnedFor(cur))leaves[turnedFor(cur)].a=16*o;
+  if(o<0&&cur>0&&turnedFor(cur-1)<turnedFor(cur))leaves[turnedFor(cur)-1].a=180+16*o;
+  return o;
 }
-function endTurn(){if(cur<0)return;tl.classList.remove('on');sheet.classList.remove('turning');la.replaceChildren();lb.replaceChildren();cur=-1;}
-function clip(pts,g){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ga=g(a),gb=g(b);if(ga>=0)o.push(a);if((ga>=0)!==(gb>=0)){const t=ga/(ga-gb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return o;}
-const poly=q=>q.length<3?'polygon(0 0,0 0,0 0)':'polygon('+q.map(v=>v[0].toFixed(1)+'px '+v[1].toFixed(1)+'px').join(',')+')';
-function grad(n,W,H,from,to){const ang=Math.atan2(n[0],-n[1]),gl=Math.abs(W*Math.sin(ang))+Math.abs(H*Math.cos(ang)),c=[W/2,H/2];
-  const at=X=>(((X[0]-c[0])*n[0]+(X[1]-c[1])*n[1])/gl+.5)*100;return [ang*180/Math.PI,at(from),at(to)];}
-function peel(e){
-  const W=TW,H=TH,C=[W,H],P=[W-2.1*W*e,H-Math.sin(e*Math.PI)*H*.24-e*H*.04];
-  if(e<.003){la.style.clipPath=lsa.style.clipPath='';lfl.style.clipPath=lsb.style.clipPath='polygon(0 0,0 0,0 0)';return;}
-  let n=[C[0]-P[0],C[1]-P[1]];const len=Math.hypot(n[0],n[1]);n=[n[0]/len,n[1]/len];
-  const Mp=[(C[0]+P[0])/2,(C[1]+P[1])/2],f=X=>(X[0]-Mp[0])*n[0]+(X[1]-Mp[1])*n[1];
-  const rect=[[0,0],[W,0],[W,H],[0,H]],keep=clip(rect,X=>-f(X)),gone=clip(rect,X=>f(X));
-  const flap=gone.map(X=>{const k=2*f(X);return [X[0]-k*n[0],X[1]-k*n[1]];});
-  la.style.clipPath=lsa.style.clipPath=poly(keep);lsb.style.clipPath=poly(gone);lfl.style.clipPath=poly(flap);
-  const back=[-n[0],-n[1]],R=Math.min(len*.5,W*.5);
-  let [a,t0,t1]=grad(back,W,H,Mp,P);
-  lfl.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.30) ${t0.toFixed(1)}%,rgba(255,255,255,.55) ${(t0+(t1-t0)*.28).toFixed(1)}%,rgba(255,255,255,.15) ${(t0+(t1-t0)*.6).toFixed(1)}%,rgba(0,0,0,.14) ${t1.toFixed(1)}%),#E6E1D7`;
-  [a,t0]=grad(n,W,H,Mp,Mp);lsb.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.42) ${t0.toFixed(1)}%,rgba(0,0,0,0) ${(t0+R/Math.max(W,H)*45).toFixed(1)}%)`;
-  [a,t0]=grad(back,W,H,Mp,Mp);lsa.style.background=`linear-gradient(${a.toFixed(1)}deg,rgba(0,0,0,.16) ${t0.toFixed(1)}%,rgba(0,0,0,0) ${(t0+8).toFixed(1)}%)`;
-}
-function turn(y,ok){
-  if(!ok||reduce||jumping){endTurn();return;}
-  const vh=innerHeight;let hit=-1,d=0;
-  for(let i=0;i<pages.length-1;i++){const x=y-(M.st+M.pt[i]+M.ph[i]-vh);if(x>0&&x<vh){hit=i;d=x;break;}}
-  if(hit<0){endTurn();return;}
-  if(cur!==hit){endTurn();startTurn(hit);}
-  const p=d/vh;peel(p*p*(3-2*p));
+function tick(now){
+  if(paused){requestAnimationFrame(tick);return;}
+  const dt=Math.min(64,now-last);last=now;
+  if(F&&!F.intro)flightFrame(now);
+  else{
+    const o=readStep(now,dt);
+    let P=poseAt(cur,V,o,now);
+    if(F&&F.intro){
+      const t=now-F.t0,op=cl(t/380).toFixed(3);if(op!==wO){world.style.opacity=wO=op;}
+      P=mix(tablePoses().far,P,eo(cl(t/F.T)));
+      if(t>=F.T){F=null;landedAt=now;}
+    }
+    Object.assign(C,P);
+    if(cur===RM?.pi)route();
+    nav();
+  }
+  updateRail();updateCue(now);
+  render();
+  requestAnimationFrame(tick);
 }
 
-/* ---------- route map: pencil line 07:00 -> 08:00 -> 09:15 ---------- */
-let RM=null,lastE=-1;
-function buildRoute(){const el=$('[data-route]');if(!el)return;
-  const svg=el.querySelector('.rt'),p1=svg.querySelector('.p1'),p2=svg.querySelector('.p2'),pen=svg.querySelector('.pen'),stops=[...el.querySelectorAll('.stop')];
-  const mob=innerWidth<900;
-  const N=stops.map(s=>{let n=s.querySelector('.node'),x=n.offsetWidth/2,y=n.offsetHeight/2;while(n&&n!==el){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return [x,y];});
+/* ---------- cues ---------- */
+let cueText='';
+function updateCue(now){
+  let t='';
+  if(cur===0&&!F&&V<2&&TV<2&&now-landedAt>600)t=touchUI?'Swipe up to read the paper':'Scroll to read the paper';
+  else if(!F&&!turnedOnce&&cur<LAST&&TV>=vMax(cur)-1&&V>=vMax(cur)-6){
+    if(!endSince)endSince=now;
+    if(now-endSince>450)t=touchUI?'Keep swiping to turn the page':'Keep scrolling to turn the page';
+  }
+  if(!(TV>=vMax(cur)-1))endSince=0;
+  if(t!==cueText){if(t)cue.textContent=t;cue.classList.toggle('on',!!t);cueText=t;}
+}
+
+/* ---------- the index on the table ---------- */
+const railItems=$$('.rail ol .it[data-p]'),railCur=$('.rail .rl-cur');
+let railOn=-1,railPr='';
+function updateRail(){
+  const k=F&&!F.intro?F.j:cur;
+  if(k!==railOn){railOn=k;railItems.forEach(a=>a.classList.toggle('on',+a.dataset.p===k));
+    railCur.textContent=railItems[k].textContent;}
+  const m=vMax(cur),pr=(F&&!F.intro?0:m>0?cl(V/m):1).toFixed(3);
+  if(pr!==railPr){railPr=pr;rail.style.setProperty('--pr',pr);}
+}
+railCur.addEventListener('click',e=>{e.stopPropagation();const o=rail.classList.toggle('open');railCur.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!e.target.closest('.rail ol'))return;rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');});
+document.addEventListener('pointerdown',e=>{if(rail.classList.contains('open')&&!e.target.closest('.rail')){rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');}});
+
+/* ---------- moving between pages ---------- */
+function go(j,y=0,instant){
+  if(F&&!F.intro)return;
+  if(F&&F.intro){F=null;world.style.opacity=wO='1';landedAt=performance.now();}
+  j=cl(j,0,LAST);
+  const tvj=j===0?V0(cl(y,0,maxY[0])):cl(y,0,maxY[j]);
+  if(j===cur){TV=cl(tvj,0,vMax(j));lastIn=performance.now();return;}
+  const a=turnedFor(cur),b=turnedFor(j),list=[];
+  if(b>a)for(let i=a;i<b;i++)list.push({i,from:leaves[i].a,to:180});
+  else for(let i=a-1;i>=b;i--)list.push({i,from:leaves[i].a,to:0});
+  const unf=cur===0?unfoldAt(V):1;
+  if(reduce||instant){openPaper();cur=j;V=TV=j===0?V0(y):tvj;over=0;leaves.forEach((l,i)=>l.a=i<b?180:0);route();nav();return;}
+  if(b>a)turnedOnce=true;
+  const nT=list.length,tA=nT?470:430,tS=nT?(unf<1?tA+30:Math.round(tA*.6)):0,tD=660,stg=170;
+  const tEnd=nT?tS+tD+(nT-1)*stg:tA;
+  const tH=nT?Math.max(tA,tEnd-160):tA+90,tC=nT?620:560;
+  const PO=overPose();
+  if(!opened&&j===0)openPaper();
+  F={t0:performance.now(),P0:{...C},PO,PO2:drift(PO,1),list,a,b,tA,tS,tD,stg,tH,tC,j,vj:tvj,dir:b>a?1:-1,unf};
+  F.P1=j===0?null:readPose(j,tvj);
+  cur=j;over=0;
+  cam.style.pointerEvents='none';
+}
+function flightFrame(now){
+  const f=F,t=now-f.t0;
+  /* leaving the front page before it was opened: it unfolds on the way out */
+  if(f.unf<1&&!f.opened){applyFold(lerp(f.unf,1,eio(cl(t/f.tA))));if(t>=f.tA){f.opened=true;openPaper();}}
+  if(!f.P1)f.P1=pose0(f.vj,0,now);
+  let p;
+  if(t<f.tA)p=mix(f.P0,f.PO,eio(t/f.tA));
+  else if(t<f.tH)p=drift(f.PO,(t-f.tA)/Math.max(1,f.tH-f.tA));
+  else p=mix(f.PO2,f.P1,eio(cl((t-f.tH)/f.tC)));
+  Object.assign(C,p);
+  f.list.forEach((L,m)=>{leaves[L.i].a=lerp(L.from,L.to,eTurn(cl((t-f.tS-m*f.stg)/f.tD)));});
+  /* the sheets underneath riffle, so the pages after this one peek out */
+  if(f.list.length){
+    const u=cl((t-f.tS)/(f.tD+(f.list.length-1)*f.stg)),bump=Math.sin(Math.PI*u);
+    if(f.dir>0){const lead=leaves[f.b-1].a;[[f.b,22],[f.b+1,10]].forEach(([i,d])=>{if(i<NL)leaves[i].a=Math.min(d*bump,lead*.45);});}
+    else{const lead=leaves[f.b].a;[[f.b-1,22],[f.b-2,10]].forEach(([i,d])=>{if(i>=0)leaves[i].a=180-Math.min(d*bump,(180-lead)*.45);});}
+  }
+  if(cur===RM?.pi||f.a!==f.b)route();
+  if(t>=f.tH+f.tC){
+    openPaper();
+    leaves.forEach((l,i)=>l.a=i<f.b?180:0);
+    V=TV=f.vj;F=null;cool=performance.now()+480;
+    Object.assign(C,poseAt(cur,V,0,now));
+    cam.style.pointerEvents='';
+    route();nav();
+  }
+}
+const next=()=>{if(cur<LAST)go(cur+1,0);};
+const prev=()=>{if(cur>0)go(cur-1,maxY[cur-1]);};
+
+/* ---------- input: one scroll drives the camera ---------- */
+addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;                           /* pinch and browser zoom still work */
+  e.preventDefault();
+  const now=performance.now(),d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?vh:1);
+  if((F&&!F.intro)||now<cool)return;
+  lastIn=now;if(d)lastDir=d>0?1:-1;
+  const mx=vMax(cur);
+  if(over>0&&d<0){over=Math.max(0,over+d);return;}
+  if(over<0&&d>0){over=Math.min(0,over+d);return;}
+  if(d>0){if(TV>=mx-.5){if(cur<LAST){over+=d;if(over>=OVER)next();}else over=Math.min(over+d*.4,OVER*.5);}else TV=Math.min(mx,TV+d/sR);}
+  else if(d<0){if(TV<=.5){if(cur>0){over+=d;if(over<=-OVER)prev();}else over=Math.max(over+d*.4,-OVER*.5);}else TV=Math.max(0,TV+d/sR);}
+},{passive:false});
+
+let tY=null,tTV=0,tv=0,tl=0,tlast=0;
+addEventListener('touchstart',e=>{
+  if((F&&!F.intro)||e.target.closest('.rail,.mockbar'))return;
+  tY=tl=e.touches[0].clientY;tTV=TV;tv=0;tlast=performance.now();touching=true;
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(tY==null)return;e.preventDefault();
+  const cy=e.touches[0].clientY,now=performance.now();
+  tv=(tl-cy)/Math.max(1,now-tlast);tl=cy;tlast=now;lastIn=now;
+  if(F&&!F.intro)return;
+  const want=tTV-(cy-tY)/sR,mx=vMax(cur);
+  if(want>mx){TV=V=mx;over=cur<LAST?(want-mx)*1.3:(want-mx)*.4;}
+  else if(want<0){TV=V=0;over=cur>0?want*1.3:want*.4;}
+  else{TV=V=want;over=0;}
+  lastDir=want>tTV?1:-1;
+},{passive:false});
+addEventListener('touchend',()=>{
+  if(tY==null)return;tY=null;touching=false;lastIn=0;
+  if(over>=OVER*.55&&cur<LAST)next();
+  else if(over<=-OVER*.55&&cur>0)prev();
+  else if(!over){if(Math.abs(tv)>.3)lastDir=tv>0?1:-1;TV=cl(TV+tv*280/sR,0,vMax(cur));}
+});
+/* a tap or click on the paper while it sits on the table brings it up to read */
+cam.addEventListener('click',()=>{if(cur===0&&TV<g0().Z*.5&&!(F&&!F.intro)){TV=g0().Z;lastIn=performance.now();}});
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.closest&&e.target.closest('button,summary,input,textarea,select')&&(e.key===' '||e.key==='Enter'))return;
+  if(F&&!F.intro)return;
+  const mx=vMax(cur),step=(vh-top0)*.85/sR;
+  /* on the front page a key press finishes the zoom or the unfold it starts */
+  const zone=dir=>{if(cur!==0)return false;const g=g0();
+    if(dir>0&&TV<g.Z-.5){TV=g.Z;return true;}
+    if(dir<0&&TV<=g.Z+.5&&TV>.5){TV=0;return true;}
+    if(!opened&&dir>0&&TV>=g.V1-.5&&TV<g.V2){TV=g.V2;return true;}
+    if(!opened&&dir<0&&TV>g.V1&&TV<=g.V2+.5){TV=g.V1;return true;}
+    return false;};
+  const down=d=>{e.preventDefault();lastIn=performance.now();lastDir=1;if(zone(1))return;if(TV>=mx-.5)next();else TV=Math.min(mx,TV+d);};
+  const up=d=>{e.preventDefault();lastIn=performance.now();lastDir=-1;if(zone(-1))return;if(TV<=.5)prev();else TV=Math.max(0,TV-d);};
+  switch(e.key){
+    case 'ArrowDown':down(110);break;
+    case 'PageDown':case ' ':down(step);break;
+    case 'ArrowUp':up(110);break;
+    case 'PageUp':up(step);break;
+    case 'ArrowRight':e.preventDefault();next();break;
+    case 'ArrowLeft':e.preventDefault();if(cur>0)go(cur-1,0);break;
+    case 'Home':e.preventDefault();go(0,0);break;
+    case 'End':e.preventDefault();go(LAST,maxY[LAST]);break;
+  }
+});
+
+/* ---------- links fly straight to the right page ---------- */
+const pageOf=t=>pages.findIndex(p=>p===t||p.contains(t));
+const links=$$('.nav a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+  const j=pageOf(t);if(j<0)return;go(j,t===pages[j]?0:offIn(t,pages[j])-18);
+});
+let navOn='';
+function nav(){
+  const y=F&&!F.intro?pageY(F.j,F.vj):pageY(cur,V);let c='';
+  secs.forEach(s=>{if(!s)return;const j=pageOf(s);if(j<cur||(j===cur&&(s===pages[j]?0:offIn(s,pages[j]))-y<win*.45))c=s.id;});
+  if(c!==navOn){navOn=c;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));}
+}
+/* keyboard users: the camera follows focus, and nothing inside the paper may scroll on its own */
+document.addEventListener('focusin',e=>{
+  const t=e.target;if(!t||!t.matches||!t.matches(':focus-visible'))return;
+  const j=pageOf(t);if(j<0||(F&&!F.intro))return;
+  const y=offIn(t,pages[j]),cy=pageY(cur,V);
+  if(j!==cur||y<cy+10||y>cy+win-80)go(j,y-win*.3);
+});
+const locked=n=>n===document.scrollingElement||n===document.body||n===cam||n===rig||n===world||n===paper||(n.classList&&(n.classList.contains('fc')||n.classList.contains('leaf')||n.classList.contains('page')||n.classList.contains('fhalf')||n.classList.contains('fface')));
+document.addEventListener('scroll',e=>{const n=e.target===document?document.scrollingElement:e.target;if(n&&(n.scrollTop||n.scrollLeft)&&locked(n)){n.scrollTop=0;n.scrollLeft=0;}},true);
+
+/* ---------- route map: the pencil draws as the camera reads page 2 ---------- */
+let RM=null;
+function buildRoute(){const host=$('[data-route]');if(!host)return;
+  const svg=host.querySelector('.rt'),p1=svg.querySelector('.p1'),p2=svg.querySelector('.p2'),pen=svg.querySelector('.pen'),stops=[...host.querySelectorAll('.stop')];
+  const m=PW<760;                                /* same switch as the page's own layout */
+  const N=stops.map(s=>{let n=s.querySelector('.node'),x=n.offsetWidth/2,y=n.offsetHeight/2;while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return [x,y];});
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const ph=[rnd()*6,rnd()*6];
   const line=(amp,o)=>{let d='',at=[0],len=0,prev=null;
     for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
-      const c1=mob?[a[0]+24,a[1]+dy*.33]:[a[0]+dx*.33,a[1]-34+(i%2)*68],c2=mob?[b[0]-8,b[1]-dy*.33]:[b[0]-dx*.33,b[1]+34-(i%2)*68];
+      const c1=m?[a[0]+24,a[1]+dy*.33]:[a[0]+dx*.33,a[1]-34+(i%2)*68],c2=m?[b[0]-8,b[1]-dy*.33]:[b[0]-dx*.33,b[1]+34-(i%2)*68];
       for(let k=(i?1:0);k<=48;k++){const t=k/48,u=1-t;
         let x=u*u*u*a[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*b[0],y=u*u*u*a[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*b[1];
-        const j=amp*(Math.sin(k*.9+ph[0]+i)*.6+Math.sin(k*2.3+ph[1])*.4)+o;if(mob)x+=j;else y+=j;
+        const jt=amp*(Math.sin(k*.9+ph[0]+i)*.6+Math.sin(k*2.3+ph[1])*.4)+o;if(m)x+=jt;else y+=jt;
         if(prev)len+=Math.hypot(x-prev[0],y-prev[1]);prev=[x,y];d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
       at.push(len);}
     return [d,at];};
-  const [d1,at]=line(1.1,0),[d2]=line(2,1.6);
-  p1.setAttribute('d',d1);p2.setAttribute('d',d2);
-  const L1=p1.getTotalLength(),L2=p2.getTotalLength();p1.style.strokeDasharray=L1;p2.style.strokeDasharray=L2;
-  const pg=el.closest('.page'),pi=pages.indexOf(pg);
-  RM={el,p1,p2,pen,stops,at,L1,L2,pi,R:off(el,pg),top:off(el,sheet)};lastE=-1;}
-function route(y){if(!RM)return;
-  const vh=innerHeight,top=M.st+RM.top-y,end=RM.R-(M.ph[RM.pi]-vh)+12,start=vh*.95;
-  const e=reduce?1:Math.round(cl((start-top)/Math.max(60,start-end))*400)/400;
-  if(e===lastE)return;lastE=e;
+  /* a plain ruled timeline from stop to stop, every stop shown */
+  p1.setAttribute('d','M'+N.map(n=>n[0].toFixed(1)+' '+n[1].toFixed(1)).join('L'));p2.setAttribute('d','');
+  stops.forEach(s=>s.classList.add('on'));RM=null;}
+function route(){if(!RM)return;
+  const y=cur===RM.pi?(F&&!F.intro?F.vj:V):(cur>RM.pi?1e6:-1e6);
+  /* drawn while the map travels from the lower part of the view to its upper third */
+  const start=RM.R-win*.82,end=Math.min(RM.R+RM.H-win*.95,maxY[RM.pi]-4);
+  const e=reduce?1:cl((y-start)/Math.max(80,end-start));
+  if(Math.abs(e-RM.e)<.0005)return;RM.e=e;
   RM.p1.style.strokeDashoffset=RM.L1*(1-e);RM.p2.style.strokeDashoffset=RM.L2*(1-e);
-  const pt=RM.p1.getPointAtLength(RM.L1*e);RM.pen.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
-  RM.pen.style.opacity=e>0&&e<1?1:0;
-  RM.stops.forEach((s,i)=>s.classList.toggle('on',e>0&&RM.L1*e>=RM.at[i]-1));}
+  const pt=RM.p1.getPointAtLength(RM.L1*e);RM.pen.style.display='';RM.pen.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+  RM.pen.style.opacity=e>0&&e<1?1:0;RM.stops.forEach((s,i)=>s.classList.toggle('on',e>0&&RM.L1*e>=RM.at[i]-1));}
 
-/* ---------- nav state + header ---------- */
-let lastSec='';
-function active(y){const vh=innerHeight;let c='';secs.forEach((s,i)=>{if(s&&M.st+M.sec[i]-y<vh*.4)c=s.id;});
-  if(c!==lastSec){lastSec=c;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));}}
-let lastY=scrollY,nearTop=false,hidden=false;
-function setHide(h){if(h!==hidden){hidden=h;topbar.classList.toggle('hide',h);}}
-function hdr(y,ok){
-  if(cur>=0)setHide(true);
-  else if(!ok||y<D+80||nearTop)setHide(false);
-  else if(y>lastY+3)setHide(true);
-  else if(y<lastY-3)setHide(false);
-  lastY=y;}
-addEventListener('mousemove',e=>{const n=e.clientY<90;if(n!==nearTop){nearTop=n;if(n&&cur<0)setHide(false);}},{passive:true});
-topbar.addEventListener('focusin',()=>setHide(false));
-
-/* ---------- loop ---------- */
-let tk=false;
-function frame(){tk=false;const y=scrollY,ok=intro(y);turn(y,ok);route(y);active(y);hdr(y,ok);}
-addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame);}},{passive:true});
-function relayout(){fitAll();measure();buildRoute();measure();prepSnaps();frame();}
-/* phones resize the viewport when the address bar shows/hides: only re-layout when the width really changes */
-addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;endTurn();layout();relayout();}else frame();});
-document.addEventListener('toggle',()=>{measure();SN={};prepSnaps();frame();},true);
-if(document.fonts)document.fonts.ready.then(relayout);
-addEventListener('load',relayout);
-
-/* nav links: glide straight to the section, no page turns on the way */
-let jt;
-const doneJump=()=>{jumping=false;clearTimeout(jt);frame();};
-addEventListener('scrollend',()=>{if(jumping)doneJump();});
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
-  jumping=true;endTurn();clearTimeout(jt);jt=setTimeout(doneJump,1600);
-  const ty=M.st+off(el,sheet),y=Math.max(D,ty-(id==='front'?M.st:ty<scrollY?110:24));
-  scrollTo({top:y,behavior:reduce?'auto':'smooth'});}));
-
-layout();fitAll();measure();buildRoute();measure();frame();
-
-/* checkout hook: set the public Razorpay key ID once live. Never the secret. */
-const RAZORPAY_KEY_ID="",CREATE_ORDER_URL="/api/create-order";
-const PLANS={monthly:{label:"Monthly",amount:14900},annual:{label:"Annual",amount:100000}};
-const toast=$('#toast');let tt;
-$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const p=PLANS[b.dataset.plan];if(!RAZORPAY_KEY_ID){toast.textContent=p.label+' plan selected. Checkout opens here once Razorpay is connected.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200);}}));
+/* ---------- intro: the folded paper lands on the table ---------- */
+function intro(){
+  F=null;cur=0;V=TV=0;over=0;opened=false;leaves.forEach(l=>l.a=0);
+  cam.style.pointerEvents='';
+  fold=buildFold();applyFold(0);
+  RM&&(RM.e=-1);route();nav();
+  if(reduce){openPaper();V=TV=g0().Z;landedAt=performance.now();return;}
+  F={intro:true,t0:performance.now(),T:1200};world.style.opacity=wO='0';
 }
+$$('[data-replay]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();rail.classList.remove('open');intro();}));
+
+/* ---------- plans (demo behaviour, unchanged) ---------- */
+const toast=$('#toast');let tt;
+$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{toast.textContent=(b.dataset.plan==='annual'?'Annual':'Monthly')+' plan selected. Checkout opens here once Razorpay is connected.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200);}));
+/* opening an FAQ answer makes the page longer */
+$$('details').forEach(d=>d.addEventListener('toggle',()=>{layout();TV=Math.min(TV,vMax(cur));}));
+
+/* ---------- start ---------- */
+let started=false;
+const start=()=>{if(started)return;started=true;layout();buildRoute();intro();requestAnimationFrame(t=>{last=t;tick(t);});};
+(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>requestAnimationFrame(start));
+let VW=innerWidth,VH=innerHeight;
+addEventListener('resize',()=>{
+  if(innerWidth===VW&&Math.abs(innerHeight-VH)<90)return;VW=innerWidth;VH=innerHeight;
+  if(F&&!F.intro){if(!opened)openPaper();leaves.forEach((l,i)=>l.a=i<F.b?180:0);V=TV=F.vj;F=null;cam.style.pointerEvents='';}
+  const y=pageY(cur,V);
+  layout();buildRoute();
+  if(fold){fold.el.remove();fold.crease.remove();fold=null;}foldKey='';
+  V=TV=cur===0?(V<g0().Z?V:V0(y)):Math.min(y,maxY[cur]);
+});
+/* hooks for the review script */
+window.__paper={go,pause(v){paused=v;},view(k){Object.assign(C,{fx:sideX(k)+PW/2,fy:PH/2,s:(vh-16)/PH,tilt:0.001,rz:0});render();},
+  seek(ms){if(!F||F.intro)return false;const n=performance.now();F.t0=n-ms;flightFrame(n);render();return true;},
+  at(v){V=TV=v;over=0;lastIn=performance.now();const o=readStep(performance.now(),16);Object.assign(C,poseAt(cur,V,o,0));render();},
+  g0,get opened(){return opened},get cur(){return cur},get F(){return F},get V(){return V},get maxY(){return maxY},get PH(){return PH},C};
+})();
 </script>
+
 </body>
 </html>
