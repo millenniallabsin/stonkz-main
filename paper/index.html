@@ -217,6 +217,8 @@ a{color:inherit}
 .nav a{font:600 1rem var(--sub);text-decoration:none;color:var(--ink-2);white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--ink)}
 .nav a.on{color:var(--ink);border-color:var(--green)}
+@container page (max-width:372px){.bar{gap:8px}.mast{gap:6px}.mast span{font-size:1.08rem!important}.bar .btn.sm{padding:9px 12px;font-size:.86rem}}
+@container page (max-width:330px){.mast span{font-size:.96rem!important}.mast img{width:15px}.bar .btn.sm{padding:8px 10px}.nav{gap:8px!important}.nav a{font-size:.8rem!important}}
 @container page (max-width:540px){.bar{grid-template-columns:auto 1fr auto}.bar .loc{display:none}.mast{grid-column:1}.mast span{font-size:1.25rem}.nav{justify-content:space-between;gap:14px}.nav a{font-size:.92rem}}
 
 /* type */
@@ -495,12 +497,7 @@ body{touch-action:none}
 
 /* newsprint (grain tiles are the old SVG noise filters, drawn once to images so phones never run the filters): fine grain, uneven paper, warmer edges, and a banknote rosette
    watermarked into the outer bottom corner of every page */
-.tx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
-  background:
-    url(assets/pattern/grain-0.webp),
-    url(assets/pattern/grain-1.webp),
-    radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);
-  background-size:240px 240px,700px 700px,100% 100%}
+.tx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .wm{position:absolute;bottom:0;width:min(1060px,118%);aspect-ratio:1;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.17}
 .wm2{position:absolute;top:0;width:min(620px,70%);aspect-ratio:1;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.1}
 .fc.fr .wm2,.fface .wm2{left:0;transform:translate(-46%,-30%)}
@@ -508,10 +505,20 @@ body{touch-action:none}
 
 /* a newspaper printed on banknote paper: a fine green line print over the whole sheet,
    strongest at the edges and quiet behind the reading text */
-.gf{position:absolute;inset:0;background:url(assets/pattern/field.svg) 0 0/320px 120px;opacity:.34;
-  -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%)}
-/* once paper.js has drawn the faded print into an image, pages use that image instead of the mask */
-.paper.gfb .fc .gf,.paper.gfb .fface .gf{background:var(--gfimg) 0 0/100% 100% no-repeat;opacity:1;-webkit-mask-image:none;mask-image:none}
+.gf{position:absolute;inset:0}
+/* The print used to fade towards the middle through a CSS mask (slow on phones), and later through
+   a page-sized image built in the browser on every load (7-10 MB, which froze the intro). Now the
+   print is laid at full strength straight on the bare paper and a soft paper-coloured wash covers
+   its middle: the same picture, with nothing to build. The grain, tint and watermarks sit above it. */
+.gf::before{content:"";position:absolute;inset:0;background:url(assets/pattern/field.svg) 0 0/320px 120px;opacity:.34}
+.gf::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(239,235,227,.72) 30%,rgba(239,235,227,0) 100%)}
+.tx::before{content:"";position:absolute;inset:0;z-index:1;
+  background:
+    url(assets/pattern/grain-0.webp),
+    url(assets/pattern/grain-1.webp),
+    radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);
+  background-size:240px 240px,700px 700px,100% 100%}
+.tint{z-index:2}.wm,.wm2{z-index:3}
 .tint{position:absolute;inset:0;background:radial-gradient(60% 40% at 100% 100%,rgba(18,168,69,.09),rgba(18,168,69,0) 70%),radial-gradient(50% 35% at 0 0,rgba(18,168,69,.06),rgba(18,168,69,0) 70%)}
 .fc.bk .tint{transform:scaleX(-1)}
 
@@ -546,7 +553,8 @@ body{touch-action:none}
 .front::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
 
 /* the table under the paper carries the same rosette, in the brand green */
-.desk{position:absolute;z-index:-1;pointer-events:none;background:url(assets/pattern/rosette-green.webp) center/contain no-repeat;opacity:.065}
+/* an image on a layer of its own is drawn once at its own size (1100px) and stretched; as a background it was painted at full size */
+.desk{position:absolute;z-index:-1;pointer-events:none;opacity:.065;will-change:transform;max-width:none}
 .fc .page,.fold .page{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
 .fc .page,.fold .page{container:page/inline-size}
 /* the route cards are narrower on a sheet than on the old full-width page: the times fit their card */
@@ -818,7 +826,7 @@ const bankFrame=k=>{const b=el('bn'),n=String(104730+k*1117).padStart(6,'0');
   b.innerHTML=`<i class="bl"></i><i class="br"></i><i class="mt">${MICRO}</i><i class="mb">${MICRO}</i><i class="ir"></i>`+
     `<i class="md m1"></i><i class="md m2"></i><i class="md m3"></i><i class="md m4"></i>`+
     `<i class="sn s1">SD ${n}</i><i class="sn s2">SD ${n}</i>`;b.setAttribute('aria-hidden','true');return b;};
-const desk=el('desk');paper.append(desk);
+const desk=new Image();desk.className='desk';desk.alt='';desk.decoding='async';desk.setAttribute('aria-hidden','true');desk.src='assets/pattern/rosette-green.webp';paper.append(desk);
 document.body.insertBefore(cam,grain);
 const bedR=el('bed'),bedL=el('bed');paper.append(bedL,bedR);
 const leaves=[],FR=[],BK=[];
@@ -841,46 +849,6 @@ const NOTICES=[
   '<b class="ad-h">Subscribe from \u20b9199.</b><p>No auto-renewal. 5-day refund. Secure payment by Razorpay.</p><a class="btn sm" href="#plans">Choose a plan</a>',
   '<b class="ad-h">1,50,000+ already learn with Stonkzz on YouTube.</b><a class="btn sm" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch on YouTube</a>'];
 function notice(k,tall,slim){const a=el('ad'+(tall?' tall':'')+(slim?' slim':''));a.innerHTML=`<div class="ad-in">${NOTICES[k]}</div>`;return a;}
-
-/* ---------- the line print, drawn once ----------
-   The green line print fades towards the middle of each page through a CSS mask. A mask is
-   slow for phones to draw, and it is redrawn at every zoom, so the same print and fade are
-   drawn once into an image the size of a page and used on every page instead. Until the
-   image is ready (and if anything fails), the mask version shows; the two look the same. */
-const fieldImg=new Image();fieldImg.src='assets/pattern/field.svg';
-let gfURL='',gfKey='',gfJob=0;
-function bakeGF(){
-  const tx=FR[0]&&FR[0].f.querySelector('.tx');if(!tx)return;
-  const cw=tx.clientWidth,ch=tx.clientHeight,d=Math.min(3,(devicePixelRatio||1)*sR);
-  const w=Math.round(cw*d),h=Math.round(ch*d),key=w+'x'+h;
-  if(key===gfKey)return;gfKey=key;const job=++gfJob;
-  paper.classList.remove('gfb');
-  if(!cw||!ch||w*h>16e6)return;                 /* phones cap canvas size: keep the mask */
-  const go=()=>{try{
-    if(job!==gfJob)return;
-    const tw=Math.round(320*d),th=Math.round(120*d),tc=document.createElement('canvas');tc.width=tw;tc.height=th;
-    tc.getContext('2d').drawImage(fieldImg,0,0,tw,th);
-    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
-    const pat=x.createPattern(tc,'repeat');if(pat.setTransform)pat.setTransform(new DOMMatrix().scale(320*d/tw,120*d/th));
-    x.globalAlpha=.34;x.fillStyle=pat;x.fillRect(0,0,w,h);x.globalAlpha=1;
-    /* the same fade as the mask: ellipse 72% x 66%, 28% strength up to 30% out, full at the edge */
-    const rx=.72*w,ry=.66*h;x.globalCompositeOperation='destination-in';
-    x.setTransform(1,0,0,ry/rx,w/2,h/2);
-    const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.3,'rgba(0,0,0,.28)');g.addColorStop(1,'#000');
-    x.fillStyle=g;x.fillRect(-w/2,-h/2*rx/ry,w,h*rx/ry);
-    tc.width=tc.height=0;
-    c.toBlob(b=>{c.width=c.height=0;if(!b||job!==gfJob)return;
-      const u=URL.createObjectURL(b),im=new Image();
-      im.onload=()=>{if(job!==gfJob){URL.revokeObjectURL(u);return;}
-        const old=gfURL;gfURL=u;paper.style.setProperty('--gfimg',`url(${u})`);paper.classList.add('gfb');
-        if(old)setTimeout(()=>URL.revokeObjectURL(old),1000);};
-      im.src=u;},'image/png');
-  }catch(e){paper.classList.remove('gfb');}};
-  /* wait for the pattern image, and for a quiet moment, so it never costs a frame of motion */
-  const idle=window.requestIdleCallback||(f=>setTimeout(f,200));
-  const run=()=>idle(go,{timeout:1500});
-  if(fieldImg.complete&&fieldImg.naturalWidth)run();else fieldImg.addEventListener('load',run,{once:true});
-}
 
 /* ---------- measure ---------- */
 let vw,vh,mob,wide,PW,PH,sR=1,top0,H=[],END=[],maxY=[],persp=2400,foldY=0,win=0;
@@ -914,7 +882,7 @@ function layout(){
     return left>Math.max(560,win*.75)?Math.min(PH,H[k]+Math.max(300,win*.55)):PH;
   });
   leaves.forEach(l=>l.el.style.height=PH+'px');paper.style.height=PH+'px';
-  bedR.style.cssText=`left:${PW}px;width:${PW}px;height:${PH}px`;bedL.style.cssText=`left:0;width:${PW}px;height:${PH}px`;bedKey='';
+  bedR.style.cssText=`left:${PW}px;width:${PW}px;height:${PH}px`;bedL.style.cssText=`left:0;width:${PW}px;height:${PH}px`;bedKey='';bedOp='';
   /* folded exactly in half, like a real paper */
   foldY=Math.round(PH/2);
   const D=Math.round(1.7*Math.max(2*PW,PH));desk.style.cssText=`left:${PW-D/2}px;top:${Math.round(PH/2-D/2)}px;width:${D}px;height:${D}px`;
@@ -923,7 +891,7 @@ function layout(){
   /* the index sits in the margin beside the page: centred in it, but never more than 96px from the paper */
   if(wide){const gut=(vw-PW*sR)/2-rail.offsetWidth;rail.style.left=Math.round(Math.max(20,gut-Math.min(gut/2,96)))+'px';}else rail.style.left='';
   foldKey='';
-  bakeGF();
+  awake=performance.now();
 }
 
 /* ---------- page 1 runs on one track: zoom, read the top half, unfold, read on ---------- */
@@ -968,7 +936,8 @@ function pose0(V,o,now){
   if(V<g.Z){
     const P=mix(tablePoses().fold,readPose(0,0),eio(V/g.Z));
     /* while it waits on the table the camera breathes a little */
-    const b=reduce?0:cl(1-V/(g.Z*.12));
+    /* ...for a few seconds after it lands or is touched, then it rests, so a waiting page costs nothing */
+    const b=reduce?0:cl(1-V/(g.Z*.12))*cl(1-(now-Math.max(landedAt,lastIn)-6000)/3000);breath=b;
     if(b>0){const t=now/1000;P.rz+=Math.sin(t*.8)*.4*b;P.tilt+=Math.sin(t*.55+1)*.8*b;P.s*=1+Math.sin(t*.65)*.008*b;}
     return P;
   }
@@ -987,7 +956,7 @@ let cur=0,V=0,TV=0,over=0,lastIn=0,cool=0,F=null,UF=null,last=performance.now();
    mirrored through the sheet, so there the away face is also made transparent while a sheet rests (7 Dec) */
 const WK=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR|Android|Firefox/.test(navigator.userAgent));
 if(WK)document.documentElement.classList.add('wk');
-let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1;
+let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1,awake=0,breath=0;
 const OVER=150;
 
 /* ---------- the folded paper ---------- */
@@ -1072,7 +1041,9 @@ function render(){
     if(WK){const fo=kbd||moving||l.a<90?'':'0',bo=kbd||moving||l.a>=90?'':'0';if(fo+'|'+bo!==l.fo){l.fo=fo+'|'+bo;FR[i].f.style.opacity=fo;BK[i].f.style.opacity=bo;}}});
   const bk=`${right.length}|${left.length}`;
   if(bk!==bedKey){bedKey=bk;bedR.style.boxShadow=bedShadow(right.length,1);bedL.style.boxShadow=bedShadow(left.length,-1);}
-  const bo=`${lo.toFixed(2)}|${ro.toFixed(2)}`;if(bo!==bedOp){bedOp=bo;bedL.style.opacity=lo;bedR.style.opacity=ro;}
+  const bo=`${lo.toFixed(2)}|${ro.toFixed(2)}`;if(bo!==bedOp){bedOp=bo;bedL.style.opacity=lo;bedR.style.opacity=ro;
+    /* a pile that is fully faded out holds no picture in memory */
+    bedL.style.visibility=lo>0?'':'hidden';bedR.style.visibility=ro>0?'':'hidden';}
   /* while the camera moves, the paper keeps the sharp image it already has instead of
      redrawing at every size; it is redrawn once the camera settles */
   const mv=!flat;if(mv!==moving){moving=mv;cam.classList.toggle('moving',mv);}
@@ -1086,8 +1057,10 @@ function render(){
   }
   leaves.forEach((l,i)=>{
     const f=shade[i][0].toFixed(3),b=shade[i][1].toFixed(3);
-    if(FR[i].o!==f){FR[i].s.style.opacity=FR[i].o=f;}
-    if(BK[i].o!==b){BK[i].s.style.opacity=BK[i].o=b;}
+    /* a shadow at zero is switched off, so it holds no page-sized picture in memory while you read;
+       it fades in from nothing, so drawing it at the start of a turn is never seen */
+    if(FR[i].o!==f){FR[i].s.style.opacity=FR[i].o=f;FR[i].s.style.visibility=+f>0?'':'hidden';}
+    if(BK[i].o!==b){BK[i].s.style.opacity=BK[i].o=b;BK[i].s.style.visibility=+b>0?'':'hidden';}
   });
 }
 
@@ -1098,6 +1071,7 @@ let paused=false;
    finished on its own, which on phones read as a stutter. */
 const UT=900;
 function readStep(now,dt){
+  if(UF&&cur!==0)UF=null;
   if(UF){const g=g0(),t=cl((now-UF.t0)/UT);V=TV=lerp(UF.v0,g.V2,t);
     if(t>=1){UF=null;cool=now+150;if(tY!=null){tY=tl;tTV=g.V2;}}}
   else{V+=(TV-V)*(1-Math.exp(-dt/90));if(Math.abs(TV-V)<.25)V=TV;}
@@ -1126,6 +1100,9 @@ function readStep(now,dt){
 function tick(now){
   if(paused){requestAnimationFrame(tick);return;}
   const dt=Math.min(64,now-last);last=now;
+  /* nothing is moving and nothing was touched for a while: skip the frame */
+  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&now-Math.max(lastIn,landedAt,awake)>1500){requestAnimationFrame(tick);return;}
+  breath=0;
   if(F&&!F.intro)flightFrame(now);
   else{
     const o=readStep(now,dt);
@@ -1174,6 +1151,8 @@ document.addEventListener('pointerdown',e=>{if(rail.classList.contains('open')&&
 /* ---------- moving between pages ---------- */
 function go(j,y=0,instant){
   if(F&&!F.intro)return;
+  /* a link tapped while the paper is still unfolding: the timed unfold stops here and the flight finishes it (7 Dec) */
+  UF=null;awake=performance.now();
   if(F&&F.intro){F=null;world.style.opacity=wO='1';landedAt=performance.now();}
   j=cl(j,0,LAST);
   const tvj=j===0?V0(cl(y,0,maxY[0])):cl(y,0,maxY[j]);
@@ -1241,6 +1220,7 @@ addEventListener('wheel',e=>{
 
 let tY=null,tTV=0,tv=0,tl=0,tlast=0;
 addEventListener('touchstart',e=>{
+  awake=performance.now();
   if((F&&!F.intro)||UF||e.target.closest('.rail,.mockbar'))return;
   tY=tl=e.touches[0].clientY;tTV=TV;tv=0;tlast=performance.now();touching=true;
 },{passive:true});
@@ -1262,10 +1242,11 @@ addEventListener('touchend',()=>{
   else if(!over){if(Math.abs(tv)>.3)lastDir=tv>0?1:-1;TV=cl(TV+tv*280/sR,0,vMax(cur));}
 });
 /* a tap or click on the paper while it sits on the table brings it up to read */
-cam.addEventListener('click',()=>{if(cur===0&&TV<g0().Z*.5&&!(F&&!F.intro)){TV=g0().Z;lastIn=performance.now();}});
+cam.addEventListener('click',()=>{awake=performance.now();if(cur===0&&TV<g0().Z*.5&&!(F&&!F.intro)){TV=g0().Z;lastIn=performance.now();}});
 
 addEventListener('keydown',e=>{
   /* keyboard users can tab into any page, so every sheet stays drawn for them */
+  awake=performance.now();
   if(e.key==='Tab'&&!kbd){kbd=true;render();}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.target.closest&&e.target.closest('button,summary,input,textarea,select')&&(e.key===' '||e.key==='Enter'))return;
@@ -1308,6 +1289,7 @@ function nav(){
 }
 /* keyboard users: the camera follows focus, and nothing inside the paper may scroll on its own */
 document.addEventListener('focusin',e=>{
+  awake=performance.now();
   const t=e.target;if(!t||!t.matches||!t.matches(':focus-visible'))return;
   const j=pageOf(t);if(j<0||(F&&!F.intro))return;
   const y=offIn(t,pages[j]),cy=pageY(cur,V);
@@ -1347,7 +1329,7 @@ function route(){if(!RM)return;
 
 /* ---------- intro: the folded paper lands on the table ---------- */
 function intro(){
-  F=null;cur=0;V=TV=0;over=0;opened=false;leaves.forEach(l=>l.a=0);
+  F=null;UF=null;awake=performance.now();cur=0;V=TV=0;over=0;opened=false;leaves.forEach(l=>l.a=0);
   cam.style.pointerEvents='';
   fold=buildFold();applyFold(0);
   RM&&(RM.e=-1);route();nav();
@@ -1364,13 +1346,16 @@ $$('details').forEach(d=>d.addEventListener('toggle',()=>{layout();TV=Math.min(T
 
 /* ---------- start ---------- */
 let started=false;
-const start=()=>{if(started)return;started=true;layout();buildRoute();intro();requestAnimationFrame(t=>{last=t;tick(t);});
+const fromHash=instant=>{let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}if(!id||id==='front')return;const t=document.getElementById(id);if(!t)return;const j=pageOf(t);if(j<0)return;go(j,t===pages[j]?0:offIn(t,pages[j])-18,instant);};
+addEventListener('hashchange',()=>fromHash(false));
+const start=()=>{if(started)return;started=true;layout();buildRoute();intro();fromHash(true);requestAnimationFrame(t=>{last=t;tick(t);});
   setTimeout(()=>$$('img[data-src]').forEach(i=>{i.src=i.dataset.src;delete i.dataset.src;}),300);};
 (document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>requestAnimationFrame(start));
 let VW=innerWidth,VH=innerHeight;
 addEventListener('resize',()=>{
   if(innerWidth===VW&&Math.abs(innerHeight-VH)<90)return;VW=innerWidth;VH=innerHeight;
   if(F&&!F.intro){if(!opened)openPaper();leaves.forEach((l,i)=>l.a=i<F.b?180:0);V=TV=F.vj;F=null;cam.style.pointerEvents='';}
+  UF=null;
   const y=pageY(cur,V);
   layout();buildRoute();
   if(fold){fold.el.remove();fold.crease.remove();fold=null;}foldKey='';
@@ -1387,9 +1372,9 @@ if(/[?&]fps\b/.test(location.search)){
     requestAnimationFrame(loop);};requestAnimationFrame(loop);
 }
 /* hooks for the review script */
-window.__paper={go,pause(v){paused=v;},view(k){Object.assign(C,{fx:sideX(k)+PW/2,fy:PH/2,s:(vh-16)/PH,tilt:0.001,rz:0});render();},
+window.__paper={go(...a){awake=performance.now();return go(...a);},pause(v){paused=v;},view(k){Object.assign(C,{fx:sideX(k)+PW/2,fy:PH/2,s:(vh-16)/PH,tilt:0.001,rz:0});render();},
   seek(ms){if(!F||F.intro)return false;const n=performance.now();F.t0=n-ms;flightFrame(n);render();return true;},
-  at(v){V=TV=v;over=0;lastIn=performance.now();const o=readStep(performance.now(),16);Object.assign(C,poseAt(cur,V,o,0));render();},
+  at(v){awake=performance.now();V=TV=v;over=0;lastIn=performance.now();const o=readStep(performance.now(),16);Object.assign(C,poseAt(cur,V,o,0));render();},
   g0,get opened(){return opened},get cur(){return cur},get F(){return F},get V(){return V},get maxY(){return maxY},get PH(){return PH},C};
 })();
 </script>
