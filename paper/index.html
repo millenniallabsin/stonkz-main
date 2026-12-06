@@ -609,6 +609,12 @@ body{touch-action:none}
 .cue{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:45;transform:translate(-50%,8px);padding:10px 16px;border-radius:999px;background:rgba(7,7,8,.86);color:#EFEBE3;font:500 .76rem/1 var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 .cue.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:999px){.cue{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+
+/* Shadows and light that fade during the unfold and the page turns sit on layers of their own.
+   Fading them then only changes how the layers are mixed; before, every step of a fade
+   repainted the whole sheet underneath, which is what made the unfold and the turns stutter. */
+.shd,.bed,.crease{will-change:opacity}
+.fflap{will-change:transform}
 </style>
 </head>
 <body>
@@ -738,10 +744,10 @@ body{touch-action:none}
     <div class="fcols">
       <div class="motto">Helping India achieve <span class="gr">financial independence.</span></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>thestonkzz@gmail.com</li><li>+91 90255 69271</li><li>Chennai, India</li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="/terms-conditions">Terms</a></li><li><a href="/privacy-policy">Privacy</a></li><li><a href="/refund-policy">Refunds</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:thestonkzz@gmail.com">thestonkzz@gmail.com</a></li><li><a href="tel:+919025569271">+91 90255 69271</a></li><li>Chennai, India</li><li>Monday - Friday, 9:00 AM - 6:00 PM IST</li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="terms-conditions/">Terms &amp; Conditions</a></li><li><a href="privacy-policy/">Privacy Policy</a></li><li><a href="refund-policy/">Refund Policy</a></li><li><a href="disclaimer/">Disclaimer</a></li></ul></div>
     </div>
-    <div class="fine"><span>Stonkzz Daily is for information and education only. Nothing in the report or on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</span><span>© <span id="yr">2026</span> Stonkzz</span></div>
+    <div class="fine"><span>Stonkzz Daily is for information and education only. Nothing in the report or on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</span><span>© <span id="yr">2026</span> Stonkzz. All rights reserved.</span></div>
   </footer></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
@@ -998,13 +1004,13 @@ function applyFold(u){
   if(!fold)fold=buildFold();
   foldKey=key;
   paper.classList.add('closed');
-  FR[0].f.style.clipPath=`inset(0 0 ${PH-foldY}px 0)`;
+  const cp=`inset(0 0 ${PH-foldY}px 0)`;if(FR[0].f.style.clipPath!==cp)FR[0].f.style.clipPath=cp;
   /* the bottom half comes out from under the top half and falls flat */
   const k=u<.06?1-(u/.06)*.47:.53*(1-eo((u-.06)/.94));
   fold.flap.style.transform=`rotateX(${(-180*k).toFixed(2)}deg)`;
   fold.sh.style.opacity=cl(k*1.5).toFixed(3);
   fold.crease.style.opacity=cl(1-u*1.8).toFixed(3);
-  paper.style.perspectiveOrigin=foldOrigin();
+  const po=foldOrigin();if(paper.style.perspectiveOrigin!==po)paper.style.perspectiveOrigin=po;
 }
 function openPaper(){opened=true;foldKey='';applyFold(1);}
 
