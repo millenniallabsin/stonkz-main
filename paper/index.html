@@ -1151,9 +1151,10 @@ function go(j,y=0,instant){
   const unf=cur===0?unfoldAt(V):1;
   if(reduce||instant){openPaper();cur=j;V=TV=j===0?V0(y):tvj;over=0;leaves.forEach((l,i)=>l.a=i<b?180:0);route();nav();return;}
   if(b>a)turnedOnce=true;
-  const nT=list.length,tA=nT?470:430,tS=nT?(unf<1?tA+30:Math.round(tA*.6)):0,tD=660,stg=170;
+  /* same path as before at about twice the speed, so scrolling is never held for long (6 Dec) */
+  const nT=list.length,tA=nT?250:230,tS=nT?(unf<1?tA+20:Math.round(tA*.6)):0,tD=380,stg=100;
   const tEnd=nT?tS+tD+(nT-1)*stg:tA;
-  const tH=nT?Math.max(tA,tEnd-160):tA+90,tC=nT?620:560;
+  const tH=nT?Math.max(tA,tEnd-90):tA+50,tC=nT?340:300;
   const PO=overPose();
   if(!opened&&j===0)openPaper();
   F={t0:performance.now(),P0:{...C},PO,PO2:drift(PO,1),list,a,b,tA,tS,tD,stg,tH,tC,j,vj:tvj,dir:b>a?1:-1,unf};
@@ -1182,7 +1183,7 @@ function flightFrame(now){
   if(t>=f.tH+f.tC){
     openPaper();
     leaves.forEach((l,i)=>l.a=i<f.b?180:0);
-    V=TV=f.vj;F=null;cool=performance.now()+480;
+    V=TV=f.vj;F=null;cool=performance.now()+120;
     Object.assign(C,poseAt(cur,V,0,now));
     cam.style.pointerEvents='';
     route();nav();
