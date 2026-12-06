@@ -446,6 +446,13 @@ body{touch-action:none}
 .rail .rl-replay:hover{color:rgba(239,235,227,.75)}
 .rail .it:focus-visible,.rail .rl-sub:focus-visible,.rail .rl-cur:focus-visible,.rail .rl-replay:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .rail .rl-cur,.rail li.mock{display:none}
+/* On a computer the index sits on a dark card of its own. When the camera shows the facing page
+   in the margin, the light text used to fall straight on the paper and could not be read (7 Dec). */
+@media(min-width:1000px){
+  .rail{box-sizing:border-box;padding:16px 16px 12px;gap:18px;background:#09090a;border:1px solid rgba(239,235,227,.12);border-radius:14px;box-shadow:0 18px 44px -14px rgba(0,0,0,.75)}
+  .rail .it{color:rgba(239,235,227,.62)}
+  .rail .rl-replay{color:rgba(239,235,227,.45)}
+}
 @media(max-width:999px){
   .rail{top:auto;left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
   .rail .rl-cur,.rail .rl-sub{display:flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid rgba(239,235,227,.18);border-radius:999px;background:rgba(7,7,8,.88);color:#EFEBE3;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
@@ -504,7 +511,7 @@ body{touch-action:none}
 .gf{position:absolute;inset:0;background:url(assets/pattern/field.svg) 0 0/320px 120px;opacity:.34;
   -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(0,0,0,.28) 30%,#000 100%)}
 /* once paper.js has drawn the faded print into an image, pages use that image instead of the mask */
-.paper.gfb .fc .gf{background:var(--gfimg) 0 0/100% 100% no-repeat;opacity:1;-webkit-mask-image:none;mask-image:none}
+.paper.gfb .fc .gf,.paper.gfb .fface .gf{background:var(--gfimg) 0 0/100% 100% no-repeat;opacity:1;-webkit-mask-image:none;mask-image:none}
 .tint{position:absolute;inset:0;background:radial-gradient(60% 40% at 100% 100%,rgba(18,168,69,.09),rgba(18,168,69,0) 70%),radial-gradient(50% 35% at 0 0,rgba(18,168,69,.06),rgba(18,168,69,0) 70%)}
 .fc.bk .tint{transform:scaleX(-1)}
 
@@ -598,6 +605,8 @@ body{touch-action:none}
 /* the folded paper: the real top half, and a still copy of the bottom half folded under it */
 .fold{position:absolute;top:0;z-index:0;transform-style:preserve-3d;pointer-events:none}
 .fhalf,.fface{position:absolute;left:0;right:0;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);box-shadow:var(--frame),var(--paperglow)}
+/* the swinging half carries a lighter glow: the big soft shadow was redrawn on every step of the unfold */
+.fface{box-shadow:var(--frame),0 0 26px 2px rgba(37,224,101,.18)}
 .fhalf{top:0}
 .fflap{position:absolute;left:0;right:0;transform-origin:50% 0;transform-style:preserve-3d}
 .fface{top:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -1045,8 +1054,11 @@ function render(){
   /* Sheets that cannot be seen are not drawn. The sheets that the next turn either way would
      lift or uncover stay drawn and ready, so a turn never has to prepare a sheet mid-move. */
   const topR=right.length?right[0]:-1,topL=left.length?left[0]:-1;
+  /* right after the first unfold the sheet under page 1 is first drawn once the camera has
+     settled, not while the paper is still opening (7 Dec) */
+  const hold=cur===0&&!F&&moving&&leaves[0].a===0;
   leaves.forEach((l,i)=>{
-    const lift=i===topR||i===topL,under=(topR>=0&&i===topR+1)||(topL>=0&&i===topL-1),moving=l.a>0&&l.a<180;
+    const lift=i===topR||i===topL,under=((topR>=0&&i===topR+1)||(topL>=0&&i===topL-1))&&!(hold&&!l.vis),moving=l.a>0&&l.a<180;
     const v=kbd||lift||under||moving;if(v!==l.vis){l.vis=v;l.el.style.visibility=v?'':'hidden';}
     const fv=kbd||lift||moving||l.a<90?'':'hidden',bv=kbd||lift||moving||l.a>=90?'':'hidden';
     if(fv+bv!==l.fv){l.fv=fv+bv;FR[i].f.style.visibility=fv;BK[i].f.style.visibility=bv;}});
