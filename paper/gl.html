@@ -646,7 +646,9 @@ body{touch-action:none}
 /* ===== GL build (7 Dec): the same paper, camera and moves as index.html. One WebGL canvas draws the
    sheets from pictures of the pages; the real page is laid over its picture whenever the camera rests. ===== */
 #cv{position:fixed;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}
-#rd{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#rd{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:0}
+/* the sharp page fades in over its picture as the camera settles, instead of snapping in */
+#rd.on{opacity:1;transition:opacity .18s ease-out}
 #rdw{position:absolute;left:0;top:0;transform-origin:0 0}
 #rd .fc{inset:auto;left:0;top:0;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;visibility:hidden;pointer-events:none}
 #rd.on .fc.cur{visibility:visible;pointer-events:auto}
@@ -1038,7 +1040,7 @@ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
 cv.addEventListener('webglcontextrestored',()=>{for(const k in TX)TX[k].tiles.forEach(t=>t.tex=null);desk.tex=null;lost=!initGL();if(!lost)sizeCanvas();awake=performance.now();});
 
 /* pictures of the pages: assets/gl/<set>-<page>-<tile>.webp, listed in assets/gl/pages.json */
-const TX={},desk={img:null,tex:null};let qLoad=[],loading=0;
+const TX={},desk={img:null,tex:null},upQ=[];let qLoad=[],loading=0;
 const isGL2=()=>typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
 function upload(img){
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
@@ -1058,7 +1060,7 @@ function face(k){
 }
 function pump(){
   while(loading<2&&qLoad.length){const[f,t,src]=qLoad.shift();loading++;const im=new Image();
-    im.onload=()=>{loading--;t.img=im;f.ok++;awake=performance.now();pump();};
+    im.onload=()=>{loading--;t.img=im;f.ok++;upQ.push(t);awake=performance.now();pump();};
     im.onerror=()=>{loading--;pump();};im.src=src;}
 }
 const ready=k=>{const f=face(k);return f&&f.ok===f.n;};
@@ -1134,7 +1136,7 @@ function drawGL(tx,ty,s,shade,lo,ro,nR,nL){
 }
 
 /* ---------- draw one frame ---------- */
-let kbd=false,curShown=-1,rdOn=null,rdT='',clipT='',crT='';
+const trk=$('#track');let kbd=false,curShown=-1,rdOn=null,rdT='',clipT='',crT='';
 function render(){
   const ax=vw/2,ay=vh/2;
   let tx=ax-C.fx*C.s,ty=ay-C.fy*C.s;
@@ -1153,7 +1155,9 @@ function render(){
   drawGL(tx,ty,C.s,shade,lo,ro,right.length,left.length);
   /* the real page sits over its picture whenever the camera is still (and always, if there is no WebGL) */
   const on=flat||!glOK||lost;
-  if(on!==rdOn){rdOn=on;rd.classList.toggle('on',on);}
+  if(on!==rdOn){rdOn=on;rd.classList.toggle('on',on);
+    /* the moving strip starts again from where the picture shows it, so it never jumps */
+    if(on&&glOK){const a=trk&&trk.getAnimations?trk.getAnimations()[0]:null;if(a)a.currentTime=0;}}
   if(cur!==curShown){if(curShown>=0)faces[curShown].classList.remove('cur');faces[cur].classList.add('cur');curShown=cur;}
   if(on){
     const t=`translate3d(${(tx+sideX(cur)*C.s).toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${C.s.toFixed(5)})`;
@@ -1193,7 +1197,8 @@ function readStep(now,dt){
 function tick(now){
   if(paused){requestAnimationFrame(tick);return;}
   const dt=Math.min(64,now-last);last=now;
-  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&now-Math.max(lastIn,landedAt,awake)>1500){if(calm>=90){requestAnimationFrame(tick);return;}calm++;}else calm=0;
+  if(upQ.length&&glOK&&!lost&&!F&&!touching&&Math.abs(TV-V)<1){tileTex(upQ.shift());if(!desk.tex&&desk.img){desk.tex=upload(desk.img);desk.img=null;}}
+  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&!upQ.length&&now-Math.max(lastIn,landedAt,awake)>1500){if(calm>=90){requestAnimationFrame(tick);return;}calm++;}else calm=0;
   breath=0;
   if(F&&!F.intro)flightFrame(now);
   else{
