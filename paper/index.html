@@ -554,7 +554,9 @@ body{touch-action:none}
 
 /* the table under the paper carries the same rosette, in the brand green */
 /* an image on a layer of its own is drawn once at its own size (1100px) and stretched; as a background it was painted at full size */
-.desk{position:absolute;z-index:-1;pointer-events:none;opacity:.065;will-change:transform;max-width:none}
+.desk{position:absolute;z-index:-1;pointer-events:none;opacity:.065;max-width:none}
+/* iPhone and iPad keep it painted with the table exactly as before (7 Dec): a layer this large is not safe to ask Safari for */
+html:not(.wk) .desk{will-change:transform}
 .fc .page,.fold .page{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
 .fc .page,.fold .page{container:page/inline-size}
 /* the route cards are narrower on a sheet than on the old full-width page: the times fit their card */
@@ -956,7 +958,7 @@ let cur=0,V=0,TV=0,over=0,lastIn=0,cool=0,F=null,UF=null,last=performance.now();
    mirrored through the sheet, so there the away face is also made transparent while a sheet rests (7 Dec) */
 const WK=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR|Android|Firefox/.test(navigator.userAgent));
 if(WK)document.documentElement.classList.add('wk');
-let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1,awake=0,breath=0;
+let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1,awake=0,breath=0,calm=0;
 const OVER=150;
 
 /* ---------- the folded paper ---------- */
@@ -1101,7 +1103,8 @@ function tick(now){
   if(paused){requestAnimationFrame(tick);return;}
   const dt=Math.min(64,now-last);last=now;
   /* nothing is moving and nothing was touched for a while: skip the frame */
-  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&now-Math.max(lastIn,landedAt,awake)>1500){requestAnimationFrame(tick);return;}
+  /* counted in drawn frames as well as time, so a page opened in the background is always drawn before it rests */
+  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&now-Math.max(lastIn,landedAt,awake)>1500){if(calm>=90){requestAnimationFrame(tick);return;}calm++;}else calm=0;
   breath=0;
   if(F&&!F.intro)flightFrame(now);
   else{
