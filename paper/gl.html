@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* phones lay the page out at one fixed width (402px), so every phone shows exactly the page the 3D pictures were made from */
+<script>/* phones lay the page out at one fixed width (402px), so every phone shows exactly the page its pictures were made from */
 (function(){var s=Math.min(screen.width,screen.height),m=document.querySelector('meta[name=viewport]');
-function f(){var p=!window.matchMedia||matchMedia('(orientation:portrait)').matches;m.setAttribute('content',(s<600&&p?'width=402':'width=device-width, initial-scale=1')+', viewport-fit=cover');}
+function f(){var p=!window.matchMedia||matchMedia('(orientation:portrait)').matches;m.setAttribute('content',(s<761&&p?'width=402':'width=device-width, initial-scale=1')+', viewport-fit=cover');}
 f();addEventListener('orientationchange',function(){setTimeout(f,60);});})();</script>
 <title>The Stonkzz Daily</title>
 <meta name="robots" content="noindex">
@@ -643,32 +643,21 @@ body{touch-action:none}
 
 /* headings and notices break into even lines instead of leaving one word alone (7 Dec) */
 .page h1,.page h2,.page h3,.ad-h{text-wrap:balance}
-/* ===== GL build (7 Dec): the pages are real and scroll the normal way. One WebGL sheet, the size of
-   the screen, does the 3D moves: the folded paper opening, and every page turn. Nothing else is
-   kept on the graphics card, so a phone holds one screen of picture instead of five whole pages. ===== */
-html{height:auto;overflow:visible;overscroll-behavior-y:none}
-body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
-#doc{position:relative;z-index:2;overflow-x:clip}
-#col{position:absolute;top:0;left:0;z-index:0;transform-origin:0 0}
-#col .fc{position:absolute;inset:auto;left:0;width:100%;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
-#col .fc::after{display:none}
-#hold{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;visibility:hidden}
-#hold canvas{position:sticky;top:0;display:block;width:100%}
-#probe{position:absolute;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
-#veil{position:fixed;inset:0;z-index:44;background:var(--table);opacity:0;pointer-events:none;transition:opacity .16s linear}
-#veil.on{opacity:1}
-.shot .grain,.shot .rail,.shot .cue,.shot .toast,.shot .table{display:none}
-.shot .track{animation:none}
-/* On a phone nothing fixed lies under the pages, so they are painted like any ordinary web page
-   (the lightest thing a phone browser does). The glow of the table is seen only around the folded
-   paper there, so it rides on the 3D canvas instead. */
-@media(max-width:699px){
-  .table{display:none}
-  #hold canvas{background:radial-gradient(46% 42% at 50% 52%,rgba(67,242,124,.42),rgba(18,168,69,.16) 45%,rgba(18,168,69,0) 75%)}
-}
-/* the moving strip sits above the frame of the note, so the frame is never put on a layer of its own because of it */
-#col .ticker{position:relative;z-index:5}
-#col .ticker,#col .track{backface-visibility:visible;-webkit-backface-visibility:visible}
+/* ===== GL build (7 Dec): the same paper, camera and moves as index.html. One WebGL canvas draws the
+   sheets from pictures of the pages; the real page is laid over its picture whenever the camera rests. ===== */
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}
+#rd{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#rdw{position:absolute;left:0;top:0;transform-origin:0 0}
+#rd .fc{inset:auto;left:0;top:0;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;visibility:hidden;pointer-events:none}
+#rd.on .fc.cur{visibility:visible;pointer-events:auto}
+#rd.on.kbd .fc:not(.cur){visibility:visible;opacity:0}
+#rd .crease{position:absolute;z-index:9}
+#rd:not(.on) .crease{visibility:hidden}
+.shot,.shot body{overflow:visible!important;height:auto!important;touch-action:auto!important}
+.shot #rd,.shot #rdw{position:static;transform:none}
+.shot #rd .fc{position:relative;display:block;visibility:visible!important;margin:0 0 40px}
+.shot #cv,.shot .grain,.shot .rail,.shot .cue,.shot .toast,.shot .table,.shot .crease{display:none!important}
+.shot .track{animation:none!important}
 </style>
 </head>
 <body>
@@ -823,48 +812,579 @@ body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 
 <script>
 (()=>{
-/* The pages are ordinary HTML in the normal flow: real text, real links, the browser's own scroll.
-   A single WebGL canvas, one screen in size, draws the paper only while it moves in 3D:
-     - the folded paper on the table, opening as you scroll (first screen of scroll)
-     - each page turn (the one screen of scroll between two pages)
-   The canvas is stuck to the screen for exactly that stretch of scroll and rides with the page
-   before and after it, so the picture and the real page always line up, even when the browser
-   scrolls ahead of the script. Pictures of the page tops and feet are in assets/gl/. */
+/* The same paper as index.html, the same camera, the same moves, step for step:
+   the folded paper lands on the table, the camera comes down, the bottom half drops out from under
+   the top half, and at the end of a page the camera pulls back while the sheet turns on the spine.
+   What changed is only how it is drawn. index.html drew every sheet as a huge 3D-transformed HTML
+   layer, which phones (Safari above all) hold in memory at 3x; here one WebGL canvas draws the sheets
+   from pictures of the pages, and the real page is laid over it whenever the camera is still. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const QS=new URLSearchParams(location.search),SHOT=QS.get('shot'),PLAIN=QS.has('plain');
+const QS=new URLSearchParams(location.search),SHOT=QS.get('shot'),NOGL=QS.has('nogl');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touchUI=matchMedia('(pointer: coarse)').matches;
 const grain=$('.grain'),cue=$('#cue'),rail=$('#rail');
 const el=(cls,css)=>{const d=document.createElement('div');d.className=cls;if(css)d.style.cssText=css;return d;};
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
-const ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t);};
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const eo=t=>1-Math.pow(1-t,3);
+const eTurn=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const offIn=(n,stop)=>{let y=0;while(n&&n!==stop){y+=n.offsetTop;n=n.offsetParent;}return y;};
 if(SHOT)document.documentElement.classList.add('shot');
-try{history.scrollRestoration='manual';}catch(e){}
 $('#yr').textContent=new Date().getFullYear();
 $('#track').innerHTML+=$('#track').innerHTML;
 $$('.fcols li').forEach(li=>{if(li.children.length===0&&li.textContent.includes('@'))li.innerHTML=li.textContent.replace('@','<wbr>@');});
 
-/* ---------- build: every page is a sheet of its own ---------- */
-const pages=[...$('#src').children].filter(n=>n.classList.contains('page')),N=pages.length;
+/* ---------- build the paper: sheets bound at the spine ---------- */
+const pages=[...$('#src').children].filter(n=>n.classList.contains('page'));
+const LAST=pages.length-1;                       /* last readable page */
+const back=el('page');back.id='back';
+back.innerHTML='<div class="backc"><img src="assets/logo.png" alt="" width="54" height="69"><b>The Stonkzz Daily</b><span>India</span></div>';
+pages.push(back);
 const paperTex=()=>{const t=el('tx');t.append(el('tint'),el('gf'),el('wm2'),el('wm'));return t;};
 const MICRO=('The Stonkzz Daily · Know the market before it opens · ').repeat(14);
 const bankFrame=k=>{const b=el('bn'),n=String(104730+k*1117).padStart(6,'0');
   b.innerHTML=`<i class="bl"></i><i class="br"></i><i class="mt">${MICRO}</i><i class="mb">${MICRO}</i><i class="ir"></i>`+
     `<i class="md m1"></i><i class="md m2"></i><i class="md m3"></i><i class="md m4"></i>`+
     `<i class="sn s1">SD ${n}</i><i class="sn s2">SD ${n}</i>`;b.setAttribute('aria-hidden','true');return b;};
-const doc=el(''),col=el(''),hold=el(''),probe=el(''),veil=el(''),cv=document.createElement('canvas');
-doc.id='doc';col.id='col';hold.id='hold';probe.id='probe';veil.id='veil';cv.setAttribute('aria-hidden','true');
-const faces=pages.map((p,i)=>{const f=el('fc '+(i%2?'bk':'fr'));f.append(paperTex(),p,bankFrame(i));col.append(f);return f;});
-hold.append(cv);doc.append(col,hold);document.body.insertBefore(doc,grain);document.body.append(probe,veil);$('#src').remove();
+/* the reader: the real pages, one shown at a time, laid exactly over the drawn sheet when the camera rests */
+const rd=el(''),rdw=el(''),crz=el('crease');rd.id='rd';rdw.id='rdw';rd.append(rdw);
+const faces=pages.map((p,i)=>{const f=el('fc '+(i%2?'bk':'fr'));f.append(paperTex(),p,bankFrame(i));rdw.append(f);return f;});
+rdw.append(crz);
+const cv=document.createElement('canvas');cv.id='cv';cv.setAttribute('aria-hidden','true');
+document.body.insertBefore(cv,grain);document.body.insertBefore(rd,grain);$('#src').remove();
+const leaves=[];for(let i=0;i<pages.length/2;i++)leaves.push({a:0});
+const NL=leaves.length;
+const turnedFor=k=>Math.ceil(k/2);              /* sheets turned while page k is open */
+const sideX=k=>k%2===0?PW:0;                    /* even pages sit right of the spine */
+
+/* ---------- notices that fill the foot of a page ---------- */
+const NOTICES=[
+  '<b class="ad-h">Inside this paper</b><ul class="ad-ix"><li><a href="#how">How it works</a><span>Page 2</span></li><li><a href="#inside">What\'s inside</a><span>Page 3</span></li><li><a href="#plans">Plans</a><span>Page 4</span></li><li><a href="#faq">Questions</a><span>Page 5</span></li></ul>',
+  '<b class="ad-h">On your phone by 8:00 AM IST.</b><p>Every trading day, before the opening bell.</p><a class="btn sm" href="#plans">See plans</a>',
+  '<b class="ad-h">On your phone by 8:00 AM IST.</b><p>Every trading day, before the opening bell.</p><a class="btn sm" href="#plans">See plans</a>',
+  '<b class="ad-h">Subscribe from ₹199.</b><p>No auto-renewal. 5-day refund. Secure payment by Razorpay.</p><a class="btn sm" href="#plans">Choose a plan</a>',
+  '<b class="ad-h">1,50,000+ already learn with Stonkzz on YouTube.</b><a class="btn sm" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch on YouTube</a>'];
+function notice(k,tall,slim){const a=el('ad'+(tall?' tall':'')+(slim?' slim':''));a.innerHTML=`<div class="ad-in">${NOTICES[k]}</div>`;return a;}
 
 /* ---------- measure ---------- */
-/* three fixed page widths; the page is scaled to the screen, so the pictures always match the real page */
-const SETS={p:{W:390,S:1100,px:2,kmax:1.2},m:{W:720,S:1400,px:1.5,kmax:1.3},d:{W:980,S:1500,px:1.5,kmax:1.2}};
-let vw=0,VH=0,SET='p',cfg=SETS.p,W=390,PW=390,k=1,x0=0,mt=10,mb=70,mob=true,wide=false,I=0,docH=0,tops=[],hpx=[],zones=[],RM=null,glOK=false,lost=false;
+/* The pictures of the pages are made at three fixed page widths; the camera scale makes up the rest,
+   so on every screen the page is laid out exactly as in its picture. */
+const SETS={p:390,m:720,d:980},WN={p:720,m:900,d:860};
+let vw,vh,mob,wide,PW,PH,sR=1,top0,H=[],END=[],maxY=[],persp=2400,foldY=0,win=0,SET='p';
+const spineOrigin=()=>[PW,Math.round(PH*.45)],foldOrigin=()=>[Math.round(1.5*PW),foldY];
 function fitAll(){$$('[data-fit]').forEach(e=>{const p=e.parentElement,cs=getComputedStyle(p),w=(p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*(p.classList.contains('banner')?.97:.94);e.style.fontSize='100px';e.style.fontSize=Math.min(w/e.scrollWidth*100,460)+'px';});}
+function layout(){
+  vw=innerWidth;vh=innerHeight;mob=vw<700;
+  const m=mob?6:10;wide=vw>=1000;
+  const pw0=mob?vw-2*m:Math.round(cl(vw-2*(wide?Math.max(190,vw*.15):Math.max(40,vw*.06)),640,980));
+  SET=SHOT||(mob?'p':vw<900?'m':'d');PW=SETS[SET];
+  /* on big screens the camera reads a little closer, so the page is not lost in the table */
+  sR=(wide?cl((vw-2*Math.max(300,vw*.2))/pw0,1,1.2):1)*pw0/PW;
+  persp=Math.round(Math.max(vw,vh)*1.7);
+  const bw=SET==='p'?9:12,bo=SET==='p'?3:4;
+  rdw.style.setProperty('--bw',bw+'px');rdw.style.setProperty('--bo',bo+'px');
+  faces.forEach(f=>{f.style.width=PW+'px';f.style.height='auto';});
+  pages.forEach(p=>{p.style.height='auto';p.querySelectorAll(':scope > .ad').forEach(a=>a.remove());});
+  fitAll();
+  H=pages.map(p=>p.offsetHeight);
+  PH=Math.max(...H.slice(0,LAST+1));
+  top0=mob?10:22;
+  win=(vh-top0-(wide?18:66))/sR;          /* on smaller screens the index bar sits at the bottom */
+  const minAd=mob?170:96;
+  END=pages.map((p,k)=>{
+    p.style.height=PH+'px';
+    const left=PH-H[k];if(k>LAST||left<minAd)return PH;
+    const tall=left>Math.max(560,WN[SET]*.75);
+    p.append(notice(k,tall,left<210));
+    return tall?Math.min(PH,H[k]+Math.max(300,win*.55)):PH;
+  });
+  faces.forEach(f=>f.style.height=PH+'px');
+  foldY=Math.round(PH/2);
+  crz.style.cssText=`left:0;width:${PW}px;top:${foldY-22}px`;
+  maxY=pages.map((p,k)=>Math.max(0,Math.ceil(END[k]-win)));
+  if(wide){const gut=(vw-PW*sR)/2-rail.offsetWidth;rail.style.left=Math.round(Math.max(20,gut-Math.min(gut/2,96)))+'px';}else rail.style.left='';
+  awake=performance.now();
+  if(gl)sizeCanvas();
+}
+
+/* ---------- page 1 runs on one track: zoom, read the top half, unfold, read on ---------- */
+let opened=false;
+function g0(){
+  const Z=Math.round(vh*.7),U=Math.round(vh*.95),gap=mob?70:96;
+  const yA=cl(foldY-(vh-top0-gap)/sR,0,maxY[0]);
+  const yB=cl(Math.max(yA+40,foldY-(vh*.32-top0)/sR),0,maxY[0]);
+  const V1=Z+yA,V2=V1+U;
+  return {Z,U,yA,yB,V1,V2,max:opened?Z+maxY[0]:V2+Math.max(0,maxY[0]-yB)};
+}
+const vMax=k=>k===0?g0().max:maxY[k];
+function y0(V){const g=g0();if(V<=g.Z)return 0;if(opened||V<=g.V1)return V-g.Z;if(V<g.V2)return lerp(g.yA,g.yB,eio((V-g.V1)/g.U));return g.yB+V-g.V2;}
+function V0(y){const g=g0();if(opened||y<=g.yA)return g.Z+y;if(y<=g.yB)return g.V2;return g.V2+(y-g.yB);}
+const pageY=(k,V)=>k===0?y0(V):V;
+const unfoldAt=V=>{const g=g0();if(opened)return V>=g.Z?1:cl((V/g.Z-.24)/.68);return cl((V-g.V1)/g.U);};
+
+/* ---------- camera poses ---------- */
+const C={fx:0,fy:0,s:1,tilt:0,rz:0};
+function readPose(k,y,o=0){
+  const a=Math.abs(o);
+  return {fx:sideX(k)+PW/2,fy:y+(vh/2-top0)/sR+o*44,s:sR*(1-.06*a),tilt:4*a,rz:-.6*a};
+}
+function overPose(){
+  const g=mob?14:72,sW=(vw-2*g)/(2*PW),sH=(vh-2*g)/PH;
+  if(sH>=sW*.62){const s=Math.min(sW,sH)*.95;return {fx:PW,fy:PH/2,s,tilt:9,rz:-1.2};}
+  const s=sW*.95;return {fx:PW,fy:(vh/2-(mob?70:84))/s,s,tilt:7,rz:-.9};
+}
+function tablePoses(){
+  const g=mob?14:60,sFold=Math.min((vw-2*g)/PW,(vh-2*g)/foldY,(mob?.7:.6)*sR)*(mob?.92:1);
+  const sPage=mob?sFold*.62:Math.min((vw-2*g)/PW,(vh-2*g)/PH)*.9;
+  return {far:{fx:1.5*PW,fy:foldY/2,s:sFold*.36,tilt:42,rz:-11},
+          fold:{fx:1.5*PW,fy:foldY/2+(mob?0:30),s:sFold,tilt:14,rz:-3.2},
+          open:{fx:1.5*PW,fy:mob?(vh/2-48)/sPage:PH/2,s:sPage,tilt:6,rz:-1.1}};
+}
+const mix=(p,q,e)=>({fx:lerp(p.fx,q.fx,e),fy:lerp(p.fy,q.fy,e),s:Math.exp(lerp(Math.log(p.s),Math.log(q.s),e)),tilt:lerp(p.tilt,q.tilt,e),rz:lerp(p.rz,q.rz,e)});
+const drift=(p,u)=>({...p,s:p.s*(1+.03*u),rz:p.rz+.5*u});
+function pose0(V,o,now){
+  const g=g0();
+  if(V<g.Z){
+    const P=mix(tablePoses().fold,readPose(0,0),eio(V/g.Z));
+    const b=reduce?0:cl(1-V/(g.Z*.12))*cl(1-(now-Math.max(landedAt,lastIn)-6000)/3000);breath=b;
+    if(b>0){const t=now/1000;P.rz+=Math.sin(t*.8)*.4*b;P.tilt+=Math.sin(t*.55+1)*.8*b;P.s*=1+Math.sin(t*.65)*.008*b;}
+    return P;
+  }
+  if(!opened&&V>g.V1&&V<g.V2){
+    const u=(V-g.V1)/g.U,b=Math.sin(Math.PI*u),P=readPose(0,lerp(g.yA,g.yB,eio(u)));
+    P.s*=1-.2*b;P.tilt+=7*b;P.rz-=.7*b;return P;
+  }
+  return readPose(0,y0(V),o);
+}
+const poseAt=(k,V,o,now)=>k===0?pose0(V,o,now):readPose(k,V,o);
+
+/* ---------- state ---------- */
+let cur=0,V=0,TV=0,over=0,lastIn=0,cool=0,F=null,UF=null,last=performance.now();
+let touching=false,turnedOnce=false,endSince=0,landedAt=0,lastDir=1,awake=0,breath=0,calm=0,gA=1;
+const OVER=150;
+
+/* ---------- the folded paper ---------- */
+const FD={on:false,k:0,sh:0,cr:0};
+function applyFold(u){
+  if(u>=1){FD.on=false;return;}
+  FD.on=true;
+  /* the bottom half comes out from under the top half and falls flat */
+  const k=u<.06?1-(u/.06)*.47:.53*(1-eo((u-.06)/.94));
+  FD.k=k;FD.sh=cl(k*1.5);FD.cr=cl(1-u*1.8);
+}
+function openPaper(){opened=true;applyFold(1);}
+
+/* ---------- WebGL ---------- */
+let gl=null,PG=null,nIdx=0,dpr=1,glOK=false,lost=false,MAN=null;
+const VS=`attribute vec2 a;
+uniform vec4 uRect;uniform vec4 uUV;uniform vec4 uS1;uniform vec2 uO1;uniform vec3 uS2;uniform mat3 uR;uniform vec3 uS3;uniform vec2 uView;
+varying vec2 vUV;varying vec2 vP;
+void main(){
+  vec2 p=uRect.xy+a*uRect.zw;vP=p;vUV=vec2(mix(uUV.x,uUV.z,a.x),mix(uUV.y,uUV.w,a.y));
+  vec3 q=vec3(p,0.);
+  if(uS1.x>.5&&uS1.x<1.5){float d=p.x-uS1.z;q.x=uS1.z+d*cos(uS1.y);q.z=d*sin(uS1.y);}
+  else if(uS1.x>1.5){float d=p.y-uS1.z;q.y=uS1.z+d*cos(uS1.y);q.z=d*sin(uS1.y);}
+  vec2 P=uO1+(q.xy-uO1)*uS1.w/(uS1.w-q.z);
+  vec2 X=uS2.yz+uS2.x*P;
+  vec3 r=uR*vec3(X-uS3.xy,0.);
+  vec2 Fp=uS3.xy+r.xy*uS3.z/(uS3.z-r.z);
+  gl_Position=vec4(Fp.x/uView.x*2.-1.,1.-Fp.y/uView.y*2.,0.,1.);
+}`;
+const FS=`precision mediump float;
+uniform sampler2D uTex;uniform float uKind;uniform vec4 uCol;uniform vec4 uSh;uniform float uClip;uniform float uAlpha;uniform vec4 uBox;uniform vec2 uBl;
+varying vec2 vUV;varying vec2 vP;
+void main(){
+  if(vP.y>uClip)discard;
+  vec4 c;
+  if(uKind<.5)c=texture2D(uTex,vUV);
+  else if(uKind<1.5)c=uCol;
+  else if(uKind<2.5){vec2 q=abs(vP-uBox.xy)-(uBox.zw+uBl.y);float d=length(max(q,0.))+min(max(q.x,q.y),0.);c=uCol*(1.-smoothstep(-uBl.x*.5,uBl.x*.5,d));}
+  else{float t=clamp((vP.y-uBox.y)/uBox.w,0.,1.);c=uCol*t;}
+  if(uSh.x>.5){float d=clamp((uSh.x<1.5?vP.x:vP.y)-uSh.z,0.,uSh.w)/uSh.w,s;
+    if(uSh.x<1.5)s=d<.55?mix(.6,.22,d/.55):mix(.22,.1,(d-.55)/.45);else s=mix(.6,.18,d);
+    c.rgb*=1.-uSh.y*s;}
+  gl_FragColor=c*uAlpha;
+}`;
+function initGL(){
+  if(NOGL)return false;
+  try{
+    const o={alpha:true,antialias:true,premultipliedAlpha:true,depth:false,stencil:false,powerPreference:'high-performance'};
+    gl=cv.getContext('webgl2',o)||cv.getContext('webgl',o);if(!gl)return false;
+    const p=gl.createProgram();
+    for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);}
+    gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+    const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
+    PG={p,u};gl.useProgram(p);
+    const GX=16,GY=48,v=new Float32Array((GX+1)*(GY+1)*2),ix=new Uint16Array(GX*GY*6);let n=0,m=0;
+    for(let j=0;j<=GY;j++)for(let i=0;i<=GX;i++){v[n++]=i/GX;v[n++]=j/GY;}
+    for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const a=j*(GX+1)+i,b=a+1,c=a+GX+1,d=c+1;ix[m++]=a;ix[m++]=c;ix[m++]=b;ix[m++]=b;ix[m++]=c;ix[m++]=d;}
+    nIdx=m;
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.uniform1f(u.uClip,1e9);
+    return true;
+  }catch(e){console.warn('GL off:',e.message);gl=null;return false;}
+}
+function sizeCanvas(){
+  dpr=Math.min(devicePixelRatio||1,2);if(vw*vh*dpr*dpr>4.2e6)dpr=Math.sqrt(4.2e6/(vw*vh));
+  cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
+}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
+cv.addEventListener('webglcontextrestored',()=>{for(const k in TX)TX[k].tiles.forEach(t=>t.tex=null);desk.tex=null;lost=!initGL();if(!lost)sizeCanvas();awake=performance.now();});
+
+/* pictures of the pages: assets/gl/<set>-<page>-<tile>.webp, listed in assets/gl/pages.json */
+const TX={},desk={img:null,tex:null};let qLoad=[],loading=0;
+const isGL2=()=>typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+function upload(img){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  if(isGL2()){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}
+  else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  return t;
+}
+function face(k){
+  let f=TX[SET+k];if(f)return f;
+  const m=MAN&&MAN[SET];if(!m)return null;
+  f=TX[SET+k]={tiles:[],n:m.tiles[k],ok:0};
+  for(let j=0;j<f.n;j++){const t={img:null,tex:null,y0:j*m.tile/m.px,y1:Math.min(m.PH,(j+1)*m.tile/m.px)};f.tiles.push(t);qLoad.push([f,t,`assets/gl/${SET}-${k}-${j}.webp?v=${m.v}`]);}
+  pump();return f;
+}
+function pump(){
+  while(loading<2&&qLoad.length){const[f,t,src]=qLoad.shift();loading++;const im=new Image();
+    im.onload=()=>{loading--;t.img=im;f.ok++;awake=performance.now();pump();};
+    im.onerror=()=>{loading--;pump();};im.src=src;}
+}
+const ready=k=>{const f=face(k);return f&&f.ok===f.n;};
+function tileTex(t){if(!t.tex&&t.img){t.tex=upload(t.img);t.img=null;}return t.tex;}
+
+/* the camera, the same three steps as the CSS version: sheets lean on the spine (their own perspective),
+   the camera moves and scales over the paper, and the table is tilted towards you */
+let cam=null;
+function setCam(tx,ty,s){
+  const u=PG.u,t=C.tilt*Math.PI/180,r=C.rz*Math.PI/180,ct=Math.cos(t),st=Math.sin(t),cr=Math.cos(r),sr=Math.sin(r);
+  gl.uniform3f(u.uS2,s,tx,ty);
+  gl.uniformMatrix3fv(u.uR,false,[cr,ct*sr,st*sr,-sr,ct*cr,st*cr,0,-st,ct]);
+  gl.uniform3f(u.uS3,vw/2,vh/2,persp);gl.uniform2f(u.uView,vw,vh);
+  const o=FD.on?foldOrigin():spineOrigin();gl.uniform2f(u.uO1,o[0],o[1]);
+}
+const PAPER=[239/255,235/255,227/255],INK=[26/255,26/255,24/255];
+function q(rect,o={}){
+  const u=PG.u;
+  gl.uniform4f(u.uRect,rect[0],rect[1],rect[2],rect[3]);
+  const v=o.uv||[0,0,1,1];gl.uniform4f(u.uUV,v[0],v[1],v[2],v[3]);
+  const s1=o.s1||[0,0,0,1e6];gl.uniform4f(u.uS1,s1[0],s1[1],s1[2],s1[3]);
+  gl.uniform1f(u.uKind,o.kind||0);
+  const c=o.col||[0,0,0,0];gl.uniform4f(u.uCol,c[0]*c[3],c[1]*c[3],c[2]*c[3],c[3]);
+  const sh=o.sh||[0,0,0,1];gl.uniform4f(u.uSh,sh[0],sh[1],sh[2],sh[3]);
+  if(o.box){gl.uniform4f(u.uBox,o.box[0],o.box[1],o.box[2],o.box[3]);const bl=o.bl||[0,0];gl.uniform2f(u.uBl,bl[0],bl[1]);}
+  gl.uniform1f(u.uClip,o.clip==null?1e9:o.clip);gl.uniform1f(u.uAlpha,(o.alpha==null?1:o.alpha)*gA);
+  gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
+}
+function shadow(x,y,w,h,dx,dy,blur,spread,col,a){
+  const e=blur+Math.max(0,spread)+2;
+  q([x+dx-e,y+dy-e,w+2*e,h+2*e],{kind:2,col:[col[0],col[1],col[2],col[3]*a],box:[x+dx+w/2,y+dy+h/2,w/2,h/2],bl:[blur,spread]});
+}
+/* --paperglow: a green glow round the paper and a deep shadow under it */
+function glow(x,y,w,h,a){shadow(x,y,w,h,0,50,90,-40,[0,0,0,.9],a);shadow(x,y,w,h,0,0,46,4,[37/255,224/255,101/255,.22],a);}
+/* a page: its picture, or plain paper until the picture has arrived */
+function drawFace(k,rect,o){
+  const f=face(k),m=MAN&&MAN[SET],sy=m?PH/m.PH:1,[ya,yb]=o.yr||[0,PH];
+  if(!f||f.ok<f.n||!m){q([rect[0],rect[1]+ya,rect[2],yb-ya],{...o,kind:1,col:[...PAPER,1]});return;}
+  f.tiles.forEach(t=>{const y0=t.y0*sy,y1=t.y1*sy,a=Math.max(y0,ya),b=Math.min(y1,yb);if(b<=a)return;
+    const v0=(a-y0)/(y1-y0),v1=(b-y0)/(y1-y0);
+    gl.bindTexture(gl.TEXTURE_2D,tileTex(t));
+    q([rect[0],rect[1]+a,rect[2],b-a],{...o,uv:o.flip?[1,v0,0,v1]:[0,v0,1,v1]});});
+}
+function bed(x,dir,n,a){
+  if(a<=0)return;
+  glow(x,0,PW,PH,a);
+  for(let i=Math.min(n-1,3);i>=1;i--){const ox=dir*3*i,oy=2*i;
+    q([x+ox,oy,PW,PH],{kind:1,col:[...INK,.6*a]});q([x+ox+1,oy+1,PW-2,PH-2],{kind:1,col:[...PAPER,a]});}
+  q([x,0,PW,PH],{kind:1,col:[...INK,a]});q([x+1.5,1.5,PW-3,PH-3],{kind:1,col:[...PAPER,a]});
+}
+function drawGL(tx,ty,s,shade,lo,ro,nR,nL){
+  if(!glOK||lost)return;
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);
+  setCam(tx,ty,s);
+  /* the rosette lying on the table */
+  if(desk.img||desk.tex){if(!desk.tex){desk.tex=upload(desk.img);desk.img=null;}gl.bindTexture(gl.TEXTURE_2D,desk.tex);
+    const D=Math.round(1.7*Math.max(2*PW,PH));q([PW-D/2,Math.round(PH/2-D/2),D,D],{alpha:.065});}
+  if(FD.on){
+    /* folded: the top half of page 1 on the table, the bottom half folded under it */
+    glow(PW,0,PW,foldY,1);
+    if(FD.k<.5)drawFace(0,[PW,0,PW,PH],{s1:[2,-Math.PI*FD.k,foldY,3*PW],yr:[foldY,PH],sh:[2,FD.sh,foldY,PH-foldY]});
+    drawFace(0,[PW,0,PW,PH],{yr:[0,foldY],sh:[1,shade[0][0],PW,PW]});
+    q([PW,foldY-22,PW,22],{kind:3,col:[0,0,0,.2*FD.cr],box:[0,foldY-22,0,22]});
+    q([PW,foldY-1.5,PW,1.5],{kind:1,col:[...INK,FD.cr]});
+    return;
+  }
+  bed(0,-1,nL,lo);bed(PW,1,nR,ro);
+  const order=leaves.map((l,i)=>({i,k:Math.min(l.a,180-l.a)+(l.a<90?-i:i)*.001})).sort((p,q)=>p.k-q.k);
+  order.forEach(({i})=>{
+    const a=leaves[i].a,ang=a*Math.PI/180,front=a<90,k=front?2*i:2*i+1;
+    drawFace(k,[PW,0,PW,PH],{s1:[1,ang,PW,3*PW],flip:!front,sh:[1,shade[i][front?0:1],PW,PW]});
+  });
+}
+
+/* ---------- draw one frame ---------- */
+let kbd=false,curShown=-1,rdOn=null,rdT='',clipT='',crT='';
+function render(){
+  const ax=vw/2,ay=vh/2;
+  let tx=ax-C.fx*C.s,ty=ay-C.fy*C.s;
+  const flat=!F&&C.tilt===0&&C.rz===0&&C.s===sR;
+  if(flat){tx=Math.round(tx);ty=Math.round(ty);}
+  const right=[],left=[];leaves.forEach((l,i)=>(l.a<90?right:left).push(i));
+  let lead=-1,ls=0,lo=0,ro=0;
+  leaves.forEach((l,i)=>{const s=Math.sin(l.a*Math.PI/180);if(s>ls+.02){ls=s;lead=i;}lo=Math.max(lo,cl((l.a-120)/60));ro=Math.max(ro,cl((60-l.a)/60));});
+  /* light: a lifting sheet darkens, and throws a shadow on the pages under it */
+  const shade=leaves.map(l=>[l.a<90?l.a/90*.62:0,l.a>90?(180-l.a)/90*.62:0]);
+  if(lead>=0){
+    const a=leaves[lead].a,s=Math.sin(a*Math.PI/180);
+    for(let i=lead+1;i<NL;i++){if(leaves[i].a<a-1){shade[i][0]=Math.max(shade[i][0],.42*s*(a<90?1:.55));break;}}
+    for(let i=lead-1;i>=0;i--){if(leaves[i].a>a+1){shade[i][1]=Math.max(shade[i][1],.42*s*(a>90?1:.55));break;}}
+  }
+  drawGL(tx,ty,C.s,shade,lo,ro,right.length,left.length);
+  /* the real page sits over its picture whenever the camera is still (and always, if there is no WebGL) */
+  const on=flat||!glOK||lost;
+  if(on!==rdOn){rdOn=on;rd.classList.toggle('on',on);}
+  if(cur!==curShown){if(curShown>=0)faces[curShown].classList.remove('cur');faces[cur].classList.add('cur');curShown=cur;}
+  if(on){
+    const t=`translate3d(${(tx+sideX(cur)*C.s).toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${C.s.toFixed(5)})`;
+    if(t!==rdT){rdw.style.transform=rdT=t;}
+  }
+  const cp=FD.on&&cur===0?`inset(0 0 ${PH-foldY}px 0)`:'';if(cp!==clipT){faces[0].style.clipPath=clipT=cp;}
+  const cr=FD.on&&cur===0?FD.cr.toFixed(3):'0';if(cr!==crT){crz.style.opacity=crT=cr;}
+}
+
+/* ---------- the loop ---------- */
+let paused=false;
+const UT=900;
+function readStep(now,dt){
+  if(UF&&cur!==0)UF=null;
+  if(UF){const g=g0(),t=cl((now-UF.t0)/UT);V=TV=lerp(UF.v0,g.V2,t);
+    if(t>=1){UF=null;cool=now+150;if(tY!=null){tY=tl;tTV=g.V2;}}}
+  else{V+=(TV-V)*(1-Math.exp(-dt/90));if(Math.abs(TV-V)<.25)V=TV;}
+  if(now-lastIn>130)over*=Math.exp(-dt/110);
+  if(Math.abs(over)<1.5)over=0;
+  if(cur===0){
+    const g=g0();
+    if(!UF&&!opened&&TV>g.V1+6&&V<g.V2-1&&V>=g.V1-g.U*.02&&lastDir>0){UF={t0:now,v0:Math.max(V,g.V1)};over=0;}
+    if(!UF&&!touching&&now-lastIn>260){
+      if(TV>0&&TV<g.Z)TV=lastDir>0?g.Z:0;
+      else if(!opened&&TV>g.V1&&TV<g.V2)TV=lastDir>0?g.V2:g.V1;
+    }
+    if(!opened&&V>=g.V2-.5){const sh=g.V2-(g.Z+g.yB);openPaper();V-=sh;TV-=sh;}
+    if(opened&&V<=.5&&TV<=.5)opened=false;
+    applyFold(unfoldAt(V));
+  }
+  const o=cl(over/OVER,-1,1);
+  leaves.forEach((l,i)=>l.a=i<turnedFor(cur)?180:0);
+  if(o>0&&cur<LAST&&turnedFor(cur+1)>turnedFor(cur))leaves[turnedFor(cur)].a=16*o;
+  if(o<0&&cur>0&&turnedFor(cur-1)<turnedFor(cur))leaves[turnedFor(cur)-1].a=180+16*o;
+  return o;
+}
+function tick(now){
+  if(paused){requestAnimationFrame(tick);return;}
+  const dt=Math.min(64,now-last);last=now;
+  if(!F&&!UF&&V===TV&&over===0&&breath===0&&!touching&&now-Math.max(lastIn,landedAt,awake)>1500){if(calm>=90){requestAnimationFrame(tick);return;}calm++;}else calm=0;
+  breath=0;
+  if(F&&!F.intro)flightFrame(now);
+  else{
+    const o=readStep(now,dt);
+    let P=poseAt(cur,V,o,now);
+    if(F&&F.intro){
+      const t=now-F.t0;gA=cl(t/380);
+      P=mix(tablePoses().far,P,eo(cl(t/F.T)));
+      if(t>=F.T){F=null;gA=1;landedAt=now;}
+    }
+    Object.assign(C,P);
+    if(cur===RM?.pi)route();
+    nav();
+  }
+  updateRail();updateCue(now);
+  render();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- cues ---------- */
+let cueText='';
+function updateCue(now){
+  let t='';
+  if(cur===0&&!F&&V<2&&TV<2&&now-landedAt>600)t=touchUI?'Swipe up to read the paper':'Scroll to read the paper';
+  else if(!F&&!turnedOnce&&cur<LAST&&TV>=vMax(cur)-1&&V>=vMax(cur)-6){
+    if(!endSince)endSince=now;
+    if(now-endSince>450)t=touchUI?'Keep swiping to turn the page':'Keep scrolling to turn the page';
+  }
+  if(!(TV>=vMax(cur)-1))endSince=0;
+  if(t!==cueText){if(t)cue.textContent=t;cue.classList.toggle('on',!!t);cueText=t;}
+}
+
+/* ---------- the index on the table ---------- */
+const railItems=$$('.rail ol .it[data-p]'),railCur=$('.rail .rl-cur');
+let railOn=-1,railPr='';
+function updateRail(){
+  const k=F&&!F.intro?F.j:cur;
+  if(k!==railOn){railOn=k;railItems.forEach(a=>a.classList.toggle('on',+a.dataset.p===k));
+    railCur.textContent=railItems[k].textContent;}
+  const m=vMax(cur),pr=(F&&!F.intro?0:m>0?cl(V/m):1).toFixed(3);
+  if(pr!==railPr){railPr=pr;rail.style.setProperty('--pr',pr);}
+}
+railCur.addEventListener('click',e=>{e.stopPropagation();const o=rail.classList.toggle('open');railCur.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!e.target.closest('.rail ol'))return;rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');});
+document.addEventListener('pointerdown',e=>{if(rail.classList.contains('open')&&!e.target.closest('.rail')){rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');}});
+
+/* ---------- moving between pages ---------- */
+function go(j,y=0,instant){
+  if(F&&!F.intro)return;
+  UF=null;awake=performance.now();
+  if(F&&F.intro){F=null;gA=1;landedAt=performance.now();}
+  j=cl(j,0,LAST);
+  const tvj=j===0?V0(cl(y,0,maxY[0])):cl(y,0,maxY[j]);
+  if(j===cur){TV=cl(tvj,0,vMax(j));lastIn=performance.now();return;}
+  const a=turnedFor(cur),b=turnedFor(j),list=[];
+  if(b>a)for(let i=a;i<b;i++)list.push({i,from:leaves[i].a,to:180});
+  else for(let i=a-1;i>=b;i--)list.push({i,from:leaves[i].a,to:0});
+  const unf=cur===0?unfoldAt(V):1;
+  if(reduce||instant){openPaper();cur=j;V=TV=j===0?V0(y):tvj;over=0;leaves.forEach((l,i)=>l.a=i<b?180:0);route();nav();return;}
+  if(b>a)turnedOnce=true;
+  const nT=list.length,tA=nT?250:230,tS=nT?(unf<1?tA+20:Math.round(tA*.6)):0,tD=380,stg=100;
+  const tEnd=nT?tS+tD+(nT-1)*stg:tA;
+  const tH=nT?Math.max(tA,tEnd-90):tA+50,tC=nT?340:300;
+  const PO=overPose();
+  if(!opened&&j===0)openPaper();
+  F={t0:performance.now(),P0:{...C},PO,PO2:drift(PO,1),list,a,b,tA,tS,tD,stg,tH,tC,j,vj:tvj,dir:b>a?1:-1,unf};
+  F.P1=j===0?null:readPose(j,tvj);
+  cur=j;over=0;
+}
+function flightFrame(now){
+  const f=F,t=now-f.t0;
+  if(f.unf<1&&!f.opened){applyFold(lerp(f.unf,1,eio(cl(t/f.tA))));if(t>=f.tA){f.opened=true;openPaper();}}
+  if(!f.P1)f.P1=pose0(f.vj,0,now);
+  let p;
+  if(t<f.tA)p=mix(f.P0,f.PO,eio(t/f.tA));
+  else if(t<f.tH)p=drift(f.PO,(t-f.tA)/Math.max(1,f.tH-f.tA));
+  else p=mix(f.PO2,f.P1,eio(cl((t-f.tH)/f.tC)));
+  Object.assign(C,p);
+  f.list.forEach((L,m)=>{leaves[L.i].a=lerp(L.from,L.to,eTurn(cl((t-f.tS-m*f.stg)/f.tD)));});
+  if(f.list.length){
+    const u=cl((t-f.tS)/(f.tD+(f.list.length-1)*f.stg)),bump=Math.sin(Math.PI*u);
+    if(f.dir>0){const lead=leaves[f.b-1].a;[[f.b,22],[f.b+1,10]].forEach(([i,d])=>{if(i<NL)leaves[i].a=Math.min(d*bump,lead*.45);});}
+    else{const lead=leaves[f.b].a;[[f.b-1,22],[f.b-2,10]].forEach(([i,d])=>{if(i>=0)leaves[i].a=180-Math.min(d*bump,(180-lead)*.45);});}
+  }
+  if(cur===RM?.pi||f.a!==f.b)route();
+  if(t>=f.tH+f.tC){
+    openPaper();
+    leaves.forEach((l,i)=>l.a=i<f.b?180:0);
+    V=TV=f.vj;F=null;cool=performance.now()+120;
+    Object.assign(C,poseAt(cur,V,0,now));
+    route();nav();
+  }
+}
+const next=()=>{if(cur<LAST)go(cur+1,0);};
+const prev=()=>{if(cur>0)go(cur-1,maxY[cur-1]);};
+
+/* ---------- input: one scroll drives the camera ---------- */
+addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();
+  const now=performance.now(),d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?vh:1);
+  if((F&&!F.intro)||UF||now<cool)return;
+  lastIn=now;if(d)lastDir=d>0?1:-1;
+  const mx=vMax(cur);
+  if(over>0&&d<0){over=Math.max(0,over+d);return;}
+  if(over<0&&d>0){over=Math.min(0,over+d);return;}
+  if(d>0){if(TV>=mx-.5){if(cur<LAST){over+=d;if(over>=OVER)next();}else over=Math.min(over+d*.4,OVER*.5);}else TV=Math.min(mx,TV+d/sR);}
+  else if(d<0){if(TV<=.5){if(cur>0){over+=d;if(over<=-OVER)prev();}else over=Math.max(over+d*.4,-OVER*.5);}else TV=Math.max(0,TV+d/sR);}
+},{passive:false});
+
+let tY=null,tTV=0,tv=0,tl=0,tlast=0;
+addEventListener('touchstart',e=>{
+  awake=performance.now();
+  if((F&&!F.intro)||UF||e.target.closest('.rail,.mockbar'))return;
+  tY=tl=e.touches[0].clientY;tTV=TV;tv=0;tlast=performance.now();touching=true;
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(tY==null)return;e.preventDefault();
+  const cy=e.touches[0].clientY,now=performance.now();
+  tv=(tl-cy)/Math.max(1,now-tlast);tl=cy;tlast=now;lastIn=now;
+  if((F&&!F.intro)||UF)return;
+  const want=tTV-(cy-tY)/sR,mx=vMax(cur);
+  if(want>mx){TV=V=mx;over=cur<LAST?(want-mx)*1.3:(want-mx)*.4;}
+  else if(want<0){TV=V=0;over=cur>0?want*1.3:want*.4;}
+  else{TV=V=want;over=0;}
+  lastDir=want>tTV?1:-1;
+},{passive:false});
+addEventListener('touchend',()=>{
+  if(tY==null)return;tY=null;touching=false;lastIn=0;if(UF)return;
+  if(over>=OVER*.55&&cur<LAST)next();
+  else if(over<=-OVER*.55&&cur>0)prev();
+  else if(!over){if(Math.abs(tv)>.3)lastDir=tv>0?1:-1;TV=cl(TV+tv*280/sR,0,vMax(cur));}
+});
+/* a tap or click on the paper while it sits on the table brings it up to read */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.rail,a,button,summary,input,label'))return;
+  awake=performance.now();if(cur===0&&TV<g0().Z*.5&&!(F&&!F.intro)){TV=g0().Z;lastIn=performance.now();}
+});
+
+addEventListener('keydown',e=>{
+  awake=performance.now();
+  if(e.key==='Tab'&&!kbd){kbd=true;rd.classList.add('kbd');}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.closest&&e.target.closest('button,summary,input,textarea,select')&&(e.key===' '||e.key==='Enter'))return;
+  if((F&&!F.intro)||UF)return;
+  const mx=vMax(cur),step=(vh-top0)*.85/sR;
+  const zone=dir=>{if(cur!==0)return false;const g=g0();
+    if(dir>0&&TV<g.Z-.5){TV=g.Z;return true;}
+    if(dir<0&&TV<=g.Z+.5&&TV>.5){TV=0;return true;}
+    if(!opened&&dir>0&&TV>=g.V1-.5&&TV<g.V2){TV=g.V2;return true;}
+    if(!opened&&dir<0&&TV>g.V1&&TV<=g.V2+.5){TV=g.V1;return true;}
+    return false;};
+  const down=d=>{e.preventDefault();lastIn=performance.now();lastDir=1;if(zone(1))return;if(TV>=mx-.5)next();else TV=Math.min(mx,TV+d);};
+  const up=d=>{e.preventDefault();lastIn=performance.now();lastDir=-1;if(zone(-1))return;if(TV<=.5)prev();else TV=Math.max(0,TV-d);};
+  switch(e.key){
+    case 'ArrowDown':down(110);break;
+    case 'PageDown':case ' ':down(step);break;
+    case 'ArrowUp':up(110);break;
+    case 'PageUp':up(step);break;
+    case 'ArrowRight':e.preventDefault();next();break;
+    case 'ArrowLeft':e.preventDefault();if(cur>0)go(cur-1,0);break;
+    case 'Home':e.preventDefault();go(0,0);break;
+    case 'End':e.preventDefault();go(LAST,maxY[LAST]);break;
+  }
+});
+
+/* ---------- links fly straight to the right page ---------- */
+const pageOf=t=>pages.findIndex(p=>p===t||p.contains(t));
+const links=$$('.nav a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+  const j=pageOf(t);if(j<0)return;go(j,t===pages[j]?0:offIn(t,pages[j])-18);
+});
+let navOn='';
+function nav(){
+  const y=F&&!F.intro?pageY(F.j,F.vj):pageY(cur,V);let c='';
+  secs.forEach(s=>{if(!s)return;const j=pageOf(s);if(j<cur||(j===cur&&(s===pages[j]?0:offIn(s,pages[j]))-y<win*.45))c=s.id;});
+  if(c!==navOn){navOn=c;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));}
+}
+document.addEventListener('focusin',e=>{
+  awake=performance.now();
+  const t=e.target;if(!t||!t.matches||!t.matches(':focus-visible'))return;
+  const j=pageOf(t);if(j<0||(F&&!F.intro))return;
+  const y=offIn(t,pages[j]),cy=pageY(cur,V);
+  if(j!==cur||y<cy+10||y>cy+win-80)go(j,y-win*.3);
+});
+const locked=n=>n===document.scrollingElement||n===document.body||n===rd||n===rdw||(n.classList&&(n.classList.contains('fc')||n.classList.contains('page')));
+document.addEventListener('scroll',e=>{if(SHOT)return;const n=e.target===document?document.scrollingElement:e.target;if(n&&(n.scrollTop||n.scrollLeft)&&locked(n)){n.scrollTop=0;n.scrollLeft=0;}},true);
+
+let RM=null;
 function buildRoute(){const host=$('[data-route]');if(!host)return;
   const svg=host.querySelector('.rt'),p1=svg.querySelector('.p1'),p2=svg.querySelector('.p2'),pen=svg.querySelector('.pen'),stops=[...host.querySelectorAll('.stop')];
   const m=PW<760;                                /* same switch as the page's own layout */
@@ -882,334 +1402,85 @@ function buildRoute(){const host=$('[data-route]');if(!host)return;
   /* a plain ruled timeline from stop to stop, every stop shown */
   p1.setAttribute('d','M'+N.map(n=>n[0].toFixed(1)+' '+n[1].toFixed(1)).join('L'));p2.setAttribute('d','');
   stops.forEach(s=>s.classList.add('on'));RM=null;}
-function layout(){
-  vw=document.documentElement.clientWidth;VH=probe.offsetHeight||innerHeight;
-  SET=SHOT||(vw<700?'p':vw<1240?'m':'d');cfg=SETS[SET]||SETS.p;W=PW=cfg.W;mob=SET==='p';wide=vw>=1000&&!SHOT;
-  const side=SHOT?0:vw<700?6:wide?Math.max(190,vw*.15):Math.max(40,vw*.06);
-  k=SHOT?1:Math.min(cfg.kmax,(vw-2*side)/W);x0=Math.round((vw-W*k)/2);
-  mt=mob?10:22;mb=wide?18:70;
-  col.style.cssText=`width:${W}px;left:${x0}px;transform:${k===1?'none':'scale('+k+')'};--bw:${mob?9:12}px;--bo:${mob?3:4}px`;
-  fitAll();
-  I=glOK&&!reduce&&!SHOT&&!PLAIN?VH:0;
-  hpx=faces.map(f=>f.getBoundingClientRect().height);tops=[];zones=I?[{A:0,B:I,intro:true}]:[];
-  let y=I+mt,bot=0;
-  faces.forEach((f,i)=>{
-    y=Math.round(y);tops[i]=y;f.style.top=(y/k)+'px';bot=y+hpx[i];
-    if(i<N-1){if(I){const A=Math.round(Math.max(bot+mb-VH,y-mt));zones.push({A,B:A+VH,i});y=A+VH+mt;}else y=bot+mb+mt;}
-  });
-  docH=Math.ceil(bot+mb);doc.style.height=docH+'px';
-  if(wide){const gut=(vw-W*k)/2-rail.offsetWidth;rail.style.left=Math.round(Math.max(20,gut-Math.min(gut/2,96)))+'px';}else rail.style.left='';
-  if(glOK)sizeCanvas();
-  curZ=null;key='';
-}
-const endOf=j=>{const z=zones.find(z=>z.i===j);return z?z.A:Math.max(0,docH-VH);};
-const pageAt=y=>{let j=0;for(let i=0;i<N;i++)if(y+VH*.4>=tops[i]-mt)j=i;return j;};
+function route(){if(!RM)return;
+  const y=cur===RM.pi?(F&&!F.intro?F.vj:V):(cur>RM.pi?1e6:-1e6);
+  /* drawn while the map travels from the lower part of the view to its upper third */
+  const start=RM.R-win*.82,end=Math.min(RM.R+RM.H-win*.95,maxY[RM.pi]-4);
+  const e=reduce?1:cl((y-start)/Math.max(80,end-start));
+  if(Math.abs(e-RM.e)<.0005)return;RM.e=e;
+  RM.p1.style.strokeDashoffset=RM.L1*(1-e);RM.p2.style.strokeDashoffset=RM.L2*(1-e);
+  const pt=RM.p1.getPointAtLength(RM.L1*e);RM.pen.style.display='';RM.pen.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+  RM.pen.style.opacity=e>0&&e<1?1:0;RM.stops.forEach((s,i)=>s.classList.toggle('on',e>0&&RM.L1*e>=RM.at[i]-1));}
 
-/* ---------- WebGL ---------- */
-let gl=null,P1=null,P2=null,dpr=1,nIdx=0,TX={},frameNo=0;
-const VS=`attribute vec2 a;
-uniform vec4 uRect;uniform vec4 uUV;uniform vec2 uView;uniform float uD;uniform vec4 uSpine;uniform vec2 uFold;uniform mat3 uM;uniform vec3 uT;uniform vec2 uPiv;
-varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vF;
-void main(){
-  vec3 q=vec3(uRect.xy+a*uRect.zw,0.);vP=q.xy;vUV=vec2(mix(uUV.x,uUV.z,a.x),mix(uUV.y,uUV.w,a.y));
-  float th=0.,f=0.;
-  /* a page turning over on its spine, the free edge lagging a little so the sheet bends like paper */
-  if(uSpine.w>0.){float d=q.x-uSpine.x,c=uSpine.z;th=uSpine.y+c*d;
-    if(abs(c)>1e-6){q.x=uSpine.x+(sin(th)-sin(uSpine.y))/c;q.z=(cos(uSpine.y)-cos(th))/c;}
-    else{q.x=uSpine.x+d*cos(th);q.z=d*sin(th);}}
-  /* the bottom half of the folded paper, swinging open on the fold */
-  if(uFold.y>0.&&q.y>uFold.x){float d=q.y-uFold.x;q.y=uFold.x+d*cos(uFold.y);q.z=d*sin(uFold.y)+1.;th=uFold.y;f=1.;}
-  vTh=th;vF=f;
-  vec3 p=uT+uM*(q-vec3(uPiv,0.));
-  float w=(uD-p.z)/uD;
-  gl_Position=vec4((p.x-uView.x*.5)/(uView.x*.5),-(p.y-uView.y*.5)/(uView.y*.5),-p.z/4000.*w,w);
-}`;
-const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform sampler2D uTex;uniform vec4 uSh;uniform float uShR;uniform vec2 uFade;uniform float uAlpha;uniform vec3 uCrease;
-varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vF;
-void main(){
-  if(vF>.5&&!gl_FrontFacing)discard;
-  vec3 c=texture2D(uTex,vUV,-.7).rgb;float l=1.;
-  if(gl_FrontFacing){l=1.-.34*smoothstep(.1,1.6,vTh);}
-  else{c=mix(vec3(.93,.915,.885),c,.07);l=mix(.74,1.,smoothstep(1.7,3.1,vTh));}
-  if(uSh.w>0.){float s=dot(vP,uSh.xy)-uSh.z;l*=1.-uSh.w*exp(-max(s,0.)/uShR);}
-  if(uCrease.y>0.)l*=1.-uCrease.y*exp(-abs(vP.y-uCrease.x)/uCrease.z);
-  float al=uAlpha;if(vP.y>uFade.x)al*=uFade.y;
-  gl_FragColor=vec4(c*l*al,al);
-}`;
-const VS2=`attribute vec2 a;
-uniform vec4 uRect;uniform vec2 uView;uniform float uD;uniform mat3 uM;uniform vec3 uT;uniform vec2 uPiv;
-varying vec2 vP;
-void main(){vec3 q=vec3(uRect.xy+a*uRect.zw,-4.);vP=q.xy;vec3 p=uT+uM*(q-vec3(uPiv,0.));float w=(uD-p.z)/uD;
-  gl_Position=vec4((p.x-uView.x*.5)/(uView.x*.5),-(p.y-uView.y*.5)/(uView.y*.5),-p.z/4000.*w,w);}`;
-const FS2=`precision mediump float;uniform vec4 uBox;uniform float uBlur;uniform float uAlpha;varying vec2 vP;
-void main(){float d=length(max(abs(vP-uBox.xy)-uBox.zw,0.));float a=uAlpha*(1.-smoothstep(0.,uBlur,d));gl_FragColor=vec4(0.,0.,0.,a);}`;
-function prog(vs,fs){
-  const p=gl.createProgram();
-  for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
-    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);}
-  gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
-  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
-  return{p,u};
+/* ---------- intro: the folded paper lands on the table ---------- */
+function intro(){
+  F=null;UF=null;awake=performance.now();cur=0;V=TV=0;over=0;opened=false;leaves.forEach(l=>l.a=0);
+  applyFold(0);
+  RM&&(RM.e=-1);route();nav();
+  if(reduce){openPaper();V=TV=g0().Z;landedAt=performance.now();return;}
+  F={intro:true,t0:performance.now(),T:1200};gA=0;
 }
-function initGL(){
-  try{
-    const o={alpha:true,antialias:true,premultipliedAlpha:true,depth:true,stencil:false,powerPreference:'high-performance'};
-    gl=cv.getContext('webgl2',o)||cv.getContext('webgl',o);if(!gl)return false;
-    P1=prog(VS,FS);P2=prog(VS2,FS2);
-    const GX=40,GY=64,v=new Float32Array((GX+1)*(GY+1)*2),ix=new Uint16Array(GX*GY*6);let n=0,m=0;
-    for(let j=0;j<=GY;j++)for(let i=0;i<=GX;i++){v[n++]=i/GX;v[n++]=j/GY;}
-    for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const a=j*(GX+1)+i,b=a+1,c=a+GX+1,d=c+1;ix[m++]=a;ix[m++]=c;ix[m++]=b;ix[m++]=b;ix[m++]=c;ix[m++]=d;}
-    nIdx=m;
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
-    return true;
-  }catch(e){console.warn('GL off:',e.message);gl=null;return false;}
-}
-function sizeCanvas(){
-  dpr=Math.min(devicePixelRatio||1,2);if(vw*VH*dpr*dpr>4.2e6)dpr=Math.sqrt(4.2e6/(vw*VH));
-  cv.style.height=VH+'px';cv.width=Math.round(vw*dpr);cv.height=Math.round(VH*dpr);
-}
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hold.style.visibility='hidden';col.style.visibility='';shown=false;});
-cv.addEventListener('webglcontextrestored',()=>{for(const q in TX)TX[q].tex=null;lost=!initGL();key='';kick();});
-
-/* pictures of the page tops and feet: fetched one after another, put on the card only when a move needs them */
-function want(q){
-  let t=TX[q];if(t)return t;t=TX[q]={st:0,tex:null,used:0};
-  const im=new Image();im.decoding='async';
-  im.onload=()=>{t.img=im;t.st=1;t.dh=im.naturalHeight/SETS[q[0]].px;key='';kick();nextLoad();};im.onerror=()=>{t.st=-1;nextLoad();};
-  im.src=`assets/gl/${q}.webp?v=1`;return t;
-}
-let loadQ=[];
-function nextLoad(){while(loadQ.length){const q=loadQ.shift();if(!TX[q]){want(q);return;}}}
-function queueAll(){loadQ=[];for(let i=0;i<N;i++){if(i)loadQ.push(SET+'-'+i+'t');if(i<N-1)loadQ.push(SET+'-'+i+'b');}if(TX[SET+'-0t']&&TX[SET+'-0t'].st)nextLoad();}
-function tex(q){
-  const t=want(q);if(t.st<1)return null;t.used=++frameNo;
-  if(!t.tex){
-    let src=t.img;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);
-    if(src.naturalWidth>mx||src.naturalHeight>mx){const s=mx/Math.max(src.naturalWidth,src.naturalHeight),c=document.createElement('canvas');c.width=src.naturalWidth*s|0;c.height=src.naturalHeight*s|0;c.getContext('2d').drawImage(src,0,0,c.width,c.height);src=c;}
-    t.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    if(typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}
-    else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    /* never more than four pictures on the card */
-    const live=Object.values(TX).filter(x=>x.tex).sort((a,b)=>a.used-b.used);
-    while(live.length>4){const o=live.shift();gl.deleteTexture(o.tex);o.tex=null;}
-  }
-  return t;
-}
-const zoneTex=z=>z.intro?[SET+'-0t',SET+'-0b']:[SET+'-'+z.i+'b',SET+'-'+(z.i+1)+'t'];
-const zoneReady=z=>zoneTex(z).every(q=>want(q).st===1);
-
-const matR=(tilt,rot,sc)=>{const c=Math.cos(rot)*sc,s=Math.sin(rot)*sc,ct=Math.cos(tilt),st=Math.sin(tilt);return[c,ct*s,st*s,-s,ct*c,st*c,0,-st*sc,ct*sc];};
-function pose(P,M,T,piv){const u=P.u;gl.useProgram(P.p);gl.uniform2f(u.uView,vw,VH);gl.uniform1f(u.uD,Math.max(vw,VH)*1.7);gl.uniformMatrix3fv(u.uM,false,M);gl.uniform3f(u.uT,T[0],T[1],T[2]||0);gl.uniform2f(u.uPiv,piv[0],piv[1]);}
-function sheet(t,r,o){
-  const u=P1.u;gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform4f(u.uRect,r[0],r[1],r[2],r[3]);
-  const v=o.uv||[0,0,1,1];gl.uniform4f(u.uUV,v[0],v[1],v[2],v[3]);
-  const sp=o.spine||[0,0,0,0];gl.uniform4f(u.uSpine,sp[0],sp[1],sp[2],sp[3]);
-  const f=o.fold||[0,0];gl.uniform2f(u.uFold,f[0],f[1]);
-  const cr=o.crease||[0,0,1];gl.uniform3f(u.uCrease,cr[0],cr[1],cr[2]);
-  const s=o.sh||[0,0,0,0];gl.uniform4f(u.uSh,s[0],s[1],s[2],s[3]);gl.uniform1f(u.uShR,o.shR||1);
-  const fd=o.fade||[1e6,1];gl.uniform2f(u.uFade,fd[0],fd[1]);gl.uniform1f(u.uAlpha,o.alpha==null?1:o.alpha);
-  gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
-}
-function begin(){gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);}
-
-/* The folded paper on the table; p runs 0 to 1 with the first screen of scroll.
-   It lands folded in half, like a paper left on a table. Scrolling opens the bottom half on the fold,
-   then the camera comes down onto the top of the front page, where the real page takes over. */
-function drawIntro(p,fly){
-  const t=tex(SET+'-0t'),tb=tex(SET+'-0b');if(!t||!tb)return false;
-  const H=hpx[0]/k,Wk=W*k,Hh=H/2*k,Hf=H*k,fy=mt+Hh,f=eo(fly);
-  const u=ss(.16,.6,p),z=ss(.58,1,p),phi=Math.PI*(1-u);
-  const s0=Math.min(.78*VH/Hh,.8*vw/Wk,mob?.74:.62),s1=Math.max(Math.min(.9*VH/Hf,.84*vw/Wk,s0),mob?.3:.42);
-  const cx=x0+Wk/2,cy=lerp(mt+Hh/2,mt+Hf/2,u),piv=[cx,cy];
-  const sc=lerp(lerp(s0,s1,u),1,z)*lerp(.74,1,f);
-  const tilt=lerp(.85,.0,ss(0,.55,p))*(1-z)+(1-f)*.12,rot=lerp(-.16,0,ss(0,.6,p))-(1-f)*.18;
-  const T=[lerp(vw/2,cx,z),lerp(VH/2,cy,z)+(1-f)*VH*.1,0],M=matR(tilt,rot,sc),al=cl(fly*3);
-  begin();
-  /* the shadow on the table follows what is lying flat */
-  const y1=fy+Hh*Math.max(0,Math.cos(phi)),sa=.55*(1-z)*al;
-  if(sa>.002){pose(P2,M,T,piv);const U=P2.u,bl=46*k;gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
-    gl.uniform4f(U.uRect,x0-bl,mt-bl,Wk+2*bl+24,y1-mt+2*bl+40);gl.uniform4f(U.uBox,cx+10,(mt+y1)/2+18,Wk/2-6,(y1-mt)/2-6);gl.uniform1f(U.uBlur,bl);gl.uniform1f(U.uAlpha,sa);
-    gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);}
-  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);pose(P1,M,T,piv);
-  const crease=[fy,.2*(1-z),9*k];
-  sheet(t,[x0,mt,Wk,Hh],{uv:[0,0,1,(H/2)/t.dh],crease,alpha:al});
-  if(phi<Math.PI/2+.02)sheet(tb,[x0,fy,Wk,Hh],{uv:[0,(H/2-(H-tb.dh))/tb.dh,1,1],fold:[fy,phi+1e-4],crease,alpha:al});
-  return true;
-}
-/* One page turn; p runs 0 to 1 with the screen of scroll between page i and page i+1.
-   The page turns over on its left edge, like a sheet of a newspaper; the camera pulls back a little
-   while it turns, and the next page is lying underneath. */
-function drawTurn(z,p){
-  const a=tex(SET+'-'+z.i+'b'),b=tex(SET+'-'+(z.i+1)+'t');if(!a||!b)return false;
-  const Wk=W*k,y1=tops[z.i]+hpx[z.i]-z.A,ra=[x0,y1-a.dh*k,Wk,a.dh*k],rb=[x0,mt,Wk,b.dh*k];
-  const s=Math.sin(Math.PI*p),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  /* pull back only as far as both pictures still fill the screen */
-  const need=Math.max(VH/2/Math.max(1,VH/2-ra[1]),VH/2/Math.max(1,rb[1]+rb[3]-VH/2))*1.08;
-  const sMin=cl(Math.max(mob?.72:.7,need),.7,1),sc=1-(1-sMin)*s;
-  const c=[vw/2,VH/2],T=[vw/2+Wk*(mob?.2:.1)*s,VH/2,0],M=matR(.07*s,0,sc);
-  const te=Math.PI*e,ts=Math.min(Math.PI,te+.85*s),cv=(te-ts)/Wk;
-  begin();pose(P1,M,T,c);
-  gl.disable(gl.DEPTH_TEST);gl.depthMask(false);
-  sheet(b,rb,{sh:[1,0,x0+Wk*Math.max(0,Math.cos(te)),.42*s],shR:Wk*.22,fade:[y1,ss(0,.1,p)]});
-  if(p<1){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);sheet(a,ra,{spine:[x0,ts,cv,1],alpha:1-ss(.88,1,p)});}
-  return true;
-}
-
-/* ---------- the loop: runs only while something moves ---------- */
-let LAG=24,lastT=0;
-let raf=0,curZ=null,key='',shown=false,lastY=0,dir=1,lastScroll=0,lastOn=-1e9,flyT0=0,G=null,touching=false,turned=false,landed=0;
-function kick(){if(!raf)raf=requestAnimationFrame(frame);}
-function frame(now){
-  raf=0;
-  if(G){const u=cl((now-G.t0)/G.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;scrollTo(0,G.y0+(G.to-G.y0)*e);if(u>=1)G=null;}
-  const y=Math.max(0,scrollY);if(y!==lastY){dir=y>lastY?1:-1;const dt=now-lastT;LAG=dt>0&&dt<120?cl(Math.abs(y-lastY)/dt*90,24,260):24;lastY=y;}lastT=now;
-  let z=null,inside=false,again=!!G;
-  if(glOK&&!lost&&I){
-    z=zones.find(c=>y>c.A&&y<c.B)||zones.find(c=>y>c.A-LAG&&y<c.B+LAG);
-    if(z&&z.intro&&y<z.B)z=zones[0];
-    if(z&&!zoneReady(z))z=null;
-  }
-  let on=false,op=1;
-  if(z){
-    inside=z.intro?y<z.B-.5:y>z.A+.5&&y<z.B-.5;
-    const arming=!inside&&((y<=z.A&&dir>0)||(y>=z.B&&dir<0))&&now-lastScroll<220;
-    if(inside||arming)lastOn=now;
-    op=inside||arming?1:1-(now-lastOn)/170;on=op>0;
-  }
-  if(on){
-    if(curZ!==z){curZ=z;hold.style.top=z.A+'px';hold.style.height=(z.B-z.A+VH)+'px';key='';}
-    const p=cl((y-z.A)/(z.B-z.A));
-    let fly=1;if(z.intro){if(!flyT0)flyT0=now;fly=cl((now-flyT0)/1300);if(fly<1)again=true;else if(!landed)landed=now;}
-    const kk=(z.intro?'i':z.i)+'|'+p.toFixed(4)+'|'+fly.toFixed(3);
-    if(kk!==key){key=kk;if(z.intro)drawIntro(p,fly);else{drawTurn(z,p);if(p>.5)turned=true;}}
-    /* a turn into a page that has an open answer: close it, so the page matches its picture */
-    if(!z.intro&&inside&&p>.5){const o=faces[z.i+1].querySelectorAll('details[open]');if(o.length){o.forEach(d=>d.open=false);}}
-    cv.style.opacity=op>=1?'':op.toFixed(2);
-    if(!shown){shown=true;hold.style.visibility='visible';}
-    col.style.visibility=inside&&p>.004&&p<.996?'hidden':'';
-    if(!inside)again=true;
-  }else{
-    if(shown){shown=false;hold.style.visibility='hidden';cv.style.opacity='';}
-    col.style.visibility='';
-  }
-  /* warm the pictures of the next move a screen early, one per frame */
-  if(glOK&&!lost&&I){const nz=zones.find(c=>!c.intro&&y>c.A-VH*1.3&&y<c.B+VH*1.3);if(nz&&zoneReady(nz)){const q=zoneTex(nz).find(q=>!TX[q].tex);if(q){tex(q);again=true;}}}
-  updateRail(y);nav(y);
-  if(again)kick();
-}
-function glide(to,dur){G={y0:scrollY,to,t0:performance.now(),dur:dur||cl(Math.abs(to-scrollY)/VH*950,280,1100)};kick();}
-/* a move left half done finishes by itself, the way it was going */
-let st=0;
-function settle(){
-  if(touching||G||!glOK||lost||!I||QS.has('nosnap'))return;const y=scrollY;
-  const z=zones.find(c=>y>c.A+1&&y<c.B-1);if(!z||!zoneReady(z)||(z.intro&&y<3))return;
-  glide(dir>=0?z.B:z.A);
-}
-addEventListener('scroll',()=>{if(!G){lastScroll=performance.now();clearTimeout(st);st=setTimeout(settle,140);}kick();},{passive:true});
-const stopGlide=()=>{G=null;};
-addEventListener('wheel',stopGlide,{passive:true});addEventListener('keydown',stopGlide);addEventListener('mousedown',stopGlide);
-addEventListener('touchstart',()=>{touching=true;G=null;},{passive:true});
-const tEnd=()=>{touching=false;clearTimeout(st);st=setTimeout(settle,160);};
-addEventListener('touchend',tEnd,{passive:true});addEventListener('touchcancel',tEnd,{passive:true});
-
-/* ---------- cues ---------- */
-let cueText='',endSince=0;
-function updateCue(){
-  const now=performance.now(),y=scrollY;let t='';
-  if(I&&!G){
-    if(y<2&&landed&&now-landed>600&&zoneReady(zones[0]))t=touchUI?'Swipe up to read the paper':'Scroll to read the paper';
-    else if(!turned&&zones.some(z=>!z.intro&&Math.abs(y-z.A)<3)){if(!endSince)endSince=now;if(now-endSince>450)t=touchUI?'Keep swiping to turn the page':'Keep scrolling to turn the page';}
-    else endSince=0;
-  }
-  if(t!==cueText){if(t)cue.textContent=t;cue.classList.toggle('on',!!t);cueText=t;}
-}
-setInterval(updateCue,250);
-
-/* ---------- the index on the table ---------- */
-const railItems=$$('.rail ol .it[data-p]'),railCur=$('.rail .rl-cur');
-let railOn=-1,railPr='';
-function updateRail(y){
-  const j=pageAt(y);
-  if(j!==railOn){railOn=j;railItems.forEach(a=>a.classList.toggle('on',+a.dataset.p===j));railCur.textContent=railItems[j].textContent;}
-  const a=tops[j]-mt,b=endOf(j),pr=(b>a?cl((y-a)/(b-a)):1).toFixed(3);
-  if(pr!==railPr){railPr=pr;rail.style.setProperty('--pr',pr);}
-}
-railCur.addEventListener('click',e=>{e.stopPropagation();const o=rail.classList.toggle('open');railCur.setAttribute('aria-expanded',o);});
-document.addEventListener('click',e=>{if(!e.target.closest('.rail ol'))return;rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');});
-document.addEventListener('pointerdown',e=>{if(rail.classList.contains('open')&&!e.target.closest('.rail')){rail.classList.remove('open');railCur.setAttribute('aria-expanded','false');}});
-
-/* ---------- links jump straight to the right page ---------- */
-const pageOf=t=>pages.findIndex(p=>p===t||p.contains(t));
-const yOf=t=>{const j=pageOf(t);if(j<0)return null;const base=tops[j]-mt;return t===pages[j]?base:Math.max(base,Math.min(tops[j]+offIn(t,pages[j])*k-18-mt,Math.max(base,endOf(j))));};
-let jt=0;
-function jump(y){
-  G=null;clearTimeout(jt);
-  if(reduce||Math.abs(y-scrollY)<4){scrollTo(0,y);return;}
-  veil.classList.add('on');jt=setTimeout(()=>{scrollTo(0,y);dir=1;kick();jt=setTimeout(()=>veil.classList.remove('on'),60);},170);
-}
-const links=$$('.nav a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
-document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[href^="#"]');
-  if(!a){if(I&&scrollY<4&&!e.target.closest('.rail,button,a'))glide(I,1500);return;}
-  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
-  const y=yOf(t);if(y!=null)jump(y);
-});
-let navOn='';
-function nav(y){
-  let c='';secs.forEach(s=>{if(!s)return;const j=pageOf(s);if(j<0)return;if(tops[j]+(s===pages[j]?0:offIn(s,pages[j])*k)-y<VH*.45)c=s.id;});
-  if(c!==navOn){navOn=c;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));}
-}
-$$('[data-replay]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();rail.classList.remove('open');flyT0=0;landed=0;key='';jump(0);if(scrollY<4)kick();}));
+$$('[data-replay]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();rail.classList.remove('open');intro();}));
 
 /* ---------- plans (demo behaviour, unchanged) ---------- */
 const toast=$('#toast');let tt;
 $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{toast.textContent=(b.dataset.plan==='annual'?'Annual':'Monthly')+' plan selected. Checkout opens here once Razorpay is connected.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200);}));
-/* opening an answer makes the page longer */
-$$('details').forEach(d=>d.addEventListener('toggle',()=>{layout();kick();}));
+$$('details').forEach(d=>d.addEventListener('toggle',()=>{layout();TV=Math.min(TV,vMax(cur));}));
 
 /* ---------- start ---------- */
 let started=false;
-const start=()=>{
+const fromHash=instant=>{let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}if(!id||id==='front')return;const t=document.getElementById(id);if(!t)return;const j=pageOf(t);if(j<0)return;go(j,t===pages[j]?0:offIn(t,pages[j])-18,instant);};
+addEventListener('hashchange',()=>fromHash(false));
+const lazy=()=>$$('img[data-src]').forEach(i=>{i.src=i.dataset.src;delete i.dataset.src;});
+async function start(){
   if(started)return;started=true;
-  glOK=!SHOT&&!PLAIN&&!reduce&&initGL();
+  if(SHOT){lazy();layout();buildRoute();openPaper();faces.forEach(f=>f.classList.add('cur'));window.__gl={ready:true,faces,get PH(){return PH},get PW(){return PW}};return;}
+  glOK=!reduce&&initGL();
   layout();buildRoute();
-  if(glOK){want(SET+'-0t');want(SET+'-0b');queueAll();}
-  let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}
-  const t=id&&document.getElementById(id),y=t?yOf(t):null;
-  scrollTo(0,y!=null&&id!=='front'?y:0);
-  kick();
-  const lazy=()=>$$('img[data-src]').forEach(i=>{i.src=i.dataset.src;delete i.dataset.src;});
-  if(SHOT)lazy();else setTimeout(lazy,300);
-  window.__gl={get zones(){return zones},get tops(){return tops},get hpx(){return hpx},get k(){return k},get VH(){return VH},get I(){return I},get set(){return SET},get on(){return shown},get ok(){return glOK&&!lost},TX,faces,ready:true,
-    show(zi,p){const z=zones[zi];curZ=z;hold.style.top=z.A+'px';hold.style.height=(z.B-z.A+VH)+'px';z.intro?drawIntro(p,1):drawTurn(z,p);hold.style.visibility='visible';shown=true;key='x';},hide(){hold.style.visibility='hidden';shown=false;key='';}};
-};
+  if(glOK){
+    try{MAN=await (await fetch('assets/gl/pages.json?v='+Date.now())).json();}catch(e){MAN=null;}
+    if(!MAN||!MAN[SET])glOK=false;
+  }
+  if(glOK){
+    const im=new Image();im.onload=()=>{desk.img=im;};im.src='assets/pattern/rosette-green.webp';
+    face(0);
+    /* the paper lands once its first picture is here (or plays as plain pages if it never comes) */
+    const t0=performance.now();
+    await new Promise(r=>{const w=()=>{if(ready(0)||performance.now()-t0>6000)r();else setTimeout(w,40);};w();});
+    if(!ready(0))glOK=false;
+    for(let k=1;k<pages.length;k++)face(k);
+  }
+  intro();fromHash(true);requestAnimationFrame(t=>{last=t;tick(t);});
+  setTimeout(lazy,300);
+}
 (document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>requestAnimationFrame(start));
-addEventListener('hashchange',()=>{let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}const t=id&&document.getElementById(id);if(t){const y=yOf(t);if(y!=null)jump(y);}});
+let VW=innerWidth,VH=innerHeight;
 addEventListener('resize',()=>{
-  if(!started)return;const w=document.documentElement.clientWidth,h=probe.offsetHeight||innerHeight;if(w===vw&&h===VH)return;
-  const y=scrollY,old=SET,j=pageAt(y),f=I&&y<I?-1:(y-(tops[j]-mt))/Math.max(1,hpx[j]),pi=I?y/I:0;
-  G=null;layout();buildRoute();if(glOK&&SET!==old){want(SET+'-0t');want(SET+'-0b');queueAll();}
-  scrollTo(0,f<0?Math.round(pi*I)>=I-2?I:0:Math.min(tops[j]-mt+f*hpx[j],Math.max(tops[j]-mt,endOf(j))));kick();
+  if(SHOT||!started)return;
+  if(innerWidth===VW&&Math.abs(innerHeight-VH)<90)return;VW=innerWidth;VH=innerHeight;
+  if(F&&!F.intro){if(!opened)openPaper();leaves.forEach((l,i)=>l.a=i<F.b?180:0);V=TV=F.vj;F=null;}
+  UF=null;
+  const y=pageY(cur,V),old=SET;
+  layout();buildRoute();
+  if(SET!==old&&glOK){for(let k=0;k<pages.length;k++)face(k);}
+  V=TV=cur===0?(V<g0().Z?V:V0(y)):Math.min(y,maxY[cur]);
 });
 /* speed meter for testing on real phones: open the page with ?fps on the end */
 if(QS.has('fps')){
-  const m=el('','position:fixed;left:8px;top:8px;z-index:99;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.78);color:#7CFC9A;font:600 11px/1.35 ui-monospace,monospace;white-space:pre;pointer-events:none');
-  document.body.append(m);let l=performance.now(),fr=[],worst=0,slow=0;
-  const loop=t=>{const d=t-l;l=t;fr.push(t);while(fr.length&&fr[0]<t-1000)fr.shift();if(d<250){worst=Math.max(worst,d);if(d>34)slow++;}
-    m.textContent=`${fr.length} fps  worst ${worst|0} ms  slow frames ${slow}\n${glOK&&!lost?(gl instanceof (window.WebGL2RenderingContext||Object)?'webgl2':'webgl1'):'no webgl'}  ${shown?'3D':'page'}  ${innerWidth}x${innerHeight} @${devicePixelRatio}x  set ${SET}`;
+  const m=el('fpsm','position:fixed;left:8px;top:8px;z-index:99;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.78);color:#7CFC9A;font:600 11px/1.35 ui-monospace,monospace;white-space:pre;pointer-events:none');
+  document.body.append(m);let l=performance.now(),fr=[],worst={read:0,turn:0,table:0,zoom:0},sl={read:0,turn:0,table:0,zoom:0};
+  const loop=t=>{const d=t-l;l=t;fr.push([t,d]);while(fr.length&&fr[0][0]<t-1000)fr.shift();
+    const ph=F&&!F.intro?'turn':cur===0&&!opened?(V<1?'table':'zoom'):'read';
+    if(d<250){worst[ph]=Math.max(worst[ph],d);if(d>34)sl[ph]++;}
+    m.textContent=`${fr.length} fps  now:${ph}  page ${cur+1}  ${glOK&&!lost?(isGL2()?'webgl2':'webgl1'):'no webgl'}\nworst ms  table ${worst.table|0}  zoom ${worst.zoom|0}  read ${worst.read|0}  turn ${worst.turn|0}\nslow frames  table ${sl.table}  zoom ${sl.zoom}  read ${sl.read}  turn ${sl.turn}\n${innerWidth}x${innerHeight} @${devicePixelRatio}x`;
     requestAnimationFrame(loop);};requestAnimationFrame(loop);
 }
+/* hooks for the review script */
+window.__paper={go(...a){awake=performance.now();return go(...a);},pause(v){paused=v;},
+  seek(ms){if(!F||F.intro)return false;const n=performance.now();F.t0=n-ms;flightFrame(n);render();return true;},
+  at(v){awake=performance.now();V=TV=v;over=0;lastIn=performance.now();const o=readStep(performance.now(),16);Object.assign(C,poseAt(cur,V,o,0));render();},
+  g0,get opened(){return opened},get cur(){return cur},get F(){return F},get V(){return V},get maxY(){return maxY},get PH(){return PH},C,
+  get gl(){return glOK&&!lost},dbg(){return {FD:{...FD},a:leaves.map(l=>l.a),PH,PW,set:SET,f:Object.fromEntries(Object.entries(TX).map(([k,v])=>[k,v.ok+'/'+v.n]))};},get set(){return SET},get rd(){return rdOn},render};
 })();
 </script>
 
