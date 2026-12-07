@@ -908,17 +908,18 @@ const pageAt=y=>{let j=0;for(let i=0;i<N;i++)if(y+VH*.4>=tops[i]-mt)j=i;return j
 /* ---------- WebGL ---------- */
 let gl=null,P1=null,P2=null,dpr=1,nIdx=0,TX={},frameNo=0;
 const VS=`attribute vec2 a;
-uniform vec4 uRect;uniform vec2 uView;uniform float uD;uniform vec3 uCurl;uniform float uR;uniform vec2 uFold;uniform mat3 uM;uniform vec3 uT;uniform vec2 uPiv;
-varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vS;varying float vF;
+uniform vec4 uRect;uniform vec4 uUV;uniform vec2 uView;uniform float uD;uniform vec4 uSpine;uniform vec2 uFold;uniform mat3 uM;uniform vec3 uT;uniform vec2 uPiv;
+varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vF;
 void main(){
-  vec3 q=vec3(uRect.xy+a*uRect.zw,0.);vP=q.xy;vUV=a;
-  float th=0.,s=0.,f=0.;
-  if(uR>0.){s=dot(q.xy,uCurl.xy)-uCurl.z;
-    if(s>0.){th=s/uR;
-      if(th<3.14159265){q.xy-=uCurl.xy*(s-uR*sin(th));q.z=uR*(1.-cos(th));}
-      else{q.xy-=uCurl.xy*(2.*s-3.14159265*uR);q.z=2.*uR;th=3.14159265;}}}
-  if(uFold.y>0.&&q.y>uFold.x){float d=q.y-uFold.x;q.y=uFold.x+d*cos(uFold.y);q.z=-d*sin(uFold.y)-1.5;f=1.;}
-  vTh=th;vS=s;vF=f;
+  vec3 q=vec3(uRect.xy+a*uRect.zw,0.);vP=q.xy;vUV=vec2(mix(uUV.x,uUV.z,a.x),mix(uUV.y,uUV.w,a.y));
+  float th=0.,f=0.;
+  /* a page turning over on its spine, the free edge lagging a little so the sheet bends like paper */
+  if(uSpine.w>0.){float d=q.x-uSpine.x,c=uSpine.z;th=uSpine.y+c*d;
+    if(abs(c)>1e-6){q.x=uSpine.x+(sin(th)-sin(uSpine.y))/c;q.z=(cos(uSpine.y)-cos(th))/c;}
+    else{q.x=uSpine.x+d*cos(th);q.z=d*sin(th);}}
+  /* the bottom half of the folded paper, swinging open on the fold */
+  if(uFold.y>0.&&q.y>uFold.x){float d=q.y-uFold.x;q.y=uFold.x+d*cos(uFold.y);q.z=d*sin(uFold.y)+1.;th=uFold.y;f=1.;}
+  vTh=th;vF=f;
   vec3 p=uT+uM*(q-vec3(uPiv,0.));
   float w=(uD-p.z)/uD;
   gl_Position=vec4((p.x-uView.x*.5)/(uView.x*.5),-(p.y-uView.y*.5)/(uView.y*.5),-p.z/4000.*w,w);
@@ -928,14 +929,15 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uTex;uniform float uR;uniform vec2 uFold;uniform vec4 uSh;uniform float uShR;uniform vec2 uFade;uniform float uAlpha;
-varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vS;varying float vF;
+uniform sampler2D uTex;uniform vec4 uSh;uniform float uShR;uniform vec2 uFade;uniform float uAlpha;uniform vec3 uCrease;
+varying vec2 vUV;varying vec2 vP;varying float vTh;varying float vF;
 void main(){
+  if(vF>.5&&!gl_FrontFacing)discard;
   vec3 c=texture2D(uTex,vUV,-.7).rgb;float l=1.;
-  if(gl_FrontFacing){l=1.-.4*smoothstep(0.,1.7,vTh);if(vF>.5)l*=1.-.42*sin(uFold.y);}
-  else{c=mix(vec3(.93,.915,.885),c,.06);l=mix(1.03,.8,smoothstep(1.5,3.1416,vTh));
-    if(uR>0.)l*=.84+.16*smoothstep(0.,uR*5.,vS-3.1416*uR);if(vF>.5)l=.74;}
+  if(gl_FrontFacing){l=1.-.34*smoothstep(.1,1.6,vTh);}
+  else{c=mix(vec3(.93,.915,.885),c,.07);l=mix(.74,1.,smoothstep(1.7,3.1,vTh));}
   if(uSh.w>0.){float s=dot(vP,uSh.xy)-uSh.z;l*=1.-uSh.w*exp(-max(s,0.)/uShR);}
+  if(uCrease.y>0.)l*=1.-uCrease.y*exp(-abs(vP.y-uCrease.x)/uCrease.z);
   float al=uAlpha;if(vP.y>uFade.x)al*=uFade.y;
   gl_FragColor=vec4(c*l*al,al);
 }`;
@@ -1004,49 +1006,63 @@ function tex(q){
   }
   return t;
 }
-const zoneTex=z=>z.intro?[SET+'-0t']:[SET+'-'+z.i+'b',SET+'-'+(z.i+1)+'t'];
+const zoneTex=z=>z.intro?[SET+'-0t',SET+'-0b']:[SET+'-'+z.i+'b',SET+'-'+(z.i+1)+'t'];
 const zoneReady=z=>zoneTex(z).every(q=>want(q).st===1);
 
 const matR=(tilt,rot,sc)=>{const c=Math.cos(rot)*sc,s=Math.sin(rot)*sc,ct=Math.cos(tilt),st=Math.sin(tilt);return[c,ct*s,st*s,-s,ct*c,st*c,0,-st*sc,ct*sc];};
 function pose(P,M,T,piv){const u=P.u;gl.useProgram(P.p);gl.uniform2f(u.uView,vw,VH);gl.uniform1f(u.uD,Math.max(vw,VH)*1.7);gl.uniformMatrix3fv(u.uM,false,M);gl.uniform3f(u.uT,T[0],T[1],T[2]||0);gl.uniform2f(u.uPiv,piv[0],piv[1]);}
 function sheet(t,r,o){
   const u=P1.u;gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform4f(u.uRect,r[0],r[1],r[2],r[3]);
-  const c=o.curl||[0,0,0];gl.uniform3f(u.uCurl,c[0],c[1],c[2]);gl.uniform1f(u.uR,o.r||0);
+  const v=o.uv||[0,0,1,1];gl.uniform4f(u.uUV,v[0],v[1],v[2],v[3]);
+  const sp=o.spine||[0,0,0,0];gl.uniform4f(u.uSpine,sp[0],sp[1],sp[2],sp[3]);
   const f=o.fold||[0,0];gl.uniform2f(u.uFold,f[0],f[1]);
+  const cr=o.crease||[0,0,1];gl.uniform3f(u.uCrease,cr[0],cr[1],cr[2]);
   const s=o.sh||[0,0,0,0];gl.uniform4f(u.uSh,s[0],s[1],s[2],s[3]);gl.uniform1f(u.uShR,o.shR||1);
   const fd=o.fade||[1e6,1];gl.uniform2f(u.uFade,fd[0],fd[1]);gl.uniform1f(u.uAlpha,o.alpha==null?1:o.alpha);
   gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
 }
 function begin(){gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);}
 
-/* the folded paper on the table; p runs 0 to 1 with the first screen of scroll */
+/* The folded paper on the table; p runs 0 to 1 with the first screen of scroll.
+   It lands folded in half, like a paper left on a table. Scrolling opens the bottom half on the fold,
+   then the camera comes down onto the top of the front page, where the real page takes over. */
 function drawIntro(p,fly){
-  const t=tex(SET+'-0t');if(!t)return false;
-  const Hs=t.dh*k,Wk=W*k,r=[x0,mt,Wk,Hs],fy=mt+Hs/2,f=eo(fly);
-  const piv=[x0+Wk/2,mt+Hs/4],to=ss(.12,1,p);
-  const sc=lerp(mob?.62:.5,1,ss(0,1,p))*lerp(.74,1,f),tilt=lerp(.95,0,ss(0,.78,p))+(1-f)*.1,rot=lerp(-.22,0,ss(0,.7,p))-(1-f)*.2;
-  const T=[lerp(vw/2,piv[0],to),lerp(VH*.5,piv[1],to)+(1-f)*VH*.1,0],M=matR(tilt,rot,sc);
-  const phi=Math.PI*(1-ss(.2,.86,p)),al=cl(fly*3);
+  const t=tex(SET+'-0t'),tb=tex(SET+'-0b');if(!t||!tb)return false;
+  const H=hpx[0]/k,Wk=W*k,Hh=H/2*k,Hf=H*k,fy=mt+Hh,f=eo(fly);
+  const u=ss(.16,.6,p),z=ss(.58,1,p),phi=Math.PI*(1-u);
+  const s0=Math.min(.78*VH/Hh,.8*vw/Wk,mob?.74:.62),s1=Math.max(Math.min(.9*VH/Hf,.84*vw/Wk,s0),mob?.3:.42);
+  const cx=x0+Wk/2,cy=lerp(mt+Hh/2,mt+Hf/2,u),piv=[cx,cy];
+  const sc=lerp(lerp(s0,s1,u),1,z)*lerp(.74,1,f);
+  const tilt=lerp(.85,.0,ss(0,.55,p))*(1-z)+(1-f)*.12,rot=lerp(-.16,0,ss(0,.6,p))-(1-f)*.18;
+  const T=[lerp(vw/2,cx,z),lerp(VH/2,cy,z)+(1-f)*VH*.1,0],M=matR(tilt,rot,sc),al=cl(fly*3);
   begin();
-  const ext=Hs/4*(1+Math.max(0,Math.cos(phi))),sa=.55*(1-ss(.8,1,p))*al;
-  if(sa>.002){pose(P2,M,T,piv);const u=P2.u,bl=46*k;gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
-    gl.uniform4f(u.uRect,x0-bl,mt-bl,Wk+2*bl+24,2*ext+2*bl+40);gl.uniform4f(u.uBox,x0+Wk/2+10,mt+ext+20,Wk/2-6,ext-6);gl.uniform1f(u.uBlur,bl);gl.uniform1f(u.uAlpha,sa);
+  /* the shadow on the table follows what is lying flat */
+  const y1=fy+Hh*Math.max(0,Math.cos(phi)),sa=.55*(1-z)*al;
+  if(sa>.002){pose(P2,M,T,piv);const U=P2.u,bl=46*k;gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
+    gl.uniform4f(U.uRect,x0-bl,mt-bl,Wk+2*bl+24,y1-mt+2*bl+40);gl.uniform4f(U.uBox,cx+10,(mt+y1)/2+18,Wk/2-6,(y1-mt)/2-6);gl.uniform1f(U.uBlur,bl);gl.uniform1f(U.uAlpha,sa);
     gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);}
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);pose(P1,M,T,piv);
-  sheet(t,r,{fold:[fy,phi],alpha:al});
+  const crease=[fy,.2*(1-z),9*k];
+  sheet(t,[x0,mt,Wk,Hh],{uv:[0,0,1,(H/2)/t.dh],crease,alpha:al});
+  if(phi<Math.PI/2+.02)sheet(tb,[x0,fy,Wk,Hh],{uv:[0,(H/2-(H-tb.dh))/tb.dh,1,1],fold:[fy,phi+1e-4],crease,alpha:al});
   return true;
 }
-/* one page turn; p runs 0 to 1 with the screen of scroll between page i and page i+1 */
+/* One page turn; p runs 0 to 1 with the screen of scroll between page i and page i+1.
+   The page turns over on its left edge, like a sheet of a newspaper; the camera pulls back a little
+   while it turns, and the next page is lying underneath. */
 function drawTurn(z,p){
   const a=tex(SET+'-'+z.i+'b'),b=tex(SET+'-'+(z.i+1)+'t');if(!a||!b)return false;
   const Wk=W*k,y1=tops[z.i]+hpx[z.i]-z.A,ra=[x0,y1-a.dh*k,Wk,a.dh*k],rb=[x0,mt,Wk,b.dh*k];
-  const s=Math.sin(Math.PI*p),M=matR(.085*s,-.012*s,1-.05*s),c=[vw/2,VH/2];
-  const n=mob?[.36,.933]:[.5,.866],rm=(mob?.17:.11)*Wk,rr=rm*(.5+.5*s);
-  const t0=(x0+Wk)*n[0]+Math.min(y1,VH)*n[1]+1,t1=-(rm*1.3+14),tt=lerp(t0,t1,p);
-  begin();pose(P1,M,c,c);
+  const s=Math.sin(Math.PI*p),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  /* pull back only as far as both pictures still fill the screen */
+  const need=Math.max(VH/2/Math.max(1,VH/2-ra[1]),VH/2/Math.max(1,rb[1]+rb[3]-VH/2))*1.08;
+  const sMin=cl(Math.max(mob?.72:.7,need),.7,1),sc=1-(1-sMin)*s;
+  const c=[vw/2,VH/2],T=[vw/2+Wk*(mob?.2:.1)*s,VH/2,0],M=matR(.07*s,0,sc);
+  const te=Math.PI*e,ts=Math.min(Math.PI,te+.85*s),cv=(te-ts)/Wk;
+  begin();pose(P1,M,T,c);
   gl.disable(gl.DEPTH_TEST);gl.depthMask(false);
-  sheet(b,rb,{sh:[n[0],n[1],tt,.5*ss(0,.08,p)*(1-ss(.9,1,p))],shR:rr*1.6,fade:[y1,ss(0,.12,p)]});
-  if(p<1){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);sheet(a,ra,{curl:[n[0],n[1],tt],r:rr});}
+  sheet(b,rb,{sh:[1,0,x0+Wk*Math.max(0,Math.cos(te)),.42*s],shR:Wk*.22,fade:[y1,ss(0,.1,p)]});
+  if(p<1){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);sheet(a,ra,{spine:[x0,ts,cv,1],alpha:1-ss(.88,1,p)});}
   return true;
 }
 
@@ -1168,7 +1184,7 @@ const start=()=>{
   if(started)return;started=true;
   glOK=!SHOT&&!PLAIN&&!reduce&&initGL();
   layout();buildRoute();
-  if(glOK){want(SET+'-0t');queueAll();}
+  if(glOK){want(SET+'-0t');want(SET+'-0b');queueAll();}
   let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}
   const t=id&&document.getElementById(id),y=t?yOf(t):null;
   scrollTo(0,y!=null&&id!=='front'?y:0);
@@ -1183,7 +1199,7 @@ addEventListener('hashchange',()=>{let id='';try{id=decodeURIComponent(location.
 addEventListener('resize',()=>{
   if(!started)return;const w=document.documentElement.clientWidth,h=probe.offsetHeight||innerHeight;if(w===vw&&h===VH)return;
   const y=scrollY,old=SET,j=pageAt(y),f=I&&y<I?-1:(y-(tops[j]-mt))/Math.max(1,hpx[j]),pi=I?y/I:0;
-  G=null;layout();buildRoute();if(glOK&&SET!==old){want(SET+'-0t');queueAll();}
+  G=null;layout();buildRoute();if(glOK&&SET!==old){want(SET+'-0t');want(SET+'-0b');queueAll();}
   scrollTo(0,f<0?Math.round(pi*I)>=I-2?I:0:Math.min(tops[j]-mt+f*hpx[j],Math.max(tops[j]-mt,endOf(j))));kick();
 });
 /* speed meter for testing on real phones: open the page with ?fps on the end */
