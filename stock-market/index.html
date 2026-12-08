@@ -1668,6 +1668,16 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .stock-market #noise .sx-head h2,.stock-market .sx-end h2,.stock-market #change .ch-head h2,.stock-market #change h2{font-size:var(--t-h2)!important}
 /* 8 Dec: a few red down candles so the climb looks like a real market (no labels) */
 .cd.dn line{stroke:#FF6B6B}.cd.dn rect{fill:#FF4747}
+/* ===== Stock round S2 · chart section fits the screen ===== */
+.stock-market .ch-stick{overflow:visible;overflow-x:clip}
+.stock-market .ch-wrap{padding-top:clamp(64px,9svh,84px);padding-bottom:12px}
+.stock-market .ch-head{margin-bottom:12px}
+.stock-market .ch-svg{height:clamp(160px,calc(100svh - 440px),400px)}
+.stock-market .mcs{margin-top:12px}
+.stock-market .ch-note{margin-top:8px}
+@media (max-width:900px){.stock-market .ch-svg{height:clamp(140px,calc(100svh - 580px),30vh)}.stock-market .ch-wrap{padding-top:68px}}
+.stock-market .dstats span .ta{display:inline!important;font-size:inherit;font-weight:700;color:inherit}
+
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1730,12 +1740,12 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     <div class="hx-grid">
       <div class="hx-copy">
         <h1 data-r><span class="silver">Go beyond buying a stock.</span> <span class="pay">Learn how to evaluate one.</span></h1>
-        <p class="lead" data-r>How the market works, how to study a business, how to read a chart and how to manage risk. Taught in simple Tamil, step by step.</p>
+        <p class="lead" data-r>How the market works, how to study a business, how to read a chart and how to manage risk. Taught in simple <span class="ta">தமிழ்</span>, step by step.</p>
         <div class="hero-ctas" data-r>
           <a class="btn btn-green" href="#enroll">Start learning <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="#syllabus">See the syllabus</a>
         </div>
-        <p class="hx-facts" data-r>15 modules · 81 lessons · Simple Tamil · Lifetime access</p>
+        <p class="hx-facts" data-r>15 modules · 81 lessons · Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
       </div>
       <div class="hx-vid" data-shape="wide" data-r>
         <video data-trailer data-seg="14,16.8" src="assets/mentor.mp4#t=14" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="A to Z of the Stock Market trailer"></video>
@@ -1864,10 +1874,6 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <li><b>02</b>Unlimited attempts, with the reason behind every answer</li>
         <li><b>03</b>Score 60 out of 100 to earn your certificate of completion</li>
       </ul>
-      <div class="medals" data-r>
-        <img src="assets/m1.webp" alt="Wedge from Triangle medal" width="76" height="76"><img src="assets/m2.webp" alt="Trend Reader medal" width="76" height="76"><img src="assets/m3.webp" alt="Survivor medal" width="76" height="76">
-        <span>A medal for every game you ace.</span>
-      </div>
       <a class="btn btn-green" href="#enroll" data-r style="margin-top:26px">Unlock all 15 modules <span class="arw">→</span></a>
       <div class="after-play" role="status">
         <p>That's one module of fifteen. The rest are waiting.</p>
@@ -1942,8 +1948,8 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <h3>Everything you get</h3>
         <div class="dstats">
           <div><b>15</b><span>modules, from your first order to your own system</span></div>
-          <div><b>81</b><span>lessons in simple Tamil, with Indian examples</span></div>
-          <div><b>14</b><span>module games and a final assessment <span class="tbd">VERIFY LIVE</span></span></div>
+          <div><b>81</b><span>lessons in simple <span class="ta">தமிழ்</span>, with Indian examples</span></div>
+          <div><b>14</b><span>module games and a final assessment</span></div>
           <div><b>4</b><span>real walkthroughs, fundamentals and charts together</span></div>
         </div>
         <ul class="incl">
