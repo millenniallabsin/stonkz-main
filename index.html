@@ -60,6 +60,7 @@
     <div class="btns"><a class="btn" href="#" data-pending="The Personal Finance course page">Personal Finance <i>&rarr;</i></a><a class="btn ghost" href="#" data-pending="The Stock Market course page">Stock Market <i>&rarr;</i></a></div>
   </div>
 </section>
+<div id="dim" aria-hidden="true"></div>
 <div id="track"></div>
 
 <main id="flow">
@@ -85,45 +86,42 @@
   <section class="qs" id="qs" aria-labelledby="h-qs">
     <div class="qpin">
       <h2 class="h2 rv" id="h-qs">Every salary asks <b>three questions.</b></h2>
-      <div class="qring"><div class="qspin">
-        <article class="qbox" style="--i:0">
-          <div class="scene inc" aria-hidden="true">
-            <svg class="flowlines" viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M42 36 C52 36 54 16 62 14"/><path d="M42 36 C58 36 66 14 84 14"/><path d="M42 38 C52 40 54 52 62 54"/><path d="M42 38 C60 40 68 54 84 54"/></svg>
-            <img class="s-env" src="assets/s-envelope.webp" alt="" loading="lazy">
-            <figure style="--x:55%;--y:0%"><img src="assets/s-house.webp" alt="" loading="lazy"><figcaption>Rent</figcaption></figure>
-            <figure style="--x:78%;--y:0%"><img src="assets/s-groceries.webp" alt="" loading="lazy"><figcaption>Groceries</figcaption></figure>
-            <figure style="--x:55%;--y:56%"><img src="assets/s-phone.webp" alt="" loading="lazy"><figcaption>EMI</figcaption></figure>
-            <figure style="--x:78%;--y:56%"><img src="assets/s-tickets.webp" alt="" loading="lazy"><figcaption>Outings</figcaption></figure>
-          </div>
-          <span class="qnum" aria-hidden="true"><b>1</b><i>/ 3</i></span><p class="qn"><span class="sr">Question 1 of 3: </span>Income</p>
-          <h3>&ldquo;Where did my salary go?&rdquo;</h3>
-          <p>Budgets, tax, emergency funds, EMIs and credit cards. Know where every rupee goes before the month ends.</p>
-        </article>
-        <article class="qbox" style="--i:1">
-          <div class="scene pro" aria-hidden="true">
-            <img class="s-umb" src="assets/s-umbrella.webp" alt="" loading="lazy">
-            <figure style="--x:2%;--y:58%"><img src="assets/s-medicine.webp" alt="" loading="lazy"><figcaption>Health</figcaption></figure>
-            <figure style="--x:80%;--y:4%"><img src="assets/s-house.webp" alt="" loading="lazy"><figcaption>Home</figcaption></figure>
-            <figure style="--x:80%;--y:58%"><img src="assets/s-briefcase.webp" alt="" loading="lazy"><figcaption>Income</figcaption></figure>
-          </div>
-          <span class="qnum" aria-hidden="true"><b>2</b><i>/ 3</i></span><p class="qn"><span class="sr">Question 2 of 3: </span>Protection</p>
-          <h3>&ldquo;What am I actually buying?&rdquo;</h3>
-          <p>Health cover and life cover. Know what a policy really gives you before you sign.</p>
-        </article>
-        <article class="qbox" style="--i:2">
-          <div class="scene inv" aria-hidden="true">
-            <div class="beam"><i class="post"></i><div class="arm">
-              <figure class="pan l"><img src="assets/s-phone.webp" alt="" loading="lazy"><figcaption>A forwarded tip</figcaption></figure>
-              <figure class="pan r"><img src="assets/s-coin-tree.webp" alt="" loading="lazy"><figcaption>A reason of your own</figcaption></figure>
-            </div></div>
-          </div>
-          <span class="qnum" aria-hidden="true"><b>3</b><i>/ 3</i></span><p class="qn"><span class="sr">Question 3 of 3: </span>Investing</p>
-          <h3>&ldquo;Why am I choosing this?&rdquo;</h3>
-          <p>SIPs, funds and stocks, picked for a reason that&rsquo;s yours, not a forwarded tip.</p>
-        </article>
-      </div></div>
-      <div class="qdots" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
-      <p class="qend rv">Stonkzz School answers all three, in order, in <span class="tam" lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</span>.</p>
+      <div class="qwheel" aria-hidden="true">
+        <i class="qtrack t1"></i><i class="qtrack t2"></i>
+          <div class="qboard" data-q="0"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp0" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp0" textLength="524" lengthAdjust="spacing">INCOME &middot; WHERE DID MY SALARY GO? &middot; INCOME &middot; WHERE DID MY SALARY GO? &middot; </textPath></text></svg>
+            <img src="assets/s-envelope.webp" alt="" loading="lazy"><b class="qno">1</b>
+          </div></div>
+          <div class="qboard" data-q="1"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp1" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp1" textLength="524" lengthAdjust="spacing">PROTECTION &middot; WHAT AM I ACTUALLY BUYING? &middot; PROTECTION &middot; WHAT AM I ACTUALLY BUYING? &middot; </textPath></text></svg>
+            <img src="assets/s-umbrella.webp" alt="" loading="lazy"><b class="qno">2</b>
+          </div></div>
+          <div class="qboard" data-q="2"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp2" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp2" textLength="524" lengthAdjust="spacing">INVESTING &middot; WHY AM I CHOOSING THIS? &middot; INVESTING &middot; WHY AM I CHOOSING THIS? &middot; </textPath></text></svg>
+            <img src="assets/s-coin-tree.webp" alt="" loading="lazy"><b class="qno">3</b>
+          </div></div>
+          <div class="qboard" data-q="0"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp3" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp3" textLength="524" lengthAdjust="spacing">INCOME &middot; WHERE DID MY SALARY GO? &middot; INCOME &middot; WHERE DID MY SALARY GO? &middot; </textPath></text></svg>
+            <img src="assets/s-envelope.webp" alt="" loading="lazy"><b class="qno">1</b>
+          </div></div>
+          <div class="qboard" data-q="1"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp4" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp4" textLength="524" lengthAdjust="spacing">PROTECTION &middot; WHAT AM I ACTUALLY BUYING? &middot; PROTECTION &middot; WHAT AM I ACTUALLY BUYING? &middot; </textPath></text></svg>
+            <img src="assets/s-umbrella.webp" alt="" loading="lazy"><b class="qno">2</b>
+          </div></div>
+          <div class="qboard" data-q="2"><div class="qface">
+            <svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="qrp5" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#qrp5" textLength="524" lengthAdjust="spacing">INVESTING &middot; WHY AM I CHOOSING THIS? &middot; INVESTING &middot; WHY AM I CHOOSING THIS? &middot; </textPath></text></svg>
+            <img src="assets/s-coin-tree.webp" alt="" loading="lazy"><b class="qno">3</b>
+          </div></div>
+      </div>
+      <div class="qcol">
+      <div class="qcopy">
+        <article class="qtext" data-q="0"><p class="qn"><span class="sr">Question 1 of 3: </span>Income</p><h3>&ldquo;Where did my salary go?&rdquo;</h3><p>Budgets, tax, emergency funds, EMIs and credit cards. Know where every rupee goes before the month ends.</p></article>
+        <article class="qtext" data-q="1"><p class="qn"><span class="sr">Question 2 of 3: </span>Protection</p><h3>&ldquo;What am I actually buying?&rdquo;</h3><p>Health cover and life cover. Know what a policy really gives you before you sign.</p></article>
+        <article class="qtext" data-q="2"><p class="qn"><span class="sr">Question 3 of 3: </span>Investing</p><h3>&ldquo;Why am I choosing this?&rdquo;</h3><p>SIPs, funds and stocks, picked for a reason that&rsquo;s yours, not a forwarded tip.</p></article>
+      </div>
+      <div class="qfoot"><div class="qdots"><button type="button" aria-label="Question 1">1</button><button type="button" aria-label="Question 2">2</button><button type="button" aria-label="Question 3">3</button></div>
+      <p class="qend rv">Stonkzz School answers all three, in order, in <span class="tam" lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</span>.</p></div>
+      </div>
     </div>
   </section>
 
@@ -142,7 +140,7 @@
         <div class="gbox" id="gameBoxNW">
           <div class="gcover nw">
             <div class="gtxt">
-              <h3 class="ct">Need it, or just want it?</h3>
+              <h3 class="ct"><span class="gk">Need</span> it, or just <span class="gk">want</span> it?</h3>
               <p class="sub">Rent, a new phone, a bus pass, concert tickets. Sort each card into the right pile before the timer runs out. It&rsquo;s the first game in the Personal Finance course.</p>
               <button type="button" class="btn gplay" data-game="need-or-want" data-box="gameBoxNW" data-title="Need or Want, a practice game from the Personal Finance course">Play the game</button>
               <p class="fine">Each right answer scores a point.</p>
@@ -159,7 +157,7 @@
       <div class="panel2 pgame" role="tabpanel" id="p-pat" aria-labelledby="tab-pat" hidden>
         <div class="gbox" id="gameBox">
           <div class="gcover">
-            <h3 class="ct">Can you name the shape?</h3>
+            <h3 class="ct">Can you name <span class="gk">the shape?</span></h3>
             <p class="sub">A practice chart draws itself, week by week. Name the pattern before it finishes. It&rsquo;s the same game you play in the Stock Market course.</p>
             <svg class="gprev" viewBox="0 0 400 220" aria-hidden="true">
               <g class="grid"><path d="M0 40H400M0 90H400M0 140H400M0 190H400"/></g>
@@ -213,7 +211,7 @@
         <div class="cfull" id="f-pf">
           <div class="art3" aria-hidden="true"><i class="halo"></i><img src="assets/c-piggy.webp" alt="" width="640" height="656" loading="lazy"></div>
           <div class="cinfo">
-            <span class="lvl">Level 1</span>
+            <span class="lvl gold">Level 1</span>
             <h3 tabindex="-1">Personal Finance Mastery</h3>
             <p>Earning, budgeting, insurance, tax, debt, investing and goals, in the order life asks for them.</p>
             <p class="fy"><b>For you if</b> you earn every month but can&rsquo;t say where it goes.</p>
@@ -254,10 +252,10 @@
       <div class="jlayer" id="jmLayer" aria-hidden="true"></div>
       <h2 class="ss-h" id="h-jm"><span><i>Same salary.</i> <i>Same person.</i></span><b>Different ending.</b></h2>
       <ol class="jm-stages">
-        <li class="jm-s s0"><span class="mono">01 &middot; The start</span><b>First salary.</b><p>The money lands. So do the offers.</p></li>
-        <li class="jm-s s1"><span class="mono">02 &middot; The wrong turn</span><b>Gone by the 20th.</b><p>A policy nobody explained, the minimum due on the card, a stock from a WhatsApp tip.</p></li>
-        <li class="jm-s s2"><span class="mono">03 &middot; The turn</span><b>Learns money, in order.</b><p>In <span class="tam" lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</span>, one module at a time, with strong scores on every challenge.</p></li>
-        <li class="jm-s s3"><span class="mono">04 &middot; The new ending</span><b>Life changes.</b><p>Salary planned first. Card paid in full. Cover that protects. Investments with a reason.</p></li>
+        <li class="jm-s s0"><span class="sr">01, The start: </span><b>First salary.</b><p>The money lands. So do the offers.</p></li>
+        <li class="jm-s s1"><span class="sr">02, The wrong turn: </span><b>Gone by the 20th.</b><p>A policy nobody explained, the minimum due on the card, a stock from a WhatsApp tip.</p></li>
+        <li class="jm-s s2"><span class="sr">03, The turn: </span><b>Learns money, in order.</b><p>In <span class="tam" lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</span>, one module at a time, with strong scores on every challenge.</p></li>
+        <li class="jm-s s3"><span class="sr">04, The new ending: </span><b>Life changes.</b><p>Salary planned first. Card paid in full. Cover that protects. Investments with a reason.</p></li>
       </ol>
       <p class="ss-end">The only thing that changed is what they learnt.</p>
     </div>
