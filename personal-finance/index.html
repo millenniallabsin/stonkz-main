@@ -1091,8 +1091,8 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .pfj .stop.gold-stop .out:before{color:var(--gold-bright)}
 .pfj .stop.gold-stop .j-art{filter:sepia(1) saturate(3) hue-rotate(-10deg) brightness(1.25) drop-shadow(0 0 6px rgba(246,213,126,.5))}
 .journey.green.pfj .rail i{background:linear-gradient(180deg,var(--g-dark),var(--green) 60%,var(--gold-bright))}
-.ph-sec{height:525vh}
-@media (max-width:900px){.ph-sec{height:555vh}}
+.ph-sec{height:480vh}
+@media (max-width:900px){.ph-sec{height:510vh}}
 
 /* ===== v12 · client-review fixes ===== */
 /* stage boxes show they open */
@@ -1637,6 +1637,12 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .aw-sec .ans::after{bottom:0;background:linear-gradient(transparent,#070708 65%)}
 @media (max-width:900px){.aw-sec{height:360vh}}
 @media (prefers-reduced-motion:reduce){.aw-sec{height:auto}.aw-sec .ans{position:relative}}
+/* round 21: the answers section is a plain section, no pin */
+.aw-sec{height:auto}
+.aw-sec .ans{position:relative;height:auto;min-height:100vh;min-height:100svh;overflow:hidden}
+.aw-sec .ans::before,.aw-sec .ans::after{content:none}
+@media (min-width:901px){.aw-sec .ans{min-height:min(100svh,860px);padding-top:40px;padding-bottom:40px}}
+@media (max-width:900px){.aw-sec{height:auto}.aw-sec .ans{min-height:0;padding-top:56px;padding-bottom:40px}.aw-sec .qwheel{height:clamp(240px,66vw,330px)}}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -2163,7 +2169,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     fit(); addEventListener('resize', fit); addEventListener('load', fit);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var T0 = .36, STEP = .095;   /* answers: one every STEP of scroll, after the messages */
-    var PE = .75, ansUpdate = function(){};   /* the month plays in the first half of the section; the answers wheel turns in the second */
+    var PE = .83, ansUpdate = function(){};   /* the month plays in the first half of the section; the answers wheel turns in the second */
     phUpdate = function(){
       var raw = pgOf(ph), n = 0, spent = 0, mob = innerWidth <= 900;
       if(Math.abs(raw - lastP) < .0015 && raw > 0 && raw < 1) return; lastP = raw;
@@ -2198,7 +2204,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     ansUpdate = function(raw){
       var a = clamp((raw - PE) / (1 - PE));
       aline.classList.toggle('on', raw > PE + .012);
-      ph.classList.toggle('dark', a >= .34);
+      ph.classList.toggle('dark', a >= .3);
     };
     /* the answers: five round boards on a wheel that keeps turning; the scroll brings each one round to face its words (same build as the main site's questions) */
     var wheel = $('.qwheel', ans), boards = $$('.qboard', ans), qtexts = $$('.qtext', ans), qdots = $$('.qdots button', ans);
@@ -2213,18 +2219,22 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     };
     qGeo(); if(window.ResizeObserver) new ResizeObserver(qGeo).observe(wheel); addEventListener('load', qGeo);
     var QB = [.28, .46, .64, .82], QAT = [.14, .37, .55, .73, .93];
+    /* no scroll hold: the section scrolls like any other, and the wheel turns on its own while it's on screen */
+    var qidx = 0, qnext = 0, QHOLD = 3400, qhover = false;
     qdots.forEach(function(d, i){ d.addEventListener('click', function(){
-      if(reduce){ qman = i; return; }
-      var r = asec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * QAT[i], behavior: 'smooth' });
+      var at = ((qidx % NB) + NB) % NB, fwd = (i - at + NB) % NB; qidx += fwd; qnext = performance.now() + QHOLD * 1.6;
     }); });
+    ans.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') qhover = true; });
+    ans.addEventListener('pointerleave', function(){ qhover = false; });
     var qTick = function(now){
       requestAnimationFrame(qTick);
       var dt = Math.min(.05, (now - qlast) / 1000); qlast = now;
       var r = asec.getBoundingClientRect(); if(r.bottom < -50 || r.top > innerHeight + 50) return;
-      var a = pgOf(asec), target = 0;
-      QB.forEach(function(b){ target += sm(b - .07, b + .07, a); });
-      if(qman !== null) target = qman;
-      qf += (target - qf) * (reduce ? 1 : 1 - Math.exp(-dt * 7)); if(Math.abs(target - qf) < .0005) qf = target;
+      var seen = r.top < innerHeight * .55 && r.bottom > innerHeight * .45;
+      if(!seen || qhover || reduce) qnext = Math.max(qnext, now + QHOLD * .6);
+      else if(now >= qnext){ if(qnext) qidx++; qnext = now + QHOLD; }
+      var target = qidx;
+      qf += (target - qf) * (reduce ? 1 : 1 - Math.exp(-dt * 4.2)); if(Math.abs(target - qf) < .0005) qf = target;
       boards.forEach(function(b, k){
         var rel = ((k - qf) % NB + NB) % NB; if(rel > NB / 2) rel -= NB;
         var ang = (QG.base + rel * QSTEP) * Math.PI / 180, near = Math.max(0, 1 - Math.abs(rel) / 1.6), x = QG.cx + Math.cos(ang) * QG.R, y = QG.cy + Math.sin(ang) * QG.R;
@@ -2234,7 +2244,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         b.style.zIndex = String(Math.round(near * 10));
         b.classList.toggle('front', Math.abs(rel) < .12);
       });
-      var cur = Math.round(qf) % NB;
+      var cur = ((Math.round(qf) % NB) + NB) % NB;
       if(cur !== qcur){ qcur = cur; qtexts.forEach(function(t, i){ t.classList.toggle('on', i === cur); }); qdots.forEach(function(d, i){ d.classList.toggle('on', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); }); }
     };
     requestAnimationFrame(qTick);
