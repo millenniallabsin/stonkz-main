@@ -1091,8 +1091,8 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .pfj .stop.gold-stop .out:before{color:var(--gold-bright)}
 .pfj .stop.gold-stop .j-art{filter:sepia(1) saturate(3) hue-rotate(-10deg) brightness(1.25) drop-shadow(0 0 6px rgba(246,213,126,.5))}
 .journey.green.pfj .rail i{background:linear-gradient(180deg,var(--g-dark),var(--green) 60%,var(--gold-bright))}
-.ph-sec{height:680vh}
-@media (max-width:900px){.ph-sec{height:720vh}}
+.ph-sec{height:525vh}
+@media (max-width:900px){.ph-sec{height:555vh}}
 
 /* ===== v12 · client-review fixes ===== */
 /* stage boxes show they open */
@@ -1626,6 +1626,17 @@ html:not(.js) .pcard{opacity:1;transform:none}
   .personal-finance .hero-v .hx-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,3.4vw,56px)}
   .personal-finance .hero-v h1{font-size:clamp(26px,2.75vw,44px)}
 }
+/* round 20: after the line, the month fades to black and goes; the wheel is its own section that scrolls in */
+.ph-scene{transition:filter .8s var(--ease),opacity .9s var(--ease)}
+.ph-sec.dark .ph-scene{opacity:0}
+.ans-line.gone{opacity:1;transform:none}
+.aw-sec{position:relative;height:340vh;background:#070708}
+.aw-sec .ans{position:sticky;inset:auto;top:0;height:100vh;height:100svh;opacity:1;visibility:visible;overflow:hidden}
+.aw-sec .ans::before,.aw-sec .ans::after{content:"";position:absolute;left:0;right:0;height:clamp(60px,12vh,130px);z-index:12;pointer-events:none}
+.aw-sec .ans::before{top:0;background:linear-gradient(#070708 35%,transparent)}
+.aw-sec .ans::after{bottom:0;background:linear-gradient(transparent,#070708 65%)}
+@media (max-width:900px){.aw-sec{height:360vh}}
+@media (prefers-reduced-motion:reduce){.aw-sec{height:auto}.aw-sec .ans{position:relative}}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1803,7 +1814,13 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     <div class="ans-line">
         <h2 id="h-ans"><span class="silver">Every one of these has an answer.</span> <span class="pay">It's in the course.</span></h2>
     </div>
-    <div class="ans" aria-label="Five questions from the month, and where the course answers them">
+
+  </div>
+</section>
+
+<!-- 2b · THE ANSWERS: five round boards on a turning wheel, its own section -->
+<section class="aw-sec" id="answers">
+  <div class="ans" aria-label="Five questions from the month, and where the course answers them">
       <div class="qwheel" aria-hidden="true">
         <i class="qtrack t1"></i><i class="qtrack t2"></i>
         <div class="qboard" data-q="0"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp0" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp0" textLength="524" lengthAdjust="spacing">MODULE 2 · WHERE DID MY SALARY GO? · MODULE 2 · WHERE DID MY SALARY GO? · </textPath></text></svg><img src="assets/a-envelope.webp" alt="" loading="lazy"><b class="qno">1</b></div></div>
@@ -1823,7 +1840,6 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <div class="qfoot"><div class="qdots"><button type="button" aria-label="Question 1">1</button><button type="button" aria-label="Question 2">2</button><button type="button" aria-label="Question 3">3</button><button type="button" aria-label="Question 4">4</button><button type="button" aria-label="Question 5">5</button></div><a class="btn btn-green" href="#enroll">See the answers <span class="arw">→</span></a></div>
       </div>
     </div>
-  </div>
 </section>
 
 <!-- 3 · THE CHANGE: the same salary, a different year -->
@@ -2130,7 +2146,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   if(ph){
     var sv = function(el, k, v){ var c = el._sv || (el._sv = {}); if(c[k] !== v){ c[k] = v; el.style.setProperty(k, v); } };
     var cam = $('.ph-cam', ph), pwrap = $('.ph-wrap', ph), nts = $$('.nt', ph).sort(function(x, y){ return +x.dataset.i - +y.dataset.i; }), pops = $$('.pop', ph);
-    var bal = $('[data-bal]', ph), dte = $('[data-date]', ph), mbar = $('[data-mbar]', ph), ans = $('.ans', ph);
+    var bal = $('[data-bal]', ph), dte = $('[data-date]', ph), mbar = $('[data-mbar]', ph), ans = $('#answers .ans'), asec = $('#answers');
     var phead = $('.ph-head', ph), hint = $('.ph-hint', ph), pbar = $('.ph-prog b', ph);
     var days = [1, 2, 5, 7, 10, 12, 12, 15, 19, 22, 25];
     /* the phone sits in the space between the heading and the hint, and starts only as close as that space allows */
@@ -2147,7 +2163,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     fit(); addEventListener('resize', fit); addEventListener('load', fit);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var T0 = .36, STEP = .095;   /* answers: one every STEP of scroll, after the messages */
-    var PE = .55, ansUpdate = function(){};   /* the month plays in the first half of the section; the answers wheel turns in the second */
+    var PE = .75, ansUpdate = function(){};   /* the month plays in the first half of the section; the answers wheel turns in the second */
     phUpdate = function(){
       var raw = pgOf(ph), n = 0, spent = 0, mob = innerWidth <= 900;
       if(Math.abs(raw - lastP) < .0015 && raw > 0 && raw < 1) return; lastP = raw;
@@ -2178,12 +2194,11 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     };
 
     /* the answers, in two beats: the line on its own over the blurred month, then it lifts away and the wheel of five turns in */
-    var aline = $('.ans-line', ph), WS = .2;
+    var aline = $('.ans-line', ph);
     ansUpdate = function(raw){
       var a = clamp((raw - PE) / (1 - PE));
       aline.classList.toggle('on', raw > PE + .012);
-      aline.classList.toggle('gone', a >= WS - .04);
-      ans.classList.toggle('on', a >= WS);
+      ph.classList.toggle('dark', a >= .34);
     };
     /* the answers: five round boards on a wheel that keeps turning; the scroll brings each one round to face its words (same build as the main site's questions) */
     var wheel = $('.qwheel', ans), boards = $$('.qboard', ans), qtexts = $$('.qtext', ans), qdots = $$('.qdots button', ans);
@@ -2200,13 +2215,13 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     var QB = [.28, .46, .64, .82], QAT = [.14, .37, .55, .73, .93];
     qdots.forEach(function(d, i){ d.addEventListener('click', function(){
       if(reduce){ qman = i; return; }
-      var r = ph.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (PE + (WS + QAT[i] * (1 - WS)) * (1 - PE)), behavior: 'smooth' });
+      var r = asec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * QAT[i], behavior: 'smooth' });
     }); });
     var qTick = function(now){
       requestAnimationFrame(qTick);
       var dt = Math.min(.05, (now - qlast) / 1000); qlast = now;
-      var r = ph.getBoundingClientRect(); if(r.bottom < -50 || r.top > innerHeight + 50 || !ans.classList.contains('on')) return;
-      var a = clamp((clamp((pgOf(ph) - PE) / (1 - PE)) - WS) / (1 - WS)), target = 0;
+      var r = asec.getBoundingClientRect(); if(r.bottom < -50 || r.top > innerHeight + 50) return;
+      var a = pgOf(asec), target = 0;
       QB.forEach(function(b){ target += sm(b - .07, b + .07, a); });
       if(qman !== null) target = qman;
       qf += (target - qf) * (reduce ? 1 : 1 - Math.exp(-dt * 7)); if(Math.abs(target - qf) < .0005) qf = target;
@@ -2416,7 +2431,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     if(pill && hero && buy){
       var b = buy.getBoundingClientRect();
       var gate = hero; var on = gate.getBoundingClientRect().bottom < 80 && !(b.top < innerHeight * .9 && b.bottom > 0) && modal.hidden;
-      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; }) || (function(){ var g = $('.play .phone'); if(!g) return false; var gr = g.getBoundingClientRect(); return gr.top < innerHeight - 30 && gr.bottom > innerHeight - 130; })()); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+      pill.classList.toggle('on', on); pill.classList.toggle('off', ['#cover', '#month', '#answers', '#noise', '#change'].some(function(sel){ var el = $(sel); if(!el) return false; var cr = el.getBoundingClientRect(); return cr.top < innerHeight * .5 && cr.bottom > innerHeight * .5; }) || (function(){ var g = $('.play .phone'); if(!g) return false; var gr = g.getBoundingClientRect(); return gr.top < innerHeight - 30 && gr.bottom > innerHeight - 130; })()); pill.setAttribute('aria-hidden', on ? 'false' : 'true');
       $$('a,button', pill).forEach(function(el){ el.tabIndex = on ? 0 : -1; });
     }
     lmUpdate(); phUpdate(); treeUpdate(); cvUpdate(); sxUpdate(); chUpdate();
