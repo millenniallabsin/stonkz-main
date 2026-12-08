@@ -205,12 +205,17 @@ ul{list-style:none;margin:0;padding:0}
 .cols{align-self:start!important}
 .cbot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .cbot .cmark{width:clamp(40px,4.6vw,60px)}
-.cardout{padding-bottom:0;width:min(960px,92vw)!important}
+.cardout{padding-bottom:0;width:calc(100vw - 2 * clamp(10px,1.6vw,24px))!important;max-width:none!important}
 .cardw,.cface{aspect-ratio:auto!important}
 .cin{padding-bottom:clamp(24px,3.4%,40px)!important}
 .cols{margin-bottom:clamp(18px,3vw,40px)}
 .cols{gap:20px 22px!important}
 @media (max-width:760px){.cbot .cnum{font-size:15px}}
+/* the card is the footer: it spans the page edge to edge, with a little gutter so its rounded corners still read as a card */
+.atmf .fin:has(> .cardout){max-width:none;padding:0}
+.cin{padding:clamp(22px,2.6vw,40px) clamp(20px,3vw,48px) clamp(20px,2.4vw,34px)!important}
+.cols{grid-template-columns:repeat(4,max-content)!important;justify-content:space-between;gap:20px clamp(24px,4vw,72px)!important}
+@media (max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;justify-content:stretch}}
 </style>
 </head>
 <body>
