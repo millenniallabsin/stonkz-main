@@ -21,7 +21,7 @@
   --head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#070708}
 body{background:var(--night);color:var(--paper);font:400 16px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
@@ -125,7 +125,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{perspective:1800px;perspective-origin:50% 0%;position:relative}
 .lift{perspective:2200px;will-change:transform;transform-origin:50% 100%}
 .cshadow{position:absolute;left:6%;right:6%;bottom:-30px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);opacity:var(--so,1);pointer-events:none;filter:blur(4px)}
-.cardw{--p:1;cursor:pointer}
+.cardw{--p:1;cursor:pointer;-webkit-touch-callout:none}
+.cardw img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .cardw a{cursor:pointer}
 
 .rv{will-change:auto}
@@ -249,7 +250,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             <svg class="gl" data-gl="card" aria-hidden="true"></svg>
             <div class="holo"></div><div class="glare"></div>
             <div class="cin">
-              <div class="crow"><div class="clogo rv" style="--s:.30"><img src="assets/logo.svg" alt="">Stonkzz <span>School</span></div><div class="ctype rv" style="--s:.34">DEBIT</div></div>
+              <div class="crow"><div class="clogo rv" style="--s:.30"><img src="assets/logo.svg" alt="" draggable="false">Stonkzz <span>School</span></div><div class="ctype rv" style="--s:.34">DEBIT</div></div>
               <div class="chiprow">
                 <div class="chipset rv" style="--s:.36" aria-hidden="true"><div class="chip"></div>
                   <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
@@ -257,7 +258,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               </div>
               <div class="cols"><div><h4>Courses</h4><ul><li><a href="../personal-finance/">Personal Finance Mastery</a></li><li><a href="../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></div><div><h4>Stonkzz</h4><ul><li><a href="../paper/">The Stonkzz Daily</a></li><li><a href="#" data-pending="The app">The Stonkzz School app</a></li><li><a href="#" data-pending="The support page">Support</a></li></ul></div><div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li><li><a href="#" data-pending="The LinkedIn page">LinkedIn</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#" data-pending="The Terms of Use page">Terms of Use</a></li><li><a href="#" data-pending="The Privacy Policy page">Privacy Policy</a></li><li><a href="#" data-pending="The refund policy page">Refund Policy</a></li></ul></div></div>
               <div class="cnum rv" style="--s:.80;--d:.06" aria-hidden="true">•••• •••• •••• 2026</div>
-              <div class="cfoot rv" style="--s:.84;--d:.06"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><div class="cvalid"><small>SINCE</small><b>2026</b></div><img class="cmark" src="assets/logo.svg" alt=""></div>
+              <div class="cfoot rv" style="--s:.84;--d:.06"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><div class="cvalid"><small>SINCE</small><b>2026</b></div><img class="cmark" src="assets/logo.svg" alt="" draggable="false"></div>
             </div>
           </div>
           <div class="cface cback" aria-hidden="true">
@@ -412,7 +413,7 @@ function revealer(items){
   /* links drop in quickly, column by column */
   $$(".cols > div",card).forEach((c,ci)=>{c.classList.add("rv");c.style.setProperty("--s",(.62+ci*.035).toFixed(3));c.style.setProperty("--d",".06");});
   const reveal=revealer($$(".rv,.cquote .w",card));
-  let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null;
+  let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null,shownBack=null;
   let p=RM?1:0,pt=p,lastP=-1,done=RM,secTop=0,secH=1;
   const measure=()=>{const r=sec.getBoundingClientRect();secTop=r.top+scrollY;secH=r.height;rect=null;};
   addEventListener("scroll",()=>{rect=null;wake()},{passive:true});addEventListener("resize",()=>{measure();wake()});
@@ -431,6 +432,9 @@ function revealer(items){
     }
     const idle=!thov&&!RM&&p>.98, ix=idle?Math.sin((t-t0)/1700)*1.6:0, iy=idle?Math.cos((t-t0)/2300)*2.4:0;
     x=lerp(x,tx+ix,.1);y=lerp(y,ty+iy,.1);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.09);hov=lerp(hov,thov,.1);
+    /* Safari can still draw a face's inner layers when that face is turned away, which shows the other side through.
+       Hide whichever face is facing away outright. */
+    const showBack=flip>90;if(showBack!==shownBack){shownBack=showBack;front.style.visibility=showBack?"hidden":"";back.style.visibility=showBack?"":"hidden";}
     const s=card.style;s.setProperty("--rx",x.toFixed(2)+"deg");s.setProperty("--ry",y.toFixed(2)+"deg");s.setProperty("--fl",flip.toFixed(2)+"deg");
     s.setProperty("--mx",mx.toFixed(1)+"%");s.setProperty("--my",my.toFixed(1)+"%");s.setProperty("--gx",((mx-50)*.9).toFixed(1)+"%");
     s.setProperty("--ho",(.4+hov*.6).toFixed(2));
