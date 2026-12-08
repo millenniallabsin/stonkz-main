@@ -853,3 +853,13 @@ body.no3d #track,body.no3d #cue{display:none}
 .jmark i{transform:scale(.4)}
 .jmark.on i{transform:scale(.82)}
 @media (max-width:640px){.cfoot{flex-wrap:wrap}}
+/* the pointers are back, as plain words beside each marker (no boxes), fading in as the road reaches them */
+.jmark span{display:block;top:9px;padding:0;border:0!important;background:none;border-radius:0;font:600 13px/1.1 "Hanken Grotesk",sans-serif;letter-spacing:0;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8);opacity:0;transform:translateY(4px);transition:opacity .4s .1s,transform .45s .1s}
+.jmark.hz span{right:14px;color:#FF9A9A}
+.jmark.ck span{left:14px;color:#8CF7AE}
+.jmark.on span{opacity:1;transform:none}
+.jmap.vert .jmark span,.jmark.sm span{display:block;font-size:11.5px;top:7px}
+.jmap.vert .jmark.hz span{right:auto;left:14px}
+.jmap.vert .jmark span{top:-7px}
+.jmap.vert .jmark.hz span{left:16px;right:auto}
+.jmap.vert .jmark.ck span{right:16px;left:auto}
