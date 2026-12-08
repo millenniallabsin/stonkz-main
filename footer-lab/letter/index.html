@@ -187,6 +187,8 @@ ul{list-style:none;margin:0;padding:0}
 .atmf .cols a:focus-visible,.cbgrid a:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:2px}
 .atmf .cols span{color:#aab4a7}
 .cbgrid{color:#e8eee6}.cbgrid a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:4px}
+.pileimg{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none}
+.pileimg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
 </style>
 </head>
 <body>
@@ -245,6 +247,7 @@ ul{list-style:none;margin:0;padding:0}
 
   <div class="mark" id="mark">
     <div class="wm" aria-hidden="true">STONKZZ</div>
+    <picture class="pileimg"><source media="(max-width:760px)" srcset="../assets/pile-phone.webp"><img src="../assets/pile-desk.webp" alt="A pile of Stonkzz coins and ₹100 and ₹500 notes" width="3200" height="740" loading="lazy" decoding="async" draggable="false"></picture>
   </div>
   <div class="fin"><div class="fine"><p>Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes.</p><p class="mono">© 2026 Stonkzz School</p></div></div>
 </footer>
