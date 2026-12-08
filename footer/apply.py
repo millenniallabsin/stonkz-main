@@ -1,0 +1,40 @@
+"""Put the shared Stonkzz footer on the School pages.
+Run from the repo root: python3 footer/apply.py
+It replaces each page's <footer>...</footer> block only, and adds footer/footer.css once."""
+import re,html
+TAP='<svg class="sf-tap" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg>'
+def footer(r,home,pf,sm,disc,bar=False):
+    a=lambda href,t,ext=False:f'<a href="{href}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{t}</a>'
+    return f'''<footer class="sfx{" sf-hasbar" if bar else ""}" aria-label="Site footer">
+  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p></blockquote><figcaption>– Prasanna</figcaption></figure></div>
+  <div class="sf-card">
+    <div class="sf-top"><a class="sf-logo" href="{home}"><img src="{r}footer/logo.svg" alt="" width="22" height="28">Stonkzz <span>School</span></a>{TAP}</div>
+    <div class="sf-chip" aria-hidden="true"></div>
+    <div class="sf-cols">
+      <nav aria-label="Courses"><h2>Courses</h2><ul><li>{pf}</li><li>{sm}</li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
+      <nav aria-label="Stonkzz"><h2>Stonkzz</h2><ul><li>{a(r+"paper/","The Stonkzz Daily")}</li><li>{a("mailto:thestonkzz@gmail.com","thestonkzz@gmail.com")}</li><li>{a("tel:+919025569271","+91 90255 69271")}</li><li><span>Chennai, India</span></li></ul></nav>
+      <nav aria-label="Follow"><h2>Follow</h2><ul><li>{a("https://www.youtube.com/@stonkzz-bg","YouTube",1)}</li><li>{a("https://www.instagram.com/stonkzz._/","Instagram",1)}</li><li>{a("https://x.com/stonkz_daily","X",1)}</li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul><li>{a(r+"paper/terms-conditions/","Terms &amp; Conditions")}</li><li>{a(r+"paper/privacy-policy/","Privacy Policy")}</li><li>{a(r+"paper/refund-policy/","Refund Policy")}</li><li>{a(r+"paper/disclaimer/","Disclaimer")}</li></ul></nav>
+    </div>
+    <div class="sf-bot"><span class="sf-num" aria-hidden="true">•••• •••• •••• 2026</span><img src="{r}footer/logo.svg" alt="" width="44" height="56"></div>
+  </div>
+  <div class="sf-mark" aria-hidden="true"><div class="sf-wm">STONKZZ</div><picture class="sf-pile"><source media="(max-width:760px)" srcset="{r}footer/pile-phone.webp"><img src="{r}footer/pile-desk.webp" alt="" width="3200" height="740" loading="lazy" decoding="async"></picture></div>
+  <div class="sf-fine"><p>{disc}</p><p class="sf-c">© 2026 Stonkzz School</p></div>
+</footer>'''
+def disc_of(s):
+    m=re.search(r'<p class="disc">(.*?)©',s,re.S)
+    if m: return m.group(1).strip()
+    return "Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes."
+pages={
+ 'index.html':dict(r='',home='#',pf='<a href="#" data-pending="The Personal Finance course page">Personal Finance Mastery</a>',sm='<a href="#" data-pending="The Stock Market course page">A to Z of the Stock Market</a>'),
+ 'personal-finance/index.html':dict(r='../',home='../',pf='<a href="#top">Personal Finance Mastery</a>',sm='<a href="../stock-market/">A to Z of the Stock Market</a>',bar=True),
+ 'stock-market/index.html':dict(r='../',home='../',pf='<a href="../personal-finance/">Personal Finance Mastery</a>',sm='<a href="#top">A to Z of the Stock Market</a>',bar=True),
+}
+for f,c in pages.items():
+    s=open(f).read()
+    i=s.index('<footer');j=s.index('</footer>',i)+len('</footer>')
+    disc=disc_of(s[i:j])
+    s=s[:i]+footer(c['r'],c['home'],c['pf'],c['sm'],disc,c.get('bar',False))+s[j:]
+    link=f'<link rel="stylesheet" href="{c["r"]}footer/footer.css">'
+    if 'footer/footer.css' not in s: s=s.replace('</head>',link+'\n</head>',1)
+    open(f,'w').write(s);print(f,'ok',disc[:60])
