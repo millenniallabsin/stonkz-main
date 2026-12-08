@@ -1656,6 +1656,15 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .personal-finance .faq summary,.personal-finance .stg summary{font-size:clamp(16px,1.2vw,17px)!important}
 @media (max-width:760px){.personal-finance .hero-v h1 span{white-space:normal}}
 @media (max-width:760px){.personal-finance #syllabus .c-head h2{letter-spacing:-.045em}}
+/* round 23: no seams, no dead gap, an everyday comparison */
+.hx-bg{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.personal-finance .hero:after{display:none}
+.aw-sec{background:none}
+.aw-sec{margin-top:-36vh;margin-top:-36svh}
+@media (max-width:900px){.aw-sec{margin-top:-30svh}}
+.dbar em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.dbar.tea i{background:linear-gradient(90deg,#8C8C85,#CFCFC7);box-shadow:none}
+.dbar.tea b{color:var(--paper)}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -2012,10 +2021,10 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       </div>
     </div>
     <div class="dcmp" data-r>
-      <p class="dcmp-h">Put it next to the month you just saw.</p>
-      <div class="dbar red" style="--w:100%"><span>Interest from paying only the minimum due for a year</span><b>₹5,900</b><i></i></div>
-      <div class="dbar" style="--w:50.8%"><span>Personal Finance Mastery, once, for life</span><b>₹2,999</b><i></i></div>
-      <p class="fine">The card bill example from the story above: about 3% interest a month, 5% minimum due. Your own numbers will differ.</p>
+      <p class="dcmp-h">Costs less than a year of your evening tea.</p>
+      <div class="dbar tea" style="--w:100%"><span>One ₹15 tea a day <em>₹15 × 365 days, about ₹450 a month</em></span><b>₹5,475</b><i></i></div>
+      <div class="dbar" style="--w:54.8%"><span>Personal Finance Mastery <em>once, and it's yours for life</em></span><b>₹2,999</b><i></i></div>
+      <p class="fine">Keep the tea. The course is about where the rest of the salary goes.</p>
     </div>
   </div>
 </section>
