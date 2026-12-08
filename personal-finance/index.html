@@ -1643,6 +1643,19 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .aw-sec .ans::before,.aw-sec .ans::after{content:none}
 @media (min-width:901px){.aw-sec .ans{min-height:min(100svh,860px);padding-top:40px;padding-bottom:40px}}
 @media (max-width:900px){.aw-sec{height:auto}.aw-sec .ans{min-height:0;padding-top:56px;padding-bottom:40px}.aw-sec .qwheel{height:clamp(240px,66vw,330px)}}
+/* ===== round 22: one type scale for the whole page =====
+   H1/H2 30px on phones up to 50px on desktop; card titles 19 to 24; questions 22 to 32; lead 17 to 19; body 15 to 16; small 13 to 14 */
+.personal-finance{--t-h2:clamp(30px,3.4vw,50px);--t-h1:clamp(30px,3.1vw,46px);--t-h3:clamp(19px,1.7vw,24px);--t-q:clamp(22px,2.2vw,32px);--t-lead:clamp(17px,1.3vw,19px);--t-body:clamp(15px,1.1vw,16px)}
+.personal-finance .hero-v h1{font-size:var(--t-h1)!important}
+.personal-finance #month .ph-head h2,.personal-finance .ans-line h2,.personal-finance #change .c-head h2,.personal-finance #syllabus .c-head h2,.personal-finance .fit-h,.personal-finance #play h2,.personal-finance #mentor .mh,.personal-finance .tst-h,.personal-finance #enroll .c-head h2,.personal-finance #faq h2{font-size:var(--t-h2)!important}
+.personal-finance .c-head .hand,.personal-finance #mentor .mh .hand{font-size:calc(var(--t-h2) * 1.05)!important}
+.personal-finance .lead{font-size:var(--t-lead)!important}
+.personal-finance .stop h3,.personal-finance .fit h3,.personal-finance .dside h3,.personal-finance .dcmp-h{font-size:var(--t-h3)!important}
+.personal-finance #answers .qtext h3{font-size:var(--t-q)!important}
+.personal-finance #answers .qtext p,.personal-finance .stop p:not(.out),.personal-finance .fit li,.personal-finance .stg .sb p:not(.out),.personal-finance .incl li,.personal-finance .play-points li,.personal-finance .faq .a,.personal-finance .dday,.personal-finance .mentor .role{font-size:var(--t-body)!important}
+.personal-finance .faq summary,.personal-finance .stg summary{font-size:clamp(16px,1.2vw,17px)!important}
+@media (max-width:760px){.personal-finance .hero-v h1 span{white-space:normal}}
+@media (max-width:760px){.personal-finance #syllabus .c-head h2{letter-spacing:-.045em}}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
