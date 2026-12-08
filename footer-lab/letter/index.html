@@ -189,6 +189,28 @@ ul{list-style:none;margin:0;padding:0}
 .cbgrid{color:#e8eee6}.cbgrid a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:4px}
 .pileimg{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none}
 .pileimg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+
+/* ---------- the note: the main site's receipt slip ---------- */
+.notesec{display:grid;place-items:center;padding:clamp(56px,8vw,110px) var(--px) clamp(44px,6vw,80px)}
+.slip{position:relative;width:min(440px,100%);margin:0;padding:26px 28px 30px;background:linear-gradient(180deg,#F7F7F2,#ECECE4);color:#1b1b18;border-radius:3px 3px 0 0;
+  box-shadow:0 30px 60px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.6) inset;transform:rotate(-3deg)}
+.slip:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 8px 8px,transparent 5.5px,#ECECE4 6px) -8px 0/16px 8px repeat-x}
+.slip blockquote{margin:0}
+.slip p{font:700 clamp(1.3rem,2vw,1.6rem)/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;color:#151512}
+.slip figcaption{margin-top:16px;padding-top:12px;border-top:1px dashed #b9b9b0;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#55554e;text-align:right}
+/* ---------- the card, laid out like a real card ---------- */
+.cardw{cursor:default!important}
+.cin{grid-template-rows:auto auto 1fr auto!important;gap:clamp(14px,2vw,26px)!important}
+.crow .ctless{width:clamp(24px,2.6vw,32px);opacity:.8}
+.cols{align-self:start!important}
+.cbot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.cbot .cmark{width:clamp(40px,4.6vw,60px)}
+.cardout{padding-bottom:0;width:min(960px,92vw)!important}
+.cardw,.cface{aspect-ratio:auto!important}
+.cin{padding-bottom:clamp(24px,3.4%,40px)!important}
+.cols{margin-bottom:clamp(18px,3vw,40px)}
+.cols{gap:20px 22px!important}
+@media (max-width:760px){.cbot .cnum{font-size:15px}}
 </style>
 </head>
 <body>
@@ -196,17 +218,11 @@ ul{list-style:none;margin:0;padding:0}
 <div class="filler"><div>rest of the page · scroll on</div></div>
 
 <footer class="atmf" id="atmf" aria-label="Site footer">
-  <section class="padsec" id="padsec" aria-label="A note from Prasanna">
-    <div class="padstick">
-      <div class="pad" id="pad">
-        <div class="under" id="under" aria-hidden="true"></div>
-        <div class="sheet" id="sheet">
-          <div class="gum" aria-hidden="true"></div><div class="perf" aria-hidden="true"></div>
-          <div class="rules" aria-hidden="true"></div><div class="margin" aria-hidden="true"></div>
-          <blockquote class="writing" id="writing"><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p><span class="psig">– Prasanna</span></blockquote>
-        </div>
-      </div>
-    </div>
+  <section class="notesec" aria-label="A note from Prasanna">
+    <figure class="slip">
+      <blockquote><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p></blockquote>
+      <figcaption>– Prasanna</figcaption>
+    </figure>
   </section>
   <div class="fin">
     <div class="cardout" id="cardout">
@@ -217,30 +233,14 @@ ul{list-style:none;margin:0;padding:0}
             <svg class="gl" data-gl="card" aria-hidden="true"></svg>
             <div class="holo"></div><div class="glare"></div>
             <div class="cin">
-              <div class="crow"><div class="clogo rv" style="--s:.55"><img src="../assets/logo.svg" alt="" draggable="false">Stonkzz <span>School</span></div><div class="ctype rv" style="--s:.58">DEBIT</div></div>
-              <div class="chiprow"><div class="chipset rv" style="--s:.6" aria-hidden="true"><div class="chip"></div>
-                <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div></div>
-              <div class="cols"><div><h4>Courses</h4><ul><li><a href="../../personal-finance/">Personal Finance Mastery</a></li><li><a href="../../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></div><div><h4>Stonkzz</h4><ul><li><a href="../../paper/">The Stonkzz Daily</a></li><li><a href="#" data-pending="The app">The Stonkzz School app</a></li><li><a href="#" data-pending="The support page">Support</a></li></ul></div><div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li><li><a href="#" data-pending="The LinkedIn page">LinkedIn</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#" data-pending="The Terms of Use page">Terms of Use</a></li><li><a href="#" data-pending="The Privacy Policy page">Privacy Policy</a></li><li><a href="#" data-pending="The refund policy page">Refund Policy</a></li></ul></div></div>
-              <div class="cnum rv" style="--s:.86;--d:.06" aria-hidden="true">•••• •••• •••• 2026</div>
-              <div class="cfoot rv" style="--s:.9;--d:.06"><img class="cmark" src="../assets/logo.svg" alt="" draggable="false"></div>
-            </div>
-          </div>
-          <div class="cface cback" aria-hidden="true">
-            <svg class="gl" data-gl="cardb"></svg>
-            <div class="stripe"></div>
-            <div class="cbin">
-              <div class="sigrow"><div class="sig" aria-hidden="true"></div><div class="cvv" aria-hidden="true">•••</div></div>
-              <div class="cbgrid">
-                <div><a href="mailto:thestonkzz@gmail.com" tabindex="-1">thestonkzz@gmail.com</a><br><a href="tel:+919025569271" tabindex="-1">+91 90255 69271</a><br>Chennai, India</div>
-                <div class="holost"><img src="../assets/logo.svg" alt=""></div>
-              </div>
+              <div class="crow"><div class="clogo rv" style="--s:.55"><img src="../assets/logo.svg" alt="" draggable="false">Stonkzz <span>School</span></div><svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
+              <div class="chiprow"><div class="chipset rv" style="--s:.6" aria-hidden="true"><div class="chip"></div></div></div>
+              <div class="cols"><div><h4>Courses</h4><ul><li><a href="../../personal-finance/">Personal Finance Mastery</a></li><li><a href="../../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></div><div><h4>Stonkzz</h4><ul><li><a href="../../paper/">The Stonkzz Daily</a></li><li><a href="#" data-pending="The app">The Stonkzz School app</a></li><li><a href="#" data-pending="The support page">Support</a></li><li><a href="mailto:thestonkzz@gmail.com">thestonkzz@gmail.com</a></li><li><a href="tel:+919025569271">+91 90255 69271</a></li></ul></div><div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li><li><a href="#" data-pending="The LinkedIn page">LinkedIn</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#" data-pending="The Terms of Use page">Terms of Use</a></li><li><a href="#" data-pending="The Privacy Policy page">Privacy Policy</a></li><li><a href="#" data-pending="The refund policy page">Refund Policy</a></li></ul></div></div>
+              <div class="cbot"><div class="cnum" aria-hidden="true">•••• •••• •••• 2026</div><img class="cmark" src="../assets/logo.svg" alt="" draggable="false"></div>
             </div>
           </div>
         </div>
         </div>
-      </div>
-      <div class="under">
-        <button class="flipbtn" id="flipbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Turn the card over</button>
       </div>
     </div>
   </div>
@@ -270,7 +270,7 @@ function guilloche(svg,{w,h,color,lines,amp,freq,sw,op}){
   svg.innerHTML=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" opacity="${op}" vector-effect="non-scaling-stroke"/>`;
 }
 guilloche($('[data-gl="card"]'),{w:860,h:540,color:"#25E065",lines:26,amp:46,freq:3,sw:.6,op:.35});
-guilloche($('[data-gl="cardb"]'),{w:860,h:540,color:"#25E065",lines:14,amp:30,freq:2,sw:.5,op:.25});
+
 
 function revealer(items){
   const list=items.map(el=>({el,s:+el.style.getPropertyValue("--s")||0,d:+el.style.getPropertyValue("--d")||.07,lo:+(el.dataset.lo||0),dy:+(el.dataset.dy||16),k:-1}));
@@ -278,53 +278,6 @@ function revealer(items){
     it.el.style.opacity=(it.lo+(1-it.lo)*k).toFixed(3);it.el.style.transform=it.dy&&k<1?`translate3d(0,${((1-k)*it.dy).toFixed(2)}px,0)`:"";}};
 }
 
-/* ---------- the card: lays down as you scroll, then fills in; tap to turn it over ---------- */
-{
-  const out=$("#cardout"),stage=$("#cardStage"),card=$("#card"),lift=$("#lift"),btn=$("#flipbtn"),back=$(".cback",card),front=$(".cfront",card);
-  $$(".cols > div",card).forEach((c,ci)=>{c.classList.add("rv");c.style.setProperty("--s",(.7+ci*.035).toFixed(3));c.style.setProperty("--d",".06");});
-  const reveal=revealer($$(".rv",card));
-  let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null,shownBack=null,vis=false;
-  /* the card simply sits in place: no entrance, no drift */
-  let p=1,pt=1,lastP=-1,done=true,top=0,ch=1;
-  const measure=()=>{const r=out.getBoundingClientRect();top=r.top+scrollY;ch=stage.offsetHeight||1;rect=null;};
-  addEventListener("scroll",()=>{rect=null;wake()},{passive:true});addEventListener("resize",()=>{measure();wake()});
-  const ease=t=>t<=0?0:t>=1?1:.5-Math.cos(Math.PI*t)/2;
-  const last={},put=(k,v)=>{if(last[k]!==v){last[k]=v;card.style.setProperty(k,v);}};let isOut=null;
-  const loop=t=>{
-    raf=0;if(!vis&&p===pt)return;
-    /* 0 when the card top is near the bottom of the screen, 1 after scrolling about one card height further */
-    if(!done){pt=Math.max(0,Math.min(1,(innerHeight*.92-(top-scrollY))/(ch*1.15)));if(pt>=.995)done=true;}else pt=1;
-    p=lerp(p,pt,.08);if(Math.abs(p-pt)<.0005)p=pt;
-    if(Math.abs(p-lastP)>.0003){lastP=p;
-      /* the card tips down into place over the first half, slow and heavy, then its details come up */
-      const e=ease(Math.min(1,p/.55));
-      lift.style.transform=`translate3d(0,${((1-e)*90).toFixed(1)}px,0) rotateX(${((1-e)*38).toFixed(2)}deg)`;lift.style.opacity=(.15+.85*e).toFixed(3);
-      
-      reveal(p);
-    }
-    const idle=false,ix=idle?Math.sin((t-t0)/1700)*1.4:0,iy=idle?Math.cos((t-t0)/2300)*2.2:0;
-    x=lerp(x,tx+ix,.1);y=lerp(y,ty+iy,.1);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.09);hov=lerp(hov,thov,.1);
-    const showBack=flip>90;if(showBack!==shownBack){shownBack=showBack;front.style.visibility=showBack?"hidden":"";back.style.visibility=showBack?"":"hidden";}
-    /* only touch the card's style when a value really changed: each write restyles the whole card */
-    put("--rx",x.toFixed(2)+"deg");put("--ry",y.toFixed(2)+"deg");put("--fl",flip.toFixed(2)+"deg");
-    put("--mx",mx.toFixed(1)+"%");put("--my",my.toFixed(1)+"%");put("--gx",((mx-50)*.9).toFixed(1)+"%");put("--ho",(.4+hov*.6).toFixed(2));
-    raf=requestAnimationFrame(loop);
-  };
-  function wake(){if(!raf)raf=requestAnimationFrame(loop)}
-  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)wake();}),{rootMargin:"200px"}).observe(out);
-  stage.addEventListener("pointermove",e=>{return;const r=rect||(rect=stage.getBoundingClientRect());
-    const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;thov=1;tx=(.5-py)*5;ty=(px-.5)*6;tmx=px*100;tmy=py*100;wake();});
-  stage.addEventListener("pointerleave",()=>{thov=0;tx=ty=0;tmx=50;tmy=30;wake();});
-  const turn=()=>{tflip=tflip?0:180;const b=!!tflip;btn.setAttribute("aria-pressed",b);back.setAttribute("aria-hidden",!b);front.setAttribute("aria-hidden",b);
-    $$("a",back).forEach(a=>a.tabIndex=b?0:-1);$$("a",front).forEach(a=>a.tabIndex=b?-1:0);wake();};
-  btn.addEventListener("click",turn);
-  let down=null;
-  card.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});
-  card.addEventListener("pointerup",e=>{if(!down||e.target.closest("a"))return;const tap=Math.hypot(e.clientX-down.x,e.clientY-down.y)<10&&performance.now()-down.t<500;down=null;if(tap&&p>.9)turn();});
-  card.addEventListener("focusin",()=>{done=true;wake()});
-  measure();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{measure();wake()});new ResizeObserver(()=>{measure();wake()}).observe(document.body);
-  wake();
-}
 })();
 </script>
 </body>
