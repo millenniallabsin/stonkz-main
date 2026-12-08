@@ -170,6 +170,23 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:760px){.chiprow{grid-template-columns:1fr}.cquote{justify-self:start}}
 .ctag{font:600 clamp(16px,1.7vw,22px)/1.2 var(--head);color:#eef3ea;justify-self:end}.ctag span{color:var(--g)}
 
+
+/* ---------- plain note and a practical card: static, high contrast, clearly clickable ---------- */
+.padsec{height:auto}
+.padstick{position:relative;height:auto;padding:clamp(50px,8vw,110px) 0 clamp(40px,6vw,80px);overflow:visible}
+.pad{--lh:clamp(34px,4.2vw,52px);--fs:clamp(26px,3.2vw,40px);width:min(640px,88vw)}
+.pad .under{transform:rotate(1.6deg)}
+.pad{transform:rotate(-1.2deg)}
+.w{opacity:.92}
+.cface svg.gl{opacity:.22}
+.holo,.glare{display:none}
+.atmf .cols h4{color:#c9d3c6;font-size:12px}
+.atmf .cols li{font-size:clamp(15px,1.2vw,17px)}
+.atmf .cols a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:4px;text-shadow:none}
+.atmf .cols a:hover{color:var(--g1);text-decoration-color:var(--g1)}
+.atmf .cols a:focus-visible,.cbgrid a:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:2px}
+.atmf .cols span{color:#aab4a7}
+.cbgrid{color:#e8eee6}.cbgrid a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -187,7 +204,6 @@ ul{list-style:none;margin:0;padding:0}
           <blockquote class="writing" id="writing"><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p><span class="psig">– Prasanna</span></blockquote>
         </div>
       </div>
-      <div class="phint" id="phint" aria-hidden="true">Scroll</div>
     </div>
   </section>
   <div class="fin">
@@ -259,44 +275,14 @@ function revealer(items){
     it.el.style.opacity=(it.lo+(1-it.lo)*k).toFixed(3);it.el.style.transform=it.dy&&k<1?`translate3d(0,${((1-k)*it.dy).toFixed(2)}px,0)`:"";}};
 }
 
-/* ---------- the letter pad: the words ink in as you scroll, then the sheet is torn off and lifts away ---------- */
-{
-  const sec=$("#padsec"),pad=$("#pad"),sheet=$("#sheet"),under=$("#under"),hint=$("#phint");
-  const words=[];
-  const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}const s=document.createElement("span");s.className="w";s.textContent=t;f.appendChild(s);words.push(s);});n.replaceWith(f);}else [...n.childNodes].forEach(wrap);};
-  [...$("#writing").childNodes].forEach(wrap);
-  const cl=v=>v<0?0:v>1?1:v,ease=t=>t<=0?0:t>=1?1:.5-Math.cos(Math.PI*t)/2,out3=t=>1-Math.pow(1-t,3);
-  let top=0,span=1,ph=1,p=0,pt=p,raf=0,lastP=-1,lit=-1;
-  const measure=()=>{top=sec.offsetTop;let n=sec.offsetParent;while(n){top+=n.offsetTop;n=n.offsetParent;}span=Math.max(1,sec.offsetHeight-innerHeight);ph=pad.offsetHeight;lastP=-1;};
-  const put=(el,k,v)=>{if(el["_"+k]!==v){el["_"+k]=v;el.style[k]=v;}};
-  const draw=()=>{
-    /* .00-.14 the pad comes up; .10-.66 the words ink in, one by one; .76-1 the top sheet is torn off and lifts away */
-    const a=out3(cl(p/.14)),w=RM?1:cl((p-.1)/.56),t=ease(cl((p-.76)/.24));
-    put(pad,"opacity",a.toFixed(3));
-    put(pad,"transform",`translate3d(0,${((1-a)*70).toFixed(1)}px,0) rotate(${(-1.2+(1-a)*-2).toFixed(2)}deg)`);
-    put(sheet,"transform",t?`translate3d(${(t*ph*.08).toFixed(1)}px,${(-t*ph*1.5).toFixed(1)}px,0) rotate(${(t*7).toFixed(2)}deg)`:"");
-    put(sheet,"opacity",(1-t*.9).toFixed(3));
-    /* the rest of the pad drops back and fades once its top sheet is gone */
-    put(under,"opacity",(1-t).toFixed(3));put(under,"transform",`translate3d(0,${(t*50).toFixed(1)}px,0) rotate(1.6deg)`);
-    put(hint,"opacity",(1-cl(p/.08)).toFixed(3));
-    const n=Math.round(w*words.length);
-    if(n!==lit){for(let i=0;i<words.length;i++)words[i].classList.toggle("on",i<n);lit=n;}
-  };
-  const loop=()=>{raf=0;pt=cl((scrollY-top)/span);p=RM?pt:lerp(p,pt,.12);if(Math.abs(p-pt)<.0004)p=pt;
-    if(Math.abs(p-lastP)>.0002){lastP=p;draw();}if(p!==pt)raf=requestAnimationFrame(loop);};
-  const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-  addEventListener("scroll",wake,{passive:true});addEventListener("resize",()=>{measure();wake()});
-  measure();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{measure();wake()});new ResizeObserver(()=>{measure();wake()}).observe(document.body);
-  draw();wake();
-}
-
 /* ---------- the card: lays down as you scroll, then fills in; tap to turn it over ---------- */
 {
   const out=$("#cardout"),stage=$("#cardStage"),card=$("#card"),lift=$("#lift"),btn=$("#flipbtn"),back=$(".cback",card),front=$(".cfront",card);
   $$(".cols > div",card).forEach((c,ci)=>{c.classList.add("rv");c.style.setProperty("--s",(.7+ci*.035).toFixed(3));c.style.setProperty("--d",".06");});
   const reveal=revealer($$(".rv",card));
   let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null,shownBack=null,vis=false;
-  let p=RM?1:0,pt=p,lastP=-1,done=RM,top=0,ch=1;
+  /* the card simply sits in place: no entrance, no drift */
+  let p=1,pt=1,lastP=-1,done=true,top=0,ch=1;
   const measure=()=>{const r=out.getBoundingClientRect();top=r.top+scrollY;ch=stage.offsetHeight||1;rect=null;};
   addEventListener("scroll",()=>{rect=null;wake()},{passive:true});addEventListener("resize",()=>{measure();wake()});
   const ease=t=>t<=0?0:t>=1?1:.5-Math.cos(Math.PI*t)/2;
@@ -313,7 +299,7 @@ function revealer(items){
       
       reveal(p);
     }
-    const idle=!thov&&!RM&&p>.98,ix=idle?Math.sin((t-t0)/1700)*1.4:0,iy=idle?Math.cos((t-t0)/2300)*2.2:0;
+    const idle=false,ix=idle?Math.sin((t-t0)/1700)*1.4:0,iy=idle?Math.cos((t-t0)/2300)*2.2:0;
     x=lerp(x,tx+ix,.1);y=lerp(y,ty+iy,.1);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.09);hov=lerp(hov,thov,.1);
     const showBack=flip>90;if(showBack!==shownBack){shownBack=showBack;front.style.visibility=showBack?"hidden":"";back.style.visibility=showBack?"":"hidden";}
     /* only touch the card's style when a value really changed: each write restyles the whole card */
@@ -323,7 +309,7 @@ function revealer(items){
   };
   function wake(){if(!raf)raf=requestAnimationFrame(loop)}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)wake();}),{rootMargin:"200px"}).observe(out);
-  stage.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||p<.98)return;const r=rect||(rect=stage.getBoundingClientRect());
+  stage.addEventListener("pointermove",e=>{return;const r=rect||(rect=stage.getBoundingClientRect());
     const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;thov=1;tx=(.5-py)*5;ty=(px-.5)*6;tmx=px*100;tmy=py*100;wake();});
   stage.addEventListener("pointerleave",()=>{thov=0;tx=ty=0;tmx=50;tmy=30;wake();});
   const turn=()=>{tflip=tflip?0:180;const b=!!tflip;btn.setAttribute("aria-pressed",b);back.setAttribute("aria-hidden",!b);front.setAttribute("aria-hidden",b);
