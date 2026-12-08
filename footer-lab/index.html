@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tag{max-width:1240px;margin:0 auto 14px;padding:0 var(--px);display:flex;align-items:baseline;gap:14px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tag b{color:var(--paper);font:700 20px/1 var(--head);letter-spacing:-.01em;text-transform:none}
 .ghost{max-width:1240px;margin:0 auto;padding:0 var(--px) 0}
+.ghost.tall div{height:75vh;align-items:end;padding-bottom:30px}
 .ghost div{height:90px;border:1px dashed var(--line);border-bottom:0;border-radius:4px 4px 0 0;display:grid;place-items:center;color:var(--muted2);font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 
 /* shared footer bits */
@@ -85,6 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .f1 .cols li{font-size:clamp(14px,1.15vw,16px)}
 .f1 .cols a{color:#e4ebe1;text-shadow:0 1px 0 rgba(0,0,0,.7)}
 .f1 .cols a:hover{color:var(--g)}
+.f1 .cols span{color:var(--muted)}
 .cnum{font:500 clamp(18px,2.9vw,38px)/1 var(--mono);letter-spacing:.16em;color:#dfe6dc;text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.8);white-space:nowrap}
 .cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
 .cname small,.cvalid small{display:block;font:500 clamp(8px,.8vw,10px)/1 var(--mono);letter-spacing:.16em;color:var(--muted);margin-bottom:7px}
@@ -102,7 +104,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cbgrid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;font:500 clamp(11px,1vw,13px)/1.8 var(--mono);letter-spacing:.05em;color:var(--muted)}
 .cbgrid a{color:#e4ebe1}.cbgrid a:hover{color:var(--g)}
 .cbgrid p.small{font:400 clamp(11px,.95vw,12.5px)/1.6 var(--body);letter-spacing:0;max-width:52ch}
-.holost{width:clamp(56px,6.4vw,84px);aspect-ratio:1.4;border-radius:6px;background:conic-gradient(from var(--ha,0deg),#43F27C,#F6D57E,#9b8cff,#43F27C,#F6D57E,#43F27C);display:grid;place-items:center;opacity:.9}
+.holost{position:relative;overflow:hidden;width:clamp(56px,6.4vw,84px);aspect-ratio:1.4;border-radius:6px;display:grid;place-items:center;opacity:.9}
+.holost:before{content:"";position:absolute;inset:-60%;background:conic-gradient(#43F27C,#F6D57E,#9b8cff,#43F27C,#F6D57E,#43F27C);animation:spin 7s linear infinite}
+.holost img{position:relative}
 .holost img{width:42%;filter:grayscale(1) brightness(1.6);opacity:.7}
 .f1 .under{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
 .f1 .fine{margin-top:26px;color:var(--muted)}
@@ -117,6 +121,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .sigrow{align-items:stretch}.cvv{height:auto}
   .cback .stripe{top:8%;height:12%}
 }
+/* card, round 3: the card is put down on the table as you scroll, then fills in */
+.stage{perspective:1800px;perspective-origin:50% 0%;position:relative}
+.lift{perspective:2200px;will-change:transform;transform-origin:50% 100%}
+.cshadow{position:absolute;left:6%;right:6%;bottom:-30px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);opacity:var(--so,1);pointer-events:none;filter:blur(4px)}
+.cardw{--p:1;cursor:pointer}
+.cardw a{cursor:pointer}
+
+.rv{will-change:auto}
+.chiprow{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:clamp(18px,4vw,60px)}
+.chipset{display:flex;align-items:center;gap:clamp(14px,2vw,26px);padding-top:6px}
+.cquote{justify-self:end;max-width:30ch;text-align:left}
+.cquote q{display:block;quotes:none;font:600 clamp(17px,1.9vw,26px)/1.22 var(--head);letter-spacing:-.01em;color:#eef3ea}
+.cquote q .w{display:inline-block}
+.cquote q .gr{color:var(--g)}
+.cquote cite{display:block;margin-top:12px;font:500 clamp(10px,.9vw,12px)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.tapnote{position:absolute;right:clamp(22px,5%,64px);top:clamp(24px,4.2%,54px);font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+@media (max-width:760px){.chiprow{grid-template-columns:1fr}.cquote{justify-self:start}}
 /* ============ 2. BANKNOTE ============ */
 .f2{background:var(--night);padding:70px 0 40px}
 .f2:before{content:"";position:absolute;left:50%;top:44%;width:min(1100px,120vw);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(37,224,101,.20),transparent);pointer-events:none}
@@ -175,26 +196,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (max-width:560px){.thread{display:none}.wmw{width:84px;height:110px;right:20px;top:26px}.bank{font-size:40px}.ntop{flex-direction:column;gap:12px}}
 
-/* ============ 3. PIGGY BANK ============ */
-.f3{background:radial-gradient(90% 70% at 50% 30%,rgba(226,178,62,.08),transparent 60%),var(--night);border-top:1px solid var(--line);padding:56px 0 40px}
-.game{position:relative;height:clamp(320px,34vw,420px);border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:pan-y;cursor:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 40%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.025) 79px 80px)}
-.game canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ghud{position:absolute;left:20px;top:16px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.ghud b{display:block;font:700 clamp(34px,4vw,50px)/1 var(--head);letter-spacing:-.02em;color:var(--gold1);font-variant-numeric:tabular-nums}
-.ghud span{display:block;margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.ghud .best{text-align:right}.ghud .best b{font-size:clamp(18px,2vw,24px);color:var(--paper)}
-.gstart{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
-.gstart p{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);padding:12px 16px;border:1px solid rgba(246,213,126,.4);background:rgba(7,7,8,.6);border-radius:2px}
-.game.live .gstart{opacity:0}
-.f3 .below{display:grid;grid-template-columns:1fr 2fr;gap:30px 60px;margin-top:44px;align-items:start}
-.f3 .lead{font:700 clamp(24px,2.6vw,32px)/1.1 var(--head);letter-spacing:-.02em}
-.f3 .lead span{color:var(--gold1);display:block}
-.f3 .cols h4{color:var(--muted)}
-.f3 .cols a:hover{color:var(--gold1)}
-.f3 .fine{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
-@media (max-width:860px){.f3 .below{grid-template-columns:1fr}}
-@media (hover:none){.game{cursor:auto}}
+/* ============ 4. TIME (my take) ============ */
+.f5{background:var(--night);border-top:1px solid var(--line);padding:clamp(64px,9vw,120px) 0 36px}
+.tq{font:700 clamp(30px,5.2vw,72px)/1.04 var(--head);letter-spacing:-.03em;max-width:17ch}
+.tq .w{display:inline}
+.tq .gr{color:var(--g)}
+.tcite{margin-top:22px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tchart{position:relative;margin-top:clamp(36px,5vw,64px);touch-action:pan-y;cursor:crosshair}
+.tchart canvas{display:block;width:100%;height:clamp(200px,24vw,300px)}
+.tlab{position:absolute;left:0;top:0;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.tnote{margin-top:10px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted2)}
+.f5 .cols{margin-top:clamp(44px,6vw,72px);padding-top:30px;border-top:1px solid var(--line)}
+.f5 .cols h4{color:var(--muted)}
+.f5 .cols a:hover{color:var(--g)}
+.f5 .fine{margin-top:44px;color:var(--muted)}
 /* ============ 4. CANDLES ============ */
 .f4{background:var(--night);border-top:1px solid var(--line);padding:60px 0 34px}
 .f4 .top{display:grid;grid-template-columns:1fr 2fr;gap:30px 60px;align-items:start}
@@ -217,34 +232,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="lab">
   <h1>Footer lab. <span>Four ways to sign off.</span></h1>
   <p>One footer for the School site, the two course pages and Stonkzz Daily. Same links in all four, only the idea changes. Try each one with a mouse and on your phone.</p>
-  <nav class="jump"><a href="#o1">1 Card</a><a href="#o2">2 Banknote</a><a href="#o3">3 Piggy bank</a><a href="#o4">4 Candles</a></nav>
+  <nav class="jump"><a href="#o1">1 Card</a><a href="#o2">2 Banknote</a><a href="#o4">3 Candles</a><a href="#o5">4 Time</a></nav>
 </div>
 
 <!-- ============ 1 CARD ============ -->
 <section class="opt" id="o1">
-  <div class="tag"><b>1. Card</b> The footer is the card. Tilt it, turn it over.</div>
-  <div class="ghost"><div>end of page</div></div>
-  <footer class="ft f1" data-sec>
+  <div class="tag"><b>1. Card</b> Main site version. Scroll down slowly, then tap the card to turn it over.</div>
+  <div class="ghost tall"><div>rest of the page · scroll on</div></div>
+  <footer class="ft f1" data-sec id="f1">
     <div class="fin">
       <div class="stage" id="cardStage">
+        <div class="cshadow" id="cshadow"></div>
+        <div class="lift" id="lift">
         <div class="cardw" id="card">
           <div class="cface cfront">
             <svg class="gl" data-gl="card" aria-hidden="true"></svg>
             <div class="holo"></div><div class="glare"></div>
             <div class="cin">
-              <div class="crow"><div class="clogo"><img src="assets/logo.svg" alt="">Stonkzz <span>School</span></div><div class="ctype">DEBIT</div></div>
-              <div class="chiprow" aria-hidden="true"><div class="chip"></div>
-                <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
-              <div class="cols" data-cols></div>
-              <div class="cnum" aria-hidden="true">•••• •••• •••• 2026</div>
-              <div class="cfoot"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><div class="cvalid"><small>SINCE</small><b>2026</b></div><img class="cmark" src="assets/logo.svg" alt=""></div>
+              <div class="crow"><div class="clogo rv" style="--s:.30"><img src="assets/logo.svg" alt="">Stonkzz <span>School</span></div><div class="ctype rv" style="--s:.34">DEBIT</div></div>
+              <div class="chiprow">
+                <div class="chipset rv" style="--s:.36" aria-hidden="true"><div class="chip"></div>
+                  <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
+                <blockquote class="cquote"><q id="cq">The best time to start investing was years ago. <span class="gr">The second best time is today.</span> Time is your biggest asset.</q><cite class="rv" style="--s:.66">Stonkzz School</cite></blockquote>
+              </div>
+              <div class="cols"><div><h4>Courses</h4><ul><li><a href="../personal-finance/">Personal Finance Mastery</a></li><li><a href="../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></div><div><h4>Stonkzz</h4><ul><li><a href="../paper/">The Stonkzz Daily</a></li><li><a href="#" data-pending="The app">The Stonkzz School app</a></li><li><a href="#" data-pending="The support page">Support</a></li></ul></div><div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li><li><a href="#" data-pending="The LinkedIn page">LinkedIn</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#" data-pending="The Terms of Use page">Terms of Use</a></li><li><a href="#" data-pending="The Privacy Policy page">Privacy Policy</a></li><li><a href="#" data-pending="The refund policy page">Refund Policy</a></li></ul></div></div>
+              <div class="cnum rv" style="--s:.80;--d:.06" aria-hidden="true">•••• •••• •••• 2026</div>
+              <div class="cfoot rv" style="--s:.84;--d:.06"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><div class="cvalid"><small>SINCE</small><b>2026</b></div><img class="cmark" src="assets/logo.svg" alt=""></div>
             </div>
           </div>
           <div class="cface cback" aria-hidden="true">
             <svg class="gl" data-gl="cardb"></svg>
             <div class="stripe"></div>
             <div class="cbin">
-              <div class="sigrow"><div class="sig">Helping India achieve financial independence.</div><div class="cvv">XV</div></div>
+              <div class="sigrow"><div class="sig">Start early. Time is your biggest asset.</div><div class="cvv">XV</div></div>
               <div class="cbgrid">
                 <div><a href="mailto:thestonkzz@gmail.com" tabindex="-1">thestonkzz@gmail.com</a><br><a href="tel:+919025569271" tabindex="-1">+91 90255 69271</a><br>Chennai, India</div>
                 <div class="holost"><img src="assets/logo.svg" alt=""></div>
@@ -252,12 +272,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             </div>
           </div>
         </div>
+        </div>
       </div>
       <div class="under">
         <button class="flipbtn" id="flipbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Turn the card over</button>
-        <p class="mono" style="font:500 12px/1 var(--mono);color:var(--muted)">© 2026 Stonkzz</p>
+        <p class="mono" style="font:500 12px/1 var(--mono);color:var(--muted)">© 2026 Stonkzz School</p>
       </div>
-      <div class="fine"><p>Educational content only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</p></div>
+      <div class="fine"><p>Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes.</p></div>
     </div>
   </footer>
 </section>
@@ -299,28 +320,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </footer>
 </section>
 
-<!-- ============ 3 PIGGY BANK ============ -->
-<section class="opt" id="o3">
-  <div class="tag"><b>3. Piggy bank</b> Move the pig left and right. Catch the coins.</div>
-  <div class="ghost"><div>end of page</div></div>
-  <footer class="ft f3" data-sec>
-    <div class="fin">
-      <div class="game" id="game" role="application" aria-label="Catch the coins. Move the piggy bank with your mouse, finger, or the arrow keys." tabindex="0">
-        <canvas id="gcv"></canvas>
-        <div class="ghud" aria-live="polite"><div><b id="gscore">₹0</b><span>saved</span></div><div class="best"><b id="gbest">₹0</b><span>best</span></div></div>
-        <div class="gstart"><p>Slide here to start</p></div>
-      </div>
-      <div class="below">
-        <p class="lead">Small every day. <span>Adds up every year.</span></p>
-        <div class="cols" data-cols></div>
-      </div>
-      <div class="fine" data-fine></div>
-    </div>
-  </footer>
-</section>
 <!-- ============ 4 CANDLES ============ -->
 <section class="opt" id="o4">
-  <div class="tag"><b>4. Candles</b> Run your finger or mouse through the name.</div>
+  <div class="tag"><b>3. Candles</b> Run your finger or mouse through the name.</div>
   <div class="ghost"><div>end of page</div></div>
   <footer class="ft f4" data-sec>
     <div class="fin">
@@ -334,6 +336,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </footer>
 </section>
 
+<!-- ============ 4 TIME ============ -->
+<section class="opt" id="o5">
+  <div class="tag"><b>4. Time</b> My own take. Scroll in, then move across the chart.</div>
+  <div class="ghost tall"><div>rest of the page · scroll on</div></div>
+  <footer class="ft f5" data-sec id="f5">
+    <div class="fin">
+      <blockquote><p class="tq" id="tq">The best time to start investing was years ago. <span class="gr">The second best time is today.</span></p>
+      <p class="tcite">Stonkzz School</p></blockquote>
+      <div class="tchart" id="tchart"><canvas id="tcv" role="img" aria-label="Two lines growing at the same pace. The one that started years ago ends far higher than the one that starts today."></canvas>
+        <div class="tlab" id="tlA" style="color:var(--g)">Started years ago</div><div class="tlab" id="tlB" style="color:var(--paper)">Starts today</div></div>
+      <p class="tnote">Same ups, same falls, different start. A picture of the idea, not a projection of returns.</p>
+      <div class="cols" data-cols></div>
+      <div class="fine" data-fine></div>
+    </div>
+  </footer>
+</section>
 <script>
 (()=>{
 "use strict";
@@ -349,6 +367,7 @@ const COLS=`
 const FINE=`<p>Educational content only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</p><p class="mono">© 2026 Stonkzz</p>`;
 $$("[data-cols]").forEach(e=>e.innerHTML=COLS);
 $$("[data-fine]").forEach(e=>e.innerHTML=FINE);
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-pending]");if(!a)return;e.preventDefault();let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;border:1px solid rgba(255,255,255,.14);color:#F3F3EF;font:500 13px/1.4 var(--body);padding:12px 16px;border-radius:4px;z-index:60;transition:opacity .3s";document.body.appendChild(t);}t.textContent=a.dataset.pending+" is not live yet.";t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2200);});
 
 /* ---------- visibility: only animate what is on screen ---------- */
 const vis=new Map();
@@ -378,31 +397,59 @@ guilloche($('[data-gl="cardb"]'),{w:860,h:540,color:"#25E065",lines:14,amp:30,fr
 
 /* smoothing helper: values ease toward targets inside one rAF loop per section */
 const lerp=(a,b,t)=>a+(b-a)*t;
+/* scroll reveals: each item keeps its own start, length, floor and lift, and is only touched when its value moves */
+function revealer(items){
+  const list=items.map(el=>({el,s:+el.style.getPropertyValue("--s")||0,d:+el.style.getPropertyValue("--d")||.07,lo:+(el.dataset.lo||0),dy:+(el.dataset.dy||16),k:-1}));
+  return p=>{for(const it of list){const k=Math.max(0,Math.min(1,(p-it.s)/it.d));if(Math.abs(k-it.k)<.004&&!(k===0||k===1)||k===it.k)continue;it.k=k;
+    it.el.style.opacity=(it.lo+(1-it.lo)*k).toFixed(3);it.el.style.transform=it.dy&&k<1?`translate3d(0,${((1-k)*it.dy).toFixed(2)}px,0)`:"";}};
+}
 
 /* ============ 1. CARD ============ */
 {
-  const stage=$("#cardStage"),card=$("#card"),sec=card.closest("[data-sec]"),btn=$("#flipbtn"),back=$(".cback",card),front=$(".cfront",card);
+  const stage=$("#cardStage"),card=$("#card"),lift=$("#lift"),shadow=$("#cshadow"),sec=card.closest("[data-sec]"),btn=$("#flipbtn"),back=$(".cback",card),front=$(".cfront",card);
+  /* split the quote into words so they can light up one after another */
+  {const q=$("#cq");let i=0;const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}const s=document.createElement("span");s.className="w";s.textContent=t;s.style.setProperty("--s",(.42+i++*.011).toFixed(3));s.style.setProperty("--d",".05");s.dataset.lo=".12";s.dataset.dy="8";f.appendChild(s);});n.replaceWith(f);}else [...n.childNodes].forEach(wrap);};[...q.childNodes].forEach(wrap);}
+  /* links drop in quickly, column by column */
+  $$(".cols > div",card).forEach((c,ci)=>{c.classList.add("rv");c.style.setProperty("--s",(.62+ci*.035).toFixed(3));c.style.setProperty("--d",".06");});
+  const reveal=revealer($$(".rv,.cquote .w",card));
   let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null;
-  addEventListener("scroll",()=>rect=null,{passive:true});addEventListener("resize",()=>rect=null);
+  let p=RM?1:0,pt=p,lastP=-1,done=RM,secTop=0,secH=1;
+  const measure=()=>{const r=sec.getBoundingClientRect();secTop=r.top+scrollY;secH=r.height;rect=null;};
+  addEventListener("scroll",()=>{rect=null;wake()},{passive:true});addEventListener("resize",()=>{measure();wake()});
+  const ease=t=>t<=0?0:t>=1?1:.5-Math.cos(Math.PI*t)/2; /* slow in, slow out */
   const loop=t=>{
-    raf=0;if(!onScreen(card))return;
-    const idle=!thov&&!RM, ix=idle?Math.sin((t-t0)/1700)*1.6:0, iy=idle?Math.cos((t-t0)/2300)*2.4:0;
+    raf=0;if(!onScreen(card)&&p===pt)return;
+    /* scroll progress: 0 when the footer's top meets the bottom of the screen, 1 when its bottom does */
+    if(!done){pt=Math.max(0,Math.min(1,(innerHeight-(secTop-scrollY))/Math.min(secH,innerHeight*1.1)));if(pt>=.995)done=true;}else pt=1;
+    p=lerp(p,pt,.085);if(Math.abs(p-pt)<.0005)p=pt;
+    if(Math.abs(p-lastP)>.0003){lastP=p;
+      /* 0 to .5: the card is laid down, slow and heavy. After that the details fill in faster */
+      const e=ease(Math.min(1,p/.5));
+      lift.style.transform=`translate3d(0,${((1-e)*120).toFixed(1)}px,0) rotateX(${((1-e)*64).toFixed(2)}deg) scale(${(.86+e*.14).toFixed(4)})`;
+      shadow.style.opacity=(.25+e*.75).toFixed(3);
+      reveal(p);
+    }
+    const idle=!thov&&!RM&&p>.98, ix=idle?Math.sin((t-t0)/1700)*1.6:0, iy=idle?Math.cos((t-t0)/2300)*2.4:0;
     x=lerp(x,tx+ix,.1);y=lerp(y,ty+iy,.1);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.09);hov=lerp(hov,thov,.1);
     const s=card.style;s.setProperty("--rx",x.toFixed(2)+"deg");s.setProperty("--ry",y.toFixed(2)+"deg");s.setProperty("--fl",flip.toFixed(2)+"deg");
     s.setProperty("--mx",mx.toFixed(1)+"%");s.setProperty("--my",my.toFixed(1)+"%");s.setProperty("--gx",((mx-50)*.9).toFixed(1)+"%");
-    s.setProperty("--ho",(.4+hov*.6).toFixed(2));s.setProperty("--ha",((t-t0)/20%360).toFixed(0)+"deg");
+    s.setProperty("--ho",(.4+hov*.6).toFixed(2));
     raf=requestAnimationFrame(loop);
   };
-  const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};sec._wake=wake;
-  /* big card, small angles: it should feel heavy, not wobbly */
+  function wake(){if(!raf)raf=requestAnimationFrame(loop)}sec._wake=wake;
   stage.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=rect||(rect=stage.getBoundingClientRect());
     const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;thov=1;tx=(.5-py)*5;ty=(px-.5)*6;tmx=px*100;tmy=py*100;wake();});
   stage.addEventListener("pointerleave",()=>{thov=0;tx=ty=0;tmx=50;tmy=30;wake();});
   const turn=()=>{tflip=tflip?0:180;const b=!!tflip;btn.setAttribute("aria-pressed",b);back.setAttribute("aria-hidden",!b);front.setAttribute("aria-hidden",b);
     $$("a",back).forEach(a=>a.tabIndex=b?0:-1);$$("a",front).forEach(a=>a.tabIndex=b?-1:0);wake();};
   btn.addEventListener("click",turn);
-  /* double-tap / double-click on the card surface also turns it */
-  card.addEventListener("dblclick",e=>{if(!e.target.closest("a"))turn()});
+  /* tap anywhere on the card that is not a link turns it over */
+  let down=null;
+  card.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});
+  card.addEventListener("pointerup",e=>{if(!down||e.target.closest("a"))return;const tap=Math.hypot(e.clientX-down.x,e.clientY-down.y)<10&&performance.now()-down.t<500;down=null;if(tap)turn();});
+  /* keyboard users get the finished card straight away */
+  card.addEventListener("focusin",()=>{done=true;wake()});
+  measure();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{measure();wake()});new ResizeObserver(()=>{measure();wake()}).observe(sec);
   wake();
 }
 /* ============ 2. BANKNOTE ============ */
@@ -456,83 +503,72 @@ const lerp=(a,b,t)=>a+(b-a)*t;
   wake();
 }
 
-/* ============ 3. PIGGY BANK: catch the coins ============ */
+/* ============ 4. TIME ============ */
 {
-  const box=$("#game"),cv=$("#gcv"),ctx=cv.getContext("2d"),sec=box.closest("[data-sec]"),scoreEl=$("#gscore"),bestEl=$("#gbest");
-  const fmt=n=>"₹"+n.toLocaleString("en-IN");
-  let best=+(localStorage.getItem("stz-pig-best")||0)||0;bestEl.textContent=fmt(best);
-  const pigImg=new Image();pigImg.src="assets/c-piggy.webp";
-  let W=0,H=0,dpr=1,raf=0,last=0,live=false,score=0,shown=0;
-  const pig={x:.5,tx:.5,w:120,face:-1,bump:0,tilt:0};
-  let coins=[],pops=[],spawnT=0,elapsed=0;
-  /* coin sprites drawn once per value and size */
-  const VALS=[1,1,2,2,5,5,10];const sprites={};
-  function sprite(v,r){
-    const k=v+"_"+r;if(sprites[k])return sprites[k];
-    const c=document.createElement("canvas"),s=Math.ceil(r*2*dpr+4);c.width=c.height=s;const g=c.getContext("2d");g.scale(dpr,dpr);const m=r+2/dpr;
-    const gr=g.createRadialGradient(m-r*.3,m-r*.4,r*.1,m,m,r);gr.addColorStop(0,"#fff3c4");gr.addColorStop(.2,"#F6D57E");gr.addColorStop(.55,"#E2B23E");gr.addColorStop(1,"#A8781A");
-    g.fillStyle=gr;g.beginPath();g.arc(m,m,r,0,7);g.fill();
-    g.strokeStyle="rgba(168,120,26,.95)";g.lineWidth=Math.max(1.5,r*.1);g.beginPath();g.arc(m,m,r*.84,0,7);g.stroke();
-    g.fillStyle="#5a3d05";g.textAlign="center";g.textBaseline="middle";g.font=`700 ${r*(v>=10?.72:.85)}px "Bricolage Grotesque",sans-serif`;g.fillText("₹"+v,m,m+r*.04);
-    return sprites[k]=c;
-  }
-  function size(){
-    const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);for(const k in sprites)delete sprites[k];
-    pig.w=Math.max(92,Math.min(150,W*.12));
-  }
-  const coinR=()=>Math.max(14,Math.min(21,W*.017));
-  function spawn(){
-    const v=VALS[Math.floor(Math.random()*VALS.length)],r=coinR()*(v>=10?1.15:1);
-    coins.push({x:r+Math.random()*(W-2*r),y:-r,r,v,vy:(H*.32+Math.random()*H*.22)*(1+Math.min(.8,elapsed/90)),spin:Math.random()*6,sp:3+Math.random()*4});
-  }
-  function frame(t){
-    raf=0;if(!onScreen(box))return;
-    const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    if(live){elapsed+=dt;spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.3,.7-elapsed*.005)*(.7+Math.random()*.6);}}
-    /* pig follows the pointer with a little lag, and leans into the move */
-    const px0=pig.x;pig.x=lerp(pig.x,pig.tx,Math.min(1,dt*14));const vx=(pig.x-px0)/Math.max(dt,.001);
-    if(Math.abs(vx)>.05)pig.face=vx>0?1:-1;pig.tilt=lerp(pig.tilt,Math.max(-.18,Math.min(.18,vx*.25)),Math.min(1,dt*10));
-    pig.bump=Math.max(0,pig.bump-dt*3.2);
-    const pw=pig.w,ph=pw*430/420,pcx=pig.x*W,pbot=H-10,ptop=pbot-ph;
-    const slotX=pcx+(pig.face>0?-1:1)*pw*.03,slotY=ptop+ph*.14;
+  const sec=$("#f5"),tq=$("#tq"),wrap=$("#tchart"),cv=$("#tcv"),ctx=cv.getContext("2d"),la=$("#tlA"),lb=$("#tlB");
+  {let i=0;const n0=[...tq.childNodes];const wr=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}const s=document.createElement("span");s.className="w";s.textContent=t;s.style.setProperty("--s",(.05+i++*.026).toFixed(3));s.style.setProperty("--d",".04");s.dataset.lo=".13";s.dataset.dy="0";f.appendChild(s);});n.replaceWith(f);}else [...n.childNodes].forEach(wr);};n0.forEach(wr);}
+  const reveal=revealer($$(".w",tq));
+  let W=0,H=0,dpr=1,p=RM?1:0,pt=p,done=RM,raf=0,secTop=0,secH=1,hx=-1,thx=-1,lastKey="";
+  const measure=()=>{const r=sec.getBoundingClientRect();secTop=r.top+scrollY;secH=r.height;};
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);lastKey="";};
+  /* same growth curve, one started at the far left, one at "today" */
+  /* one bumpy path with real falls in it; the second line walks the very same path, only starting later */
+  const START_B=.42,N=400,path=new Float32Array(N+1);
+  {let seed=5,v=0;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=1;i<=N;i++){const t=i/N;const dip=(t>.22&&t<.27)||(t>.55&&t<.6)||(t>.8&&t<.83)?-.055:0;v+=.012+v*.0085+dip+(rnd()-.5)*.05;v=Math.max(0,v);path[i]=v;}}
+  const at=x=>{const f=Math.max(0,Math.min(N,x*N)),i=Math.floor(f),r=f-i;return path[i]+(path[Math.min(N,i+1)]-path[i])*r;};
+  const val=(x,s)=>x<s?0:at(x-s);
+  let vmax=0;for(let i=0;i<=N;i++)vmax=Math.max(vmax,path[i]);vmax*=1.05;
+  const Y=v=>H-14-(v/vmax)*(H-40);
+  function draw(){
+    const key=W+"|"+p.toFixed(4)+"|"+hx.toFixed(1);if(key===lastKey)return;lastKey=key;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    /* coins */
-    for(let i=coins.length-1;i>=0;i--){
-      const c=coins[i];c.y+=c.vy*dt;c.spin+=c.sp*dt;
-      if(c.y>slotY-c.r&&c.y<slotY+ph*.25&&Math.abs(c.x-slotX)<pw*.42){
-        coins.splice(i,1);score+=c.v;pig.bump=1;pops.push({x:c.x,y:slotY-10,v:c.v,a:1});
-        if(score>best){best=score;localStorage.setItem("stz-pig-best",best);bestEl.textContent=fmt(best);}continue;
-      }
-      if(c.y-c.r>H){coins.splice(i,1);continue;}
-      const s=sprite(c.v,Math.round(c.r)),sx=Math.abs(Math.cos(c.spin))*.75+.25,d=s.width/dpr;
-      ctx.save();ctx.translate(c.x,c.y);ctx.scale(sx,1);ctx.drawImage(s,-d/2,-d/2,d,d);ctx.restore();
+    /* baseline and "today" marker */
+    ctx.fillStyle="rgba(255,255,255,.09)";ctx.fillRect(0,H-14,W,1);
+    const bx=START_B*W;ctx.fillStyle="rgba(243,243,239,.3)";for(let y=10;y<H-14;y+=8)ctx.fillRect(bx,y,1,4);
+    /* chart draws in after the quote: line A first, line B right after it */
+    const dA=Math.max(0,Math.min(1,(p-.45)/.4)), dB=Math.max(0,Math.min(1,(p-.6)/.32));
+    const line=(s,d,col,fill)=>{
+      const x1=s+(1-s)*d;if(d<=0)return null;
+      ctx.beginPath();ctx.moveTo(s*W,Y(0));let last=[s*W,Y(0)];
+      for(let x=s;x<=x1+1e-6;x+=.004){const X=x*W,Yy=Y(val(Math.min(x,x1),s));ctx.lineTo(X,Yy);last=[X,Yy];}
+      const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,fill);g.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.save();ctx.lineTo(last[0],H-14);ctx.lineTo(s*W,H-14);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.restore();
+      ctx.beginPath();ctx.moveTo(s*W,Y(0));for(let x=s;x<=x1+1e-6;x+=.004)ctx.lineTo(x*W,Y(val(Math.min(x,x1),s)));
+      ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.lineJoin="round";ctx.stroke();
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(last[0],last[1],4,0,7);ctx.fill();
+      return last;
+    };
+    const ea=line(0,dA,"#25E065","rgba(37,224,101,.20)"), eb=line(START_B,dB,"#F3F3EF","rgba(243,243,239,.10)");
+    /* labels follow the tips of the lines */
+    const place=(el,pt,on)=>{el.style.opacity=on?1:0;if(pt){const lw=el.offsetWidth;el.style.transform=`translate3d(${Math.min(W-lw,Math.max(0,pt[0]-lw-10)).toFixed(0)}px,${(pt[1]-22).toFixed(0)}px,0)`;}};
+    place(la,ea,dA>.15);place(lb,eb,dB>.15);
+    /* pointer: a guide line with both values, so the gap is easy to see */
+    if(hx>=0&&p>.9){
+      ctx.fillStyle="rgba(255,255,255,.35)";ctx.fillRect(hx,0,1,H-14);
+      const x=hx/W,a=Y(val(x,0)),b=Y(val(x,START_B));
+      ctx.fillStyle="#25E065";ctx.beginPath();ctx.arc(hx,a,5,0,7);ctx.fill();
+      if(x>=START_B){ctx.fillStyle="#F3F3EF";ctx.beginPath();ctx.arc(hx,b,5,0,7);ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.5)";ctx.fillRect(hx-.5,a,2,b-a);}
     }
-    /* pig: squash on catch */
-    if(pigImg.complete&&pigImg.naturalWidth){
-      const b=Math.sin(pig.bump*Math.PI)*pig.bump;
-      ctx.save();ctx.translate(pcx,pbot);ctx.rotate(pig.tilt);ctx.scale((pig.face>0?-1:1)*(1+b*.08),1-b*.09);
-      ctx.drawImage(pigImg,-pw/2,-ph,pw,ph);ctx.restore();
-    }
-    /* +₹ pops */
-    ctx.textAlign="center";ctx.font=`700 ${Math.round(coinR()*1.1)}px "Bricolage Grotesque",sans-serif`;
-    for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.y-=dt*60;p.a-=dt*1.4;if(p.a<=0){pops.splice(i,1);continue;}
-      ctx.globalAlpha=p.a;ctx.fillStyle="#F6D57E";ctx.fillText("+₹"+p.v,p.x,p.y);}
-    ctx.globalAlpha=1;
-    if(shown!==score){shown=score;scoreEl.textContent=fmt(score);}
-    raf=requestAnimationFrame(frame);
   }
-  const wake=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame);}};sec._wake=wake;
-  const start=()=>{if(!live){live=true;box.classList.add("live");spawnT=0;}};
-  let rect=null;addEventListener("scroll",()=>rect=null,{passive:true});
-  const aim=e=>{const r=rect||(rect=box.getBoundingClientRect());pig.tx=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width));start();wake();};
-  box.addEventListener("pointermove",aim);box.addEventListener("pointerdown",aim);
-  /* keyboard */
-  const keys={};box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();keys[e.key]=1;start();step();}});
-  box.addEventListener("keyup",e=>{keys[e.key]=0});
-  const step=()=>{if(!keys.ArrowLeft&&!keys.ArrowRight)return;pig.tx=Math.max(.06,Math.min(.94,pig.tx+(keys.ArrowRight?.025:-.025)));wake();requestAnimationFrame(step);};
-  let lw=0;new ResizeObserver(()=>{if(box.clientWidth!==lw||!H){lw=box.clientWidth;rect=null;size();wake();}}).observe(box);
-  pigImg.onload=wake;
+  const loop=()=>{
+    raf=0;
+    if(!done){pt=Math.max(0,Math.min(1,(innerHeight-(secTop-scrollY))/Math.min(secH,innerHeight*1.05)));if(pt>=.995)done=true;}else pt=1;
+    p=lerp(p,pt,.09);if(Math.abs(p-pt)<.0005)p=pt;
+    hx=thx<0?-1:(hx<0?thx:lerp(hx,thx,.3));
+    reveal(p);draw();
+    if(p!==pt||(thx>=0&&Math.abs(hx-thx)>.3))raf=requestAnimationFrame(loop);
+  };
+  function wake(){if(!raf)raf=requestAnimationFrame(loop)}sec._wake=wake;
+  addEventListener("scroll",wake,{passive:true});addEventListener("resize",()=>{measure();wake()});
+  let r0=null;addEventListener("scroll",()=>r0=null,{passive:true});
+  const aim=e=>{const r=r0||(r0=cv.getBoundingClientRect());thx=Math.max(0,Math.min(W,e.clientX-r.left));wake();};
+  wrap.addEventListener("pointermove",aim);wrap.addEventListener("pointerdown",aim);
+  wrap.addEventListener("pointerleave",()=>{thx=-1;wake()});wrap.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){thx=-1;wake()}});
+  sec.addEventListener("focusin",()=>{done=true;wake()});
+  new ResizeObserver(()=>{measure();size();wake()}).observe(wrap);
+  measure();size();wake();
 }
 /* ============ 4. CANDLES ============ */
 {
