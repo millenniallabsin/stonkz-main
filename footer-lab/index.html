@@ -55,49 +55,68 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ============ 1. CARD ============ */
-.f1{background:radial-gradient(120% 80% at 18% 0%,rgba(37,224,101,.10),transparent 60%),var(--night);border-top:1px solid var(--line);padding:72px 0 40px}
-.f1 .grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:clamp(32px,6vw,90px);align-items:center}
-.f1 .cols h4{color:var(--muted)}
-.f1 .cols a:hover{color:var(--g)}
-.f1 .fine{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
-.f1 .lead{font:700 clamp(26px,3vw,36px)/1.08 var(--head);letter-spacing:-.02em;margin-bottom:34px}
-.f1 .lead span{color:var(--g);display:block}
-.stage{perspective:1100px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.cardw{position:relative;aspect-ratio:1.586;width:100%;transform-style:preserve-3d;will-change:transform;cursor:pointer;
-  transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg)));}
-.cface{position:absolute;inset:0;border-radius:clamp(14px,2.4vw,20px);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08) inset}
-.cfront{background:linear-gradient(135deg,#0d1a12 0%,#08100b 45%,#050806 100%)}
-.cback{transform:rotateY(180deg);background:linear-gradient(135deg,#0b120d,#050806)}
-.cfront svg.gl,.cback svg.gl{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.f1{background:radial-gradient(70% 60% at 50% 45%,rgba(37,224,101,.13),transparent 70%),var(--night);border-top:1px solid var(--line);padding:70px 0 36px}
+.stage{perspective:2200px;-webkit-user-select:none;user-select:none}
+.cardw{position:relative;display:grid;transform-style:preserve-3d;will-change:transform;
+  transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg)))}
+.cface{grid-area:1/1;position:relative;border-radius:clamp(18px,2.6vw,34px);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.09) inset;aspect-ratio:1.586}
+.cfront{background:linear-gradient(135deg,#0f1f15 0%,#08110b 45%,#040705 100%)}
+.cback{transform:rotateY(180deg);background:linear-gradient(135deg,#0c140f,#040705)}
+.cface svg.gl{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
 .holo{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(60% 70% at var(--mx,50%) var(--my,30%),rgba(67,242,124,.30),rgba(246,213,126,.10) 35%,transparent 65%);
-  opacity:var(--ho,.5);transition:opacity .3s}
-.glare{position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%);
-  transform:translateX(var(--gx,0%));will-change:transform}
-.cin{position:absolute;inset:0;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between}
-.crow{display:flex;justify-content:space-between;align-items:center}
-.clogo{display:flex;align-items:center;gap:.5em;font:700 clamp(15px,2vw,19px)/1 var(--head);letter-spacing:-.01em}
-.clogo img{height:1.5em;width:auto}
+  background:radial-gradient(45% 60% at var(--mx,50%) var(--my,30%),rgba(67,242,124,.22),rgba(246,213,126,.07) 40%,transparent 70%);opacity:var(--ho,.5)}
+.glare{position:absolute;top:-50%;bottom:-50%;left:-50%;right:-50%;pointer-events:none;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.08) 50%,transparent 56%);
+  transform:translate3d(var(--gx,0%),0,0);will-change:transform}
+.cin{position:relative;height:100%;padding:clamp(24px,4.2%,54px) clamp(22px,5%,64px);display:grid;grid-template-rows:auto auto 1fr auto auto;gap:clamp(16px,2.4vw,30px)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.clogo{display:flex;align-items:center;gap:.5em;font:700 clamp(20px,2.4vw,30px)/1 var(--head);letter-spacing:-.01em}
+.clogo img{height:1.45em;width:auto}
 .clogo span{color:var(--g)}
-.ctype{font:500 10px/1 var(--mono);letter-spacing:.18em;color:var(--muted)}
-.chip{width:15%;aspect-ratio:1.3;border-radius:6px;background:linear-gradient(135deg,var(--gold1),var(--gold) 45%,var(--gold3));position:relative;box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
+.ctype{font:500 clamp(10px,1vw,13px)/1 var(--mono);letter-spacing:.22em;color:var(--muted)}
+.chiprow{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.chip{width:clamp(54px,7vw,86px);aspect-ratio:1.3;border-radius:8px;background:linear-gradient(135deg,var(--gold1),var(--gold) 45%,var(--gold3));position:relative;box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
 .chip:before,.chip:after{content:"";position:absolute;border:1px solid rgba(80,50,0,.45)}
 .chip:before{inset:28% 0;border-left:0;border-right:0}
 .chip:after{inset:0 34%;border-top:0;border-bottom:0;border-radius:2px}
-.ctless{width:7%;opacity:.75}
-.cnum{font:500 clamp(15px,2.3vw,21px)/1 var(--mono);letter-spacing:.14em;color:#dfe6dc;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-.cname small{display:block;font:500 9px/1 var(--mono);letter-spacing:.16em;color:var(--muted);margin-bottom:6px}
-.cname b{font:500 clamp(12px,1.6vw,14px)/1 var(--mono);letter-spacing:.12em}
-.cmark{width:12%;opacity:.95}
-.stripe{position:absolute;left:0;right:0;top:12%;height:19%;background:linear-gradient(180deg,#111,#000 60%,#151515)}
-.sig{position:absolute;left:7.5%;right:26%;top:40%;height:15%;background:repeating-linear-gradient(-45deg,#efebe3 0 6px,#e3ddd0 6px 12px);border-radius:3px;display:flex;align-items:center;padding:0 4%;color:var(--gink);font:600 clamp(12px,1.75vw,16px)/1 "Caveat",cursive;white-space:nowrap;overflow:hidden}
-.cvv{position:absolute;right:7.5%;top:40%;height:15%;width:15%;background:#fff;border-radius:3px;display:grid;place-items:center;color:#111;font:500 12px/1 var(--mono);letter-spacing:.06em}
-.cbk{position:absolute;left:7.5%;right:7.5%;bottom:8%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:500 10px/1.7 var(--mono);letter-spacing:.06em;color:var(--muted)}
-.cbk a{color:#dfe6dc}
-.hint{margin-top:18px;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.hint i{width:18px;height:1px;background:var(--g)}
-
+.ctless{width:clamp(22px,2.6vw,34px);opacity:.75}
+.f1 .cols{align-self:center}
+.f1 .cols h4{color:var(--muted)}
+.f1 .cols li{font-size:clamp(14px,1.15vw,16px)}
+.f1 .cols a{color:#e4ebe1;text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.f1 .cols a:hover{color:var(--g)}
+.cnum{font:500 clamp(18px,2.9vw,38px)/1 var(--mono);letter-spacing:.16em;color:#dfe6dc;text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.8);white-space:nowrap}
+.cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.cname small,.cvalid small{display:block;font:500 clamp(8px,.8vw,10px)/1 var(--mono);letter-spacing:.16em;color:var(--muted);margin-bottom:7px}
+.cname b,.cvalid b{font:500 clamp(12px,1.3vw,17px)/1 var(--mono);letter-spacing:.12em;color:#dfe6dc}
+.cvalid{margin-left:auto;margin-right:clamp(10px,3vw,40px)}
+.cmark{width:clamp(44px,5vw,66px)}
+.flipbtn{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border:1px solid var(--line);border-radius:2px;transition:color .2s,border-color .2s}
+.flipbtn:hover{color:var(--g);border-color:var(--g)}
+.flipbtn svg{width:14px;height:14px}
+.cback .stripe{position:absolute;left:0;right:0;top:11%;height:17%;background:linear-gradient(180deg,#161616,#000 60%,#1a1a1a)}
+.cbin{position:relative;height:100%;padding:0 clamp(22px,5%,64px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,2.4vw,30px);padding-bottom:clamp(24px,4.2%,54px)}
+.sigrow{display:flex;gap:16px;align-items:center;margin-top:34%}
+.sig{flex:1;height:clamp(40px,5.4vw,66px);background:repeating-linear-gradient(-45deg,#efebe3 0 7px,#e3ddd0 7px 14px);border-radius:4px;display:flex;align-items:center;padding:0 3%;color:var(--gink);font:600 clamp(17px,2.4vw,30px)/1 "Caveat",cursive;white-space:nowrap;overflow:hidden}
+.cvv{width:clamp(60px,8vw,96px);height:clamp(40px,5.4vw,66px);background:#fff;border-radius:4px;display:grid;place-items:center;color:#111;font:500 clamp(12px,1.3vw,16px)/1 var(--mono);letter-spacing:.06em}
+.cbgrid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;font:500 clamp(11px,1vw,13px)/1.8 var(--mono);letter-spacing:.05em;color:var(--muted)}
+.cbgrid a{color:#e4ebe1}.cbgrid a:hover{color:var(--g)}
+.cbgrid p.small{font:400 clamp(11px,.95vw,12.5px)/1.6 var(--body);letter-spacing:0;max-width:52ch}
+.holost{width:clamp(56px,6.4vw,84px);aspect-ratio:1.4;border-radius:6px;background:conic-gradient(from var(--ha,0deg),#43F27C,#F6D57E,#9b8cff,#43F27C,#F6D57E,#43F27C);display:grid;place-items:center;opacity:.9}
+.holost img{width:42%;filter:grayscale(1) brightness(1.6);opacity:.7}
+.f1 .under{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.f1 .fine{margin-top:26px;color:var(--muted)}
+@media (max-width:760px){
+  .cface{aspect-ratio:auto}
+  .cin{grid-template-rows:auto auto auto auto auto}
+  .cnum{letter-spacing:.1em}
+  .cvalid{display:none}
+  .sigrow{margin-top:44%}
+  .cbgrid{grid-template-columns:1fr auto}
+  .sig{white-space:normal;height:auto;min-height:44px;padding:8px 12px;line-height:1.1}
+  .sigrow{align-items:stretch}.cvv{height:auto}
+  .cback .stripe{top:8%;height:12%}
+}
 /* ============ 2. BANKNOTE ============ */
 .f2{background:var(--night);padding:70px 0 40px}
 .f2:before{content:"";position:absolute;left:50%;top:44%;width:min(1100px,120vw);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(37,224,101,.20),transparent);pointer-events:none}
@@ -157,40 +176,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:560px){.thread{display:none}.wmw{width:84px;height:110px;right:20px;top:26px}.bank{font-size:40px}.ntop{flex-direction:column;gap:12px}}
 
 /* ============ 3. PIGGY BANK ============ */
-.f3{background:radial-gradient(90% 70% at 22% 40%,rgba(226,178,62,.08),transparent 60%),var(--night);border-top:1px solid var(--line);padding:64px 0 40px}
-.f3 .grid{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.f3 .cols,.f1 .cols{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.f3{background:radial-gradient(90% 70% at 50% 30%,rgba(226,178,62,.08),transparent 60%),var(--night);border-top:1px solid var(--line);padding:56px 0 40px}
+.game{position:relative;height:clamp(320px,34vw,420px);border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:pan-y;cursor:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 40%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.025) 79px 80px)}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ghud{position:absolute;left:20px;top:16px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.ghud b{display:block;font:700 clamp(34px,4vw,50px)/1 var(--head);letter-spacing:-.02em;color:var(--gold1);font-variant-numeric:tabular-nums}
+.ghud span{display:block;margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ghud .best{text-align:right}.ghud .best b{font-size:clamp(18px,2vw,24px);color:var(--paper)}
+.gstart{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
+.gstart p{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);padding:12px 16px;border:1px solid rgba(246,213,126,.4);background:rgba(7,7,8,.6);border-radius:2px}
+.game.live .gstart{opacity:0}
+.f3 .below{display:grid;grid-template-columns:1fr 2fr;gap:30px 60px;margin-top:44px;align-items:start}
+.f3 .lead{font:700 clamp(24px,2.6vw,32px)/1.1 var(--head);letter-spacing:-.02em}
+.f3 .lead span{color:var(--gold1);display:block}
 .f3 .cols h4{color:var(--muted)}
 .f3 .cols a:hover{color:var(--gold1)}
-.f3 .fine{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
-.pbox{position:relative;height:420px;touch-action:none;-webkit-user-select:none;user-select:none}
-.pig{position:absolute;right:0;bottom:30px;width:min(300px,62%);transform-origin:50% 100%;will-change:transform}
-.pig img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
-.pig.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes bump{0%{transform:scale(1,1)}30%{transform:scale(1.06,.92)}60%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}
-.pig.shake{animation:shake .6s ease}
-@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
-.slotglow{position:absolute;left:38%;top:6%;width:28%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,213,126,.7),transparent);opacity:0;transition:opacity .2s}
-.pbox.over .slotglow{opacity:1}
-.tray{position:absolute;left:0;top:10px;display:grid;grid-template-columns:repeat(2,auto);gap:14px 14px}
-.coin{--s:66px;width:var(--s);height:var(--s);border-radius:50%;position:relative;display:grid;place-items:center;cursor:grab;touch-action:none;will-change:transform;
-  background:radial-gradient(circle at 35% 30%,#fff3c4 0,var(--gold1) 18%,var(--gold) 52%,var(--gold3) 100%);
-  box-shadow:0 0 0 3px rgba(168,120,26,.9) inset,0 0 0 6px rgba(246,213,126,.45) inset,0 10px 18px -6px rgba(0,0,0,.7);
-  color:#5a3d05;font:700 18px/1 var(--head)}
-.coin:active{cursor:grabbing}
-.coin span{display:flex;align-items:baseline}.coin small{font-size:.75em;margin-right:1px}
-.coin.big{--s:76px}
-.coin.fly{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0}
-.coin.spawn{animation:spawn .45s cubic-bezier(.3,1.5,.5,1)}
-@keyframes spawn{from{transform:scale(0)}to{transform:scale(1)}}
-.saved{position:absolute;left:0;bottom:22px}
-.saved b{display:block;font:700 clamp(40px,5vw,58px)/1 var(--head);letter-spacing:-.02em;color:var(--gold1);font-variant-numeric:tabular-nums}
-.saved span{display:block;margin-top:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.f3 .lead{font:700 clamp(26px,3vw,36px)/1.08 var(--head);letter-spacing:-.02em;margin-bottom:34px}
-.f3 .lead span{color:var(--gold1);display:block}
-@media (max-width:860px){.f3 .grid,.f1 .grid{grid-template-columns:1fr}.pbox{height:400px}.tray{grid-template-columns:repeat(4,auto);gap:10px}.coin{--s:60px}.coin.big{--s:66px}.pig{width:min(260px,66%)}}
-@media (max-width:760px){.f3 .cols,.f1 .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
+.f3 .fine{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
+@media (max-width:860px){.f3 .below{grid-template-columns:1fr}}
+@media (hover:none){.game{cursor:auto}}
 /* ============ 4. CANDLES ============ */
 .f4{background:var(--night);border-top:1px solid var(--line);padding:60px 0 34px}
 .f4 .top{display:grid;grid-template-columns:1fr 2fr;gap:30px 60px;align-items:start}
@@ -218,46 +222,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ============ 1 CARD ============ -->
 <section class="opt" id="o1">
-  <div class="tag"><b>1. Card</b> Tilt it. Tap to flip.</div>
+  <div class="tag"><b>1. Card</b> The footer is the card. Tilt it, turn it over.</div>
   <div class="ghost"><div>end of page</div></div>
   <footer class="ft f1" data-sec>
     <div class="fin">
-      <div class="grid">
-        <div>
-          <div class="stage" id="cardStage">
-            <div class="cardw" id="card" role="button" tabindex="0" aria-label="Stonkzz card. Press to flip.">
-              <div class="cface cfront">
-                <svg class="gl" data-gl="card" aria-hidden="true"></svg>
-                <div class="holo"></div><div class="glare"></div>
-                <div class="cin">
-                  <div class="crow"><div class="clogo"><img src="assets/logo.svg" alt="">Stonkzz <span>School</span></div><div class="ctype">LEARNER</div></div>
-                  <div class="crow" style="justify-content:flex-start;gap:5%"><div class="chip"></div>
-                    <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
-                  <div class="cnum">•••• •••• •••• 2026</div>
-                  <div class="crow" style="align-items:flex-end"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><img class="cmark" src="assets/logo.svg" alt=""></div>
-                </div>
-              </div>
-              <div class="cface cback">
-                <svg class="gl" data-gl="cardb" aria-hidden="true"></svg>
-                <div class="stripe"></div>
-                <div class="sig">Helping India achieve financial independence.</div>
-                <div class="cvv">XV</div>
-                <div class="cbk"><div><a href="mailto:thestonkzz@gmail.com">thestonkzz@gmail.com</a><br><a href="tel:+919025569271">+91 90255 69271</a><br>Chennai, India</div><div style="text-align:right">NISM<br>SERIES XV</div></div>
+      <div class="stage" id="cardStage">
+        <div class="cardw" id="card">
+          <div class="cface cfront">
+            <svg class="gl" data-gl="card" aria-hidden="true"></svg>
+            <div class="holo"></div><div class="glare"></div>
+            <div class="cin">
+              <div class="crow"><div class="clogo"><img src="assets/logo.svg" alt="">Stonkzz <span>School</span></div><div class="ctype">DEBIT</div></div>
+              <div class="chiprow" aria-hidden="true"><div class="chip"></div>
+                <svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
+              <div class="cols" data-cols></div>
+              <div class="cnum" aria-hidden="true">•••• •••• •••• 2026</div>
+              <div class="cfoot"><div class="cname"><small>LEARN BETTER</small><b>INVEST SMARTER</b></div><div class="cvalid"><small>SINCE</small><b>2026</b></div><img class="cmark" src="assets/logo.svg" alt=""></div>
+            </div>
+          </div>
+          <div class="cface cback" aria-hidden="true">
+            <svg class="gl" data-gl="cardb"></svg>
+            <div class="stripe"></div>
+            <div class="cbin">
+              <div class="sigrow"><div class="sig">Helping India achieve financial independence.</div><div class="cvv">XV</div></div>
+              <div class="cbgrid">
+                <div><a href="mailto:thestonkzz@gmail.com" tabindex="-1">thestonkzz@gmail.com</a><br><a href="tel:+919025569271" tabindex="-1">+91 90255 69271</a><br>Chennai, India</div>
+                <div class="holost"><img src="assets/logo.svg" alt=""></div>
               </div>
             </div>
           </div>
-          <div class="hint"><i></i>Tap the card to flip it</div>
-        </div>
-        <div>
-          <p class="lead">Learn better. <span>Invest smarter.</span></p>
-          <div class="cols" data-cols></div>
         </div>
       </div>
-      <div class="fine" data-fine></div>
+      <div class="under">
+        <button class="flipbtn" id="flipbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Turn the card over</button>
+        <p class="mono" style="font:500 12px/1 var(--mono);color:var(--muted)">© 2026 Stonkzz</p>
+      </div>
+      <div class="fine"><p>Educational content only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</p></div>
     </div>
   </footer>
 </section>
-
 <!-- ============ 2 BANKNOTE ============ -->
 <section class="opt" id="o2">
   <div class="tag"><b>2. Banknote</b> Move the light over it. Hold UV to check it.</div>
@@ -298,26 +301,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ============ 3 PIGGY BANK ============ -->
 <section class="opt" id="o3">
-  <div class="tag"><b>3. Piggy bank</b> Drag a coin into the pig, or tap it.</div>
+  <div class="tag"><b>3. Piggy bank</b> Move the pig left and right. Catch the coins.</div>
   <div class="ghost"><div>end of page</div></div>
   <footer class="ft f3" data-sec>
     <div class="fin">
-      <div class="grid">
-        <div class="pbox" id="pbox">
-          <div class="tray" id="tray"></div>
-          <div class="pig" id="pig" role="button" tabindex="0" aria-label="Piggy bank. Press to shake."><img src="assets/c-piggy.webp" alt="" width="420" height="430"><div class="slotglow"></div></div>
-          <div class="saved" aria-live="polite"><b id="savedN">₹0</b><span>saved so far</span></div>
-        </div>
-        <div>
-          <p class="lead">Small every day. <span>Adds up every year.</span></p>
-          <div class="cols" data-cols></div>
-        </div>
+      <div class="game" id="game" role="application" aria-label="Catch the coins. Move the piggy bank with your mouse, finger, or the arrow keys." tabindex="0">
+        <canvas id="gcv"></canvas>
+        <div class="ghud" aria-live="polite"><div><b id="gscore">₹0</b><span>saved</span></div><div class="best"><b id="gbest">₹0</b><span>best</span></div></div>
+        <div class="gstart"><p>Slide here to start</p></div>
+      </div>
+      <div class="below">
+        <p class="lead">Small every day. <span>Adds up every year.</span></p>
+        <div class="cols" data-cols></div>
       </div>
       <div class="fine" data-fine></div>
     </div>
   </footer>
 </section>
-
 <!-- ============ 4 CANDLES ============ -->
 <section class="opt" id="o4">
   <div class="tag"><b>4. Candles</b> Run your finger or mouse through the name.</div>
@@ -381,38 +381,30 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ============ 1. CARD ============ */
 {
-  const stage=$("#cardStage"),card=$("#card"),sec=card.closest("[data-sec]");
-  let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),drag=null;
-  const set=()=>{
-    card.style.setProperty("--rx",x.toFixed(2)+"deg");card.style.setProperty("--ry",y.toFixed(2)+"deg");
-    card.style.setProperty("--fl",flip.toFixed(2)+"deg");card.style.setProperty("--mx",mx.toFixed(1)+"%");card.style.setProperty("--my",my.toFixed(1)+"%");
-    card.style.setProperty("--gx",((mx-50)*1.2).toFixed(1)+"%");card.style.setProperty("--ho",(.35+hov*.65).toFixed(2));
-  };
+  const stage=$("#cardStage"),card=$("#card"),sec=card.closest("[data-sec]"),btn=$("#flipbtn"),back=$(".cback",card),front=$(".cfront",card);
+  let tx=0,ty=0,x=0,y=0,mx=50,my=30,tmx=50,tmy=30,flip=0,tflip=0,hov=0,thov=0,raf=0,t0=performance.now(),rect=null;
+  addEventListener("scroll",()=>rect=null,{passive:true});addEventListener("resize",()=>rect=null);
   const loop=t=>{
-    raf=0;
-    if(!onScreen(card))return;
-    const idle=!thov&&!drag&&!RM;
-    const ix=idle?Math.sin((t-t0)/1400)*4:0, iy=idle?Math.cos((t-t0)/1900)*7:0;
-    x=lerp(x,tx+ix,.12);y=lerp(y,ty+iy,.12);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.13);hov=lerp(hov,thov,.1);
-    set();raf=requestAnimationFrame(loop);
+    raf=0;if(!onScreen(card))return;
+    const idle=!thov&&!RM, ix=idle?Math.sin((t-t0)/1700)*1.6:0, iy=idle?Math.cos((t-t0)/2300)*2.4:0;
+    x=lerp(x,tx+ix,.1);y=lerp(y,ty+iy,.1);mx=lerp(mx,tmx,.14);my=lerp(my,tmy,.14);flip=lerp(flip,tflip,.09);hov=lerp(hov,thov,.1);
+    const s=card.style;s.setProperty("--rx",x.toFixed(2)+"deg");s.setProperty("--ry",y.toFixed(2)+"deg");s.setProperty("--fl",flip.toFixed(2)+"deg");
+    s.setProperty("--mx",mx.toFixed(1)+"%");s.setProperty("--my",my.toFixed(1)+"%");s.setProperty("--gx",((mx-50)*.9).toFixed(1)+"%");
+    s.setProperty("--ho",(.4+hov*.6).toFixed(2));s.setProperty("--ha",((t-t0)/20%360).toFixed(0)+"deg");
+    raf=requestAnimationFrame(loop);
   };
   const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};sec._wake=wake;
-  const aim=(cx,cy)=>{const r=card.getBoundingClientRect();const px=(cx-r.left)/r.width,py=(cy-r.top)/r.height;
-    tx=(.5-py)*22;ty=(px-.5)*28;tmx=px*100;tmy=py*100;};
-  stage.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){thov=1;aim(e.clientX,e.clientY);wake();}});
-  stage.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){thov=0;tx=ty=0;tmx=50;tmy=30;wake();}});
-  /* touch: drag sideways to tilt, quick tap to flip */
-  stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};if(e.pointerType!=="mouse"){thov=1;aim(e.clientX,e.clientY);}wake();});
-  stage.addEventListener("pointermove",e=>{if(!drag||e.pointerType==="mouse")return;if(Math.abs(e.clientX-drag.x)>8)drag.moved=true;aim(e.clientX,e.clientY);});
-  const end=e=>{if(!drag)return;const tap=!drag.moved&&performance.now()-drag.t<400;drag=null;if(e.pointerType!=="mouse"){thov=0;tx=ty=0;tmx=50;tmy=30;}
-    if(tap){tflip=tflip?0:180;}wake();};
-  stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",()=>{drag=null;thov=0;tx=ty=0;wake()});
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tflip=tflip?0:180;wake();}});
-  /* links on the back stay clickable without flipping */
-  $$(".cback a",card).forEach(a=>a.addEventListener("pointerup",e=>e.stopPropagation()));
+  /* big card, small angles: it should feel heavy, not wobbly */
+  stage.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=rect||(rect=stage.getBoundingClientRect());
+    const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;thov=1;tx=(.5-py)*5;ty=(px-.5)*6;tmx=px*100;tmy=py*100;wake();});
+  stage.addEventListener("pointerleave",()=>{thov=0;tx=ty=0;tmx=50;tmy=30;wake();});
+  const turn=()=>{tflip=tflip?0:180;const b=!!tflip;btn.setAttribute("aria-pressed",b);back.setAttribute("aria-hidden",!b);front.setAttribute("aria-hidden",b);
+    $$("a",back).forEach(a=>a.tabIndex=b?0:-1);$$("a",front).forEach(a=>a.tabIndex=b?-1:0);wake();};
+  btn.addEventListener("click",turn);
+  /* double-tap / double-click on the card surface also turns it */
+  card.addEventListener("dblclick",e=>{if(!e.target.closest("a"))turn()});
   wake();
 }
-
 /* ============ 2. BANKNOTE ============ */
 {
   const stage=$("#noteStage"),note=$("#note"),light=$(".light",note),wm=$(".wm",note),thread=$(".thread",note),sec=note.closest("[data-sec]");
@@ -464,68 +456,84 @@ const lerp=(a,b,t)=>a+(b-a)*t;
   wake();
 }
 
-/* ============ 3. PIGGY BANK ============ */
+/* ============ 3. PIGGY BANK: catch the coins ============ */
 {
-  const box=$("#pbox"),tray=$("#tray"),pig=$("#pig"),out=$("#savedN"),sec=box.closest("[data-sec]");
-  const VALUES=[1,2,5,10];
-  let total=+(localStorage.getItem("stz-piggy")||0)||0;
-  const fmtINR=n=>"₹"+n.toLocaleString("en-IN");
-  let shown=total;out.textContent=fmtINR(total);
-  let cRaf=0;
-  const countTo=()=>{if(cRaf)return;const step=()=>{shown=lerp(shown,total,.18);if(Math.abs(total-shown)<.5)shown=total;out.textContent=fmtINR(Math.round(shown));cRaf=shown!==total?requestAnimationFrame(step):0;};cRaf=requestAnimationFrame(step);};
-  const mk=v=>{const c=document.createElement("button");c.type="button";c.className="coin spawn"+(v>=10?" big":"");c.dataset.v=v;c.innerHTML=`<span><small>₹</small>${v}</span>`;c.setAttribute("aria-label",`Drop ₹${v} into the piggy bank`);bind(c);return c;};
-  VALUES.forEach(v=>tray.appendChild(mk(v)));
-  const slot=()=>{const r=pig.getBoundingClientRect();return{x:r.left+r.width*.53,y:r.top+r.height*.11,r}};
-  const overPig=(x,y)=>{const r=pig.getBoundingClientRect();return x>r.left-10&&x<r.right+10&&y>r.top-60&&y<r.bottom-r.height*.2};
-  /* a coin flies along a curve into the slot, turns edge-on and drops in */
-  function deposit(fly,fromX,fromY,v,home){
-    const s=slot(),dur=RM?1:620,t0=performance.now(),cx=(fromX+s.x)/2,cy=Math.min(fromY,s.y)-120;
-    const step=t=>{
-      let k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      const x=(1-e)*(1-e)*fromX+2*(1-e)*e*cx+e*e*s.x, y=(1-e)*(1-e)*fromY+2*(1-e)*e*cy+e*e*s.y;
-      const flat=Math.max(.12,1-Math.max(0,(k-.55)/.45)*.88), drop=Math.max(0,(k-.8)/.2)*26;
-      fly.style.transform=`translate3d(${x-fly._h}px,${y-fly._h+drop}px,0) rotate(${(k*200).toFixed(0)}deg) scale(${(1-k*.25).toFixed(3)},${flat.toFixed(3)})`;
-      fly.style.opacity=k>.85?((1-k)/.15).toFixed(2):"1";
-      if(k<1)requestAnimationFrame(step);else{
-        fly.remove();total+=v;localStorage.setItem("stz-piggy",total);countTo();
-        pig.classList.remove("bump");void pig.offsetWidth;pig.classList.add("bump");
-        const n=mk(v);home.replaceWith(n);
+  const box=$("#game"),cv=$("#gcv"),ctx=cv.getContext("2d"),sec=box.closest("[data-sec]"),scoreEl=$("#gscore"),bestEl=$("#gbest");
+  const fmt=n=>"₹"+n.toLocaleString("en-IN");
+  let best=+(localStorage.getItem("stz-pig-best")||0)||0;bestEl.textContent=fmt(best);
+  const pigImg=new Image();pigImg.src="assets/c-piggy.webp";
+  let W=0,H=0,dpr=1,raf=0,last=0,live=false,score=0,shown=0;
+  const pig={x:.5,tx:.5,w:120,face:-1,bump:0,tilt:0};
+  let coins=[],pops=[],spawnT=0,elapsed=0;
+  /* coin sprites drawn once per value and size */
+  const VALS=[1,1,2,2,5,5,10];const sprites={};
+  function sprite(v,r){
+    const k=v+"_"+r;if(sprites[k])return sprites[k];
+    const c=document.createElement("canvas"),s=Math.ceil(r*2*dpr+4);c.width=c.height=s;const g=c.getContext("2d");g.scale(dpr,dpr);const m=r+2/dpr;
+    const gr=g.createRadialGradient(m-r*.3,m-r*.4,r*.1,m,m,r);gr.addColorStop(0,"#fff3c4");gr.addColorStop(.2,"#F6D57E");gr.addColorStop(.55,"#E2B23E");gr.addColorStop(1,"#A8781A");
+    g.fillStyle=gr;g.beginPath();g.arc(m,m,r,0,7);g.fill();
+    g.strokeStyle="rgba(168,120,26,.95)";g.lineWidth=Math.max(1.5,r*.1);g.beginPath();g.arc(m,m,r*.84,0,7);g.stroke();
+    g.fillStyle="#5a3d05";g.textAlign="center";g.textBaseline="middle";g.font=`700 ${r*(v>=10?.72:.85)}px "Bricolage Grotesque",sans-serif`;g.fillText("₹"+v,m,m+r*.04);
+    return sprites[k]=c;
+  }
+  function size(){
+    const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);for(const k in sprites)delete sprites[k];
+    pig.w=Math.max(92,Math.min(150,W*.12));
+  }
+  const coinR=()=>Math.max(14,Math.min(21,W*.017));
+  function spawn(){
+    const v=VALS[Math.floor(Math.random()*VALS.length)],r=coinR()*(v>=10?1.15:1);
+    coins.push({x:r+Math.random()*(W-2*r),y:-r,r,v,vy:(H*.32+Math.random()*H*.22)*(1+Math.min(.8,elapsed/90)),spin:Math.random()*6,sp:3+Math.random()*4});
+  }
+  function frame(t){
+    raf=0;if(!onScreen(box))return;
+    const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    if(live){elapsed+=dt;spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.3,.7-elapsed*.005)*(.7+Math.random()*.6);}}
+    /* pig follows the pointer with a little lag, and leans into the move */
+    const px0=pig.x;pig.x=lerp(pig.x,pig.tx,Math.min(1,dt*14));const vx=(pig.x-px0)/Math.max(dt,.001);
+    if(Math.abs(vx)>.05)pig.face=vx>0?1:-1;pig.tilt=lerp(pig.tilt,Math.max(-.18,Math.min(.18,vx*.25)),Math.min(1,dt*10));
+    pig.bump=Math.max(0,pig.bump-dt*3.2);
+    const pw=pig.w,ph=pw*430/420,pcx=pig.x*W,pbot=H-10,ptop=pbot-ph;
+    const slotX=pcx+(pig.face>0?-1:1)*pw*.03,slotY=ptop+ph*.14;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    /* coins */
+    for(let i=coins.length-1;i>=0;i--){
+      const c=coins[i];c.y+=c.vy*dt;c.spin+=c.sp*dt;
+      if(c.y>slotY-c.r&&c.y<slotY+ph*.25&&Math.abs(c.x-slotX)<pw*.42){
+        coins.splice(i,1);score+=c.v;pig.bump=1;pops.push({x:c.x,y:slotY-10,v:c.v,a:1});
+        if(score>best){best=score;localStorage.setItem("stz-pig-best",best);bestEl.textContent=fmt(best);}continue;
       }
-    };requestAnimationFrame(step);
+      if(c.y-c.r>H){coins.splice(i,1);continue;}
+      const s=sprite(c.v,Math.round(c.r)),sx=Math.abs(Math.cos(c.spin))*.75+.25,d=s.width/dpr;
+      ctx.save();ctx.translate(c.x,c.y);ctx.scale(sx,1);ctx.drawImage(s,-d/2,-d/2,d,d);ctx.restore();
+    }
+    /* pig: squash on catch */
+    if(pigImg.complete&&pigImg.naturalWidth){
+      const b=Math.sin(pig.bump*Math.PI)*pig.bump;
+      ctx.save();ctx.translate(pcx,pbot);ctx.rotate(pig.tilt);ctx.scale((pig.face>0?-1:1)*(1+b*.08),1-b*.09);
+      ctx.drawImage(pigImg,-pw/2,-ph,pw,ph);ctx.restore();
+    }
+    /* +₹ pops */
+    ctx.textAlign="center";ctx.font=`700 ${Math.round(coinR()*1.1)}px "Bricolage Grotesque",sans-serif`;
+    for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.y-=dt*60;p.a-=dt*1.4;if(p.a<=0){pops.splice(i,1);continue;}
+      ctx.globalAlpha=p.a;ctx.fillStyle="#F6D57E";ctx.fillText("+₹"+p.v,p.x,p.y);}
+    ctx.globalAlpha=1;
+    if(shown!==score){shown=score;scoreEl.textContent=fmt(score);}
+    raf=requestAnimationFrame(frame);
   }
-  function bind(c){
-    let d=null;
-    c.addEventListener("pointerdown",e=>{
-      e.preventDefault();c.setPointerCapture(e.pointerId);
-      const r=c.getBoundingClientRect();d={sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false,w:r.width,x:r.left,y:r.top};
-    });
-    c.addEventListener("pointermove",e=>{
-      if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;
-      if(!d.moved&&Math.hypot(dx,dy)>6){d.moved=true;c.style.zIndex=5;c.style.transition="none";}
-      if(d.moved){c.style.transform=`translate3d(${dx}px,${dy}px,0) scale(1.08) rotate(${dx*.2}deg)`;box.classList.toggle("over",overPig(e.clientX,e.clientY));}
-    });
-    const up=e=>{
-      if(!d)return;const dd=d;d=null;box.classList.remove("over");
-      const r=c.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
-      if(!dd.moved||overPig(e.clientX,e.clientY)){launch(c,cx,cy);}
-      else{c.style.transition="transform .45s cubic-bezier(.3,1.5,.5,1)";c.style.transform="";c.style.zIndex="";}
-    };
-    c.addEventListener("pointerup",up);c.addEventListener("pointercancel",()=>{d=null;c.style.transform="";box.classList.remove("over")});
-    c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const r=c.getBoundingClientRect();launch(c,r.left+r.width/2,r.top+r.height/2);}});
-    c.addEventListener("click",e=>e.preventDefault());
-  }
-  function launch(c,cx,cy){
-    if(c._gone)return;c._gone=1;
-    const fly=c.cloneNode(true);fly.classList.remove("spawn");fly.classList.add("fly");fly._h=c.offsetWidth/2;
-    fly.style.transform=`translate3d(${cx-fly._h}px,${cy-fly._h}px,0)`;document.body.appendChild(fly);
-    const holder=document.createElement("span");holder.style.cssText=`width:${c.offsetWidth}px;height:${c.offsetWidth}px;display:block`;c.replaceWith(holder);
-    deposit(fly,cx,cy,+c.dataset.v,holder);
-  }
-  const shake=()=>{pig.classList.remove("shake","bump");void pig.offsetWidth;pig.classList.add("shake");};
-  pig.addEventListener("click",shake);pig.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();shake()}});
-  sec._wake=()=>{};
+  const wake=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame);}};sec._wake=wake;
+  const start=()=>{if(!live){live=true;box.classList.add("live");spawnT=0;}};
+  let rect=null;addEventListener("scroll",()=>rect=null,{passive:true});
+  const aim=e=>{const r=rect||(rect=box.getBoundingClientRect());pig.tx=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width));start();wake();};
+  box.addEventListener("pointermove",aim);box.addEventListener("pointerdown",aim);
+  /* keyboard */
+  const keys={};box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();keys[e.key]=1;start();step();}});
+  box.addEventListener("keyup",e=>{keys[e.key]=0});
+  const step=()=>{if(!keys.ArrowLeft&&!keys.ArrowRight)return;pig.tx=Math.max(.06,Math.min(.94,pig.tx+(keys.ArrowRight?.025:-.025)));wake();requestAnimationFrame(step);};
+  let lw=0;new ResizeObserver(()=>{if(box.clientWidth!==lw||!H){lw=box.clientWidth;rect=null;size();wake();}}).observe(box);
+  pigImg.onload=wake;
 }
-
 /* ============ 4. CANDLES ============ */
 {
   const cw=$("#cw"),cv=$("#cv"),ctx=cv.getContext("2d"),sec=cw.closest("[data-sec]");
