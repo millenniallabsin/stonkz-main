@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stonkzz Daily</title>
+<meta name="description" content="A daily report on the Indian market, every trading day: NIFTY, global cues, FII/DII flows, gold and silver, and the news that matters. On your phone by 8:00 AM IST.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070708">
+<link rel="icon" type="image/png" href="shared/favicon.png">
+<link rel="apple-touch-icon" href="shared/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stonkzz Daily">
+<meta property="og:title" content="Stonkzz Daily: know the market before it opens">
+<meta property="og:description" content="A daily report on the Indian market, on your phone by 8:00 AM IST.">
+<meta property="og:image" content="https://www.stonkzz.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@stonkz_daily">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   05 POP-UP · v3 · HERO PART
+   The paper on a glowing dark table: one flip (cover → A1), then the
+   ticker tape. The turning leaf is built from baked textures of the
+   paper (shared/paper/*.webp, made by parts/bake-paper.js), so no live
+   text is cloned into the strips. Everything here is prefixed hx- or
+   scoped under .hx-pv / #hx-…, so nothing leaks into the sections below.
+   Type: Stonkzz Design Language Ed.02 (Bricolage 700 normal width for
+   headlines, Hanken 400–600 for body and UI, Plex Mono 500 caps labels).
+   ============================================================ */
+html,body{overflow-x:clip}
+body{margin:0;background:#070708}
+
+/* ---------------- nav: the base nav, fixed on a dark glass strip ---------------- */
+.hx-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,7,8,.8);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.10);box-shadow:0 8px 24px -16px rgba(0,0,0,.8);font-family:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.hx-nav-in{box-sizing:border-box;max-width:1180px;height:64px;margin:0 auto;padding:0 max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.hx-brand{font-family:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:1.28rem;letter-spacing:-.03em;line-height:1.03;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.hx-brand span{background:linear-gradient(180deg,#FFFFFF,#BFC3C0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-brand img{width:26px;height:33px;display:block;filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
+.hx-links{display:none;gap:2rem;list-style:none;margin:0;padding:0}
+.hx-links a{font-size:.92rem;font-weight:500;color:#B4B4AD;text-decoration:none;transition:color .2s}
+.hx-links a:hover{color:#F3F3EF}
+@media(min-width:960px){.hx-links{display:flex}}
+.hx-cta{font-weight:600;font-size:.92rem;color:#03170B;text-decoration:none;background:linear-gradient(180deg,#43F27C,#12A845);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.62em 1.35em;box-shadow:0 8px 24px -6px rgba(37,224,101,.42),inset 0 1px 0 rgba(255,255,255,.4);transition:filter .2s}
+.hx-cta:hover{filter:brightness(1.06)}
+@media(max-width:639px){.hx-cta{display:none}}
+.hx-nav a:focus-visible{outline:2px solid #25E065;outline-offset:3px;border-radius:6px}
+
+/* ---------------- newsprint tokens, only inside the paper ---------------- */
+.hx-pv{
+  --ground:#F3F3EF;--card:#FFFFFF;--paper:#FCFCF9;--ink:#070708;--ink-2:#26261F;--muted:#5E5E58;--hair:rgba(7,7,8,.16);
+  --green:#12A845;--green-txt:#0B7A33;--red:#C21B1B;
+  --fd:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--fb:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --logo-filter:drop-shadow(0 0 .6px rgba(7,7,8,.75)) drop-shadow(0 0 .6px rgba(7,7,8,.5)) drop-shadow(0 2px 3px rgba(7,7,8,.22));
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05  0 0 0 0 .05  0 0 0 0 .03  0 0 0 .075 0'/></filter><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 -.02'/></filter><rect width='100%' height='100%' filter='url(%23g)'/><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  font-family:var(--fb);font-weight:400;
+}
+.hx-pv img{max-width:100%;height:auto;display:block}
+.hx-pv a{color:inherit}
+.hx-pv p,.hx-pv figure,.hx-pv h1,.hx-pv h2,.hx-pv h3,.hx-pv ol,.hx-pv ul{margin:0}
+/* headlines: Bricolage 700, normal width, -3% to -3.5% tracking, leading 1.03 */
+.hx-pv h1,.hx-pv h2,.hx-pv h3{font-family:var(--fd);font-weight:700;letter-spacing:-.03em;line-height:1.03;color:var(--ink);text-wrap:balance}
+/* labels: Plex Mono 500 caps, +6..22% tracking, never under 10px */
+.hx-pv .mono,.hx-pv .kicker,.hx-pv .serial,.hx-pv .ptag,.hx-pv .gs,.hx-pv .micro,.hx-pv .pnote,.hx-pv figcaption,.hx-pv .edition,.hx-pv .ear span,.hx-pv .index a span,.hx-pv .pticker-item,.hx-pv .heat-legend,.hx-folio{font-family:var(--fm);font-weight:500;text-transform:uppercase}
+.hx-pv .pic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hx-pv .kicker{font-size:max(10px,.647em);letter-spacing:.18em;color:var(--muted)}
+.hx-pv .serial{font-size:max(10px,.647em);letter-spacing:.14em;color:var(--red);white-space:nowrap}
+.hx-pv .l1{color:var(--ink)}
+.hx-pv .l2{color:var(--green)}
+.hx-pv .up{color:var(--green-txt)}
+.hx-pv .dn{color:var(--red)}
+.hx-pv .phl{letter-spacing:-.035em}
+.hx-pv .phl .ln{display:block}
+.hx-pv .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px;padding:.8em 1.35em;font-family:var(--fb);font-weight:600;font-size:max(12px,.941em);line-height:1.1;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.hx-pv .pbtn-primary{background:var(--ink);color:var(--ground)}
+.hx-pv .pbtn-primary:hover{background:var(--green);color:#fff}
+.hx-pv .pbtn-light{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hx-pv .pbtn-light:hover{background:var(--ink);color:var(--ground)}
+
+/* masthead (the closed cover) */
+.hx-pv .cover{display:flex;flex-direction:column;height:100%}
+.hx-pv .edition{display:grid;grid-template-columns:1fr auto 1fr;gap:1em;align-items:center;font-size:max(10px,.647em);letter-spacing:.14em;color:var(--muted);padding-bottom:.8em}
+.hx-pv .edition .c{color:var(--ink);text-align:center}
+.hx-pv .edition .r{text-align:right}
+.hx-pv .rule3{height:3px;background:var(--ink)}
+.hx-pv .plate{display:flex;flex-direction:column;align-items:center;padding:1em 0 .6em}
+.hx-pv .plate-logo{width:2.1em;height:auto;filter:var(--logo-filter);margin-bottom:.45em}
+.hx-pv .nameplate{display:inline-block;text-align:center;text-decoration:none;font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1.03;white-space:nowrap;font-size:3.5em;color:var(--ink)}
+.hx-pv .microtext{height:1.3em;background:url("shared/microtext-paper.svg") left center/90em 1.3em repeat-x;opacity:.45}
+.hx-pv .ears{display:flex;justify-content:space-between;gap:1em;padding:.8em 0 .9em;border-bottom:1px solid var(--ink)}
+.hx-pv .ear{display:flex;flex-direction:column;line-height:1.5;text-decoration:none}
+.hx-pv .ear span{font-size:max(10px,.647em);letter-spacing:.14em;color:var(--muted)}
+.hx-pv .ear b{font-family:var(--fd);font-weight:700;font-size:1.765em;letter-spacing:-.03em;color:var(--ink);line-height:1.03;margin:.12em 0}
+.hx-pv .ear-r{text-align:right;align-items:flex-end}
+.hx-pv .ear-r .go{color:var(--green-txt)}
+.hx-pv .cover-mid{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:9em;padding:1.2em 0}
+.hx-pv .cover-ros{position:absolute;left:50%;top:50%;width:min(26em,100%);aspect-ratio:1;transform:translate(-50%,-50%);background:url("shared/rosette-paper.svg") center/contain no-repeat;opacity:.34;pointer-events:none}
+.hx-pv .motto{position:relative;font-family:var(--fd);font-weight:700;font-size:2.06em;letter-spacing:-.03em;line-height:1.03;text-align:center;max-width:11em;color:var(--ink)}
+.hx-pv .motto b{color:var(--green);font-weight:700;display:block}
+.hx-pv .index{border-top:1px solid var(--ink);border-bottom:3px solid var(--ink)}
+.hx-pv .index ul{display:flex;justify-content:center;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.hx-pv .index a{display:flex;align-items:baseline;gap:.5em;padding:.65em .9em;text-decoration:none;font-family:var(--fb);font-weight:600;font-size:max(12px,.882em);white-space:nowrap}
+.hx-pv .index a:hover{color:var(--green-txt)}
+.hx-pv .index a span{font-size:max(10px,.647em);letter-spacing:.12em;color:var(--muted)}
+.hx-pv .pticker{overflow:hidden;border-bottom:1px solid var(--hair);padding:.45em 0}
+.hx-pv .pticker-track{display:flex;flex-wrap:wrap;justify-content:center}
+.hx-pv .pticker-item{font-size:max(10px,.647em);letter-spacing:.12em;padding:.35em .75em;white-space:nowrap;display:inline-flex;align-items:center;gap:1.1em;color:var(--ink)}
+.hx-pv .pticker-item::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+
+/* A1 left page: the base site's hero copy, set as the lead story, plus two printed data boxes */
+.hx-pv .lead-story{display:flex;flex-direction:column;gap:1.05em}
+.hx-pv .lead-story h1{font-size:4.588em;letter-spacing:-.035em;line-height:1.03}
+.hx-desk .hx-pv .phl .ln,.hx-desk .phl .ln{white-space:nowrap}
+.hx-pv .pen{position:relative;display:inline-block}
+.hx-pv .pen svg{position:absolute;left:0;right:0;bottom:-.06em;width:100%;height:.16em;overflow:visible}
+.hx-pv .pen path{fill:none;stroke:var(--green);stroke-width:3.2;stroke-linecap:round}
+.hx-pv .deck{columns:2;column-gap:1.5em;font-size:max(12px,1.176em);line-height:1.6;color:var(--ink-2);column-rule:1px solid var(--hair);padding-top:.7em;border-top:1px solid var(--ink)}
+.hx-pv .deck p{max-width:56ch}
+.hx-pv .dropcap::first-letter{float:left;font-family:var(--fd);font-weight:700;font-size:3.4em;line-height:.86;padding:.06em .08em 0 0;color:var(--green)}
+.hx-pv .actions{display:flex;gap:.65em;flex-wrap:wrap}
+.hx-pv .micro{font-size:max(10px,.647em);letter-spacing:.1em;color:var(--muted);margin-top:-.3em;line-height:1.5}
+.hx-pv .proof{display:flex;align-items:center;gap:.6em;padding-top:.75em;border-top:1px solid var(--hair);font-size:max(12px,.941em);line-height:1.5;color:var(--ink)}
+.hx-pv .proof b{font-weight:600}
+.hx-pv .proof .pic{color:var(--red);width:1.3em;height:1.3em}
+.hx-pv .lboxes{display:grid;grid-template-columns:1fr 1fr;gap:.9em}
+.hx-pv .pbox{border:1px solid var(--hair);border-top:2px solid var(--ink);background:rgba(255,255,255,.55);padding:.8em .85em .75em;display:flex;flex-direction:column;gap:.4em;min-width:0}
+.hx-pv .ptag{font-size:max(10px,.647em);letter-spacing:.16em;color:var(--muted)}
+.hx-pv .pbox h3{font-size:max(21px,1.235em)}
+.hx-pv .pbox p{font-size:max(12px,.824em);line-height:1.5;color:var(--muted)}
+.hx-pv .pgauge{display:block;width:100%;max-width:9.5em;margin:.2em auto 0}
+.hx-pv .gv{font-family:var(--fd);font-weight:700;font-size:1.06em;letter-spacing:-.03em;line-height:1.03;color:var(--green-txt);text-align:center}
+.hx-pv .gs{font-size:max(10px,.647em);letter-spacing:.12em;color:var(--muted);text-align:center}
+.hx-pv .pflow{display:grid;gap:.45em;margin-top:.25em}
+.hx-pv .pflow-row{display:grid;grid-template-columns:2.4em 1fr;align-items:center;gap:.5em;font-family:var(--fm);font-weight:500;font-size:max(10px,.706em);letter-spacing:.08em;text-transform:uppercase}
+.hx-pv .pflow-bar{height:.8em;border-radius:999px;background:var(--ground);border:1px solid var(--hair);overflow:hidden}
+.hx-pv .pflow-bar i{display:block;height:100%;border-radius:999px}
+.hx-pv .pflow-bar .b{background:var(--green)}
+.hx-pv .pflow-bar .s{background:var(--red)}
+.hx-pv .pflow-num{display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap;font-family:var(--fm);font-weight:500;font-size:max(10px,.706em);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+
+/* A1 right page: one intact front page as a tip-in, the contents column, the heatmap box */
+.hx-pv .front{display:flex;flex-direction:column;gap:1.1em}
+.hx-pv .fr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3em;align-items:stretch}
+.hx-pv .front-fig{display:flex;flex-direction:column;min-width:0;margin:0}
+.hx-pv .ptip{position:relative;width:100%;aspect-ratio:1600/2265;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(7,7,8,.12),0 2px 3px rgba(7,7,8,.16),0 .9em 1.8em -.8em rgba(7,7,8,.42)}
+.hx-pv .ptip-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.hx-pv .front-fig figcaption{display:flex;flex-direction:column;gap:.25em;margin-top:.8em;padding-top:.5em;border-top:1px solid var(--hair);font-size:max(10px,.647em);letter-spacing:.12em;line-height:1.5;color:var(--muted)}
+.hx-pv .front-fig figcaption .serial{font-size:1em}
+.hx-pv .cap1>span{display:inline-block;white-space:nowrap}
+.hx-pv .pindex{border-top:3px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.hx-pv .pindex h3{font-size:max(21px,1.4em);text-transform:uppercase;padding:.35em 0 .15em}
+.hx-pv .pindex .kicker{padding-bottom:.6em;border-bottom:1px solid var(--ink)}
+.hx-pv .pindex ol{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.hx-pv .pindex li{display:flex;align-items:baseline;gap:.4em;padding:.2em 0;border-bottom:1px solid var(--hair);font-family:var(--fb);font-weight:600;font-size:max(12px,.824em);line-height:1.35;color:var(--ink)}
+.hx-pv .pindex li i{flex:1;border-bottom:1px dotted rgba(7,7,8,.35);transform:translateY(-.25em)}
+.hx-pv .pindex li b{font-family:var(--fm);font-size:max(10px,.857em);font-weight:500;letter-spacing:.06em;color:var(--red);font-variant-numeric:tabular-nums}
+.hx-pv .heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:.2em}
+.hx-pv .heat div{font-family:var(--fm);font-weight:500;font-size:max(10px,.647em);padding:.5em .45em;min-width:0;border-radius:.35em;font-variant-numeric:tabular-nums;line-height:1.35}
+.hx-pv .heat b{display:block;font-weight:500;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.hx-pv .heat .p3{background:#12A845;color:#fff}
+.hx-pv .heat .p2{background:#BDE6C9;color:#073D1B}
+.hx-pv .heat .n3{background:#C21B1B;color:#fff}
+.hx-pv .heat .n2{background:#F0C6C1;color:#5A0C0C}
+.hx-pv .heat-legend{display:flex;align-items:center;gap:.6em;margin-top:.35em;font-size:max(10px,.6em);letter-spacing:.06em;color:var(--muted)}
+.hx-pv .heat-legend i{flex:1;height:4px;border-radius:999px;background:linear-gradient(90deg,#C21B1B,#F0C6C1,#E9E9E4,#BDE6C9,#12A845)}
+.hx-pv .pnote{display:flex;align-items:center;gap:.6em;text-wrap:balance;font-size:max(10px,.647em);letter-spacing:.08em;line-height:1.5;color:var(--muted);padding-top:.6em;border-top:1px solid var(--hair)}
+.hx-pv .pnote .d{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none}
+
+/* ---------------- the hero: a glowing dark table ---------------- */
+.hx-hero{position:relative;background:#070708}
+/* the pin is reserved in CSS so nothing moves when the paper is built: stage + 1.62 screens (desk) / 1.39 (phone) */
+.hx-scene{position:relative;height:262vh;height:262lvh}
+@media (max-width:999px),(max-height:559px){.hx-scene{height:239vh;height:239lvh}}
+@media (prefers-reduced-motion:reduce){.hx-scene{height:auto}}
+.hx-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#070708}
+.hx-table{position:absolute;inset:0;background:
+  radial-gradient(48% 42% at 50% 55%,rgba(255,255,255,.075),rgba(255,255,255,.02) 50%,rgba(255,255,255,0) 72%),
+  radial-gradient(150% 120% at 50% 50%,rgba(0,0,0,0) 42%,rgba(0,0,0,.72) 100%),
+  #070708}
+.hx-glow{position:absolute;left:-15%;right:-15%;top:-10%;bottom:-25%;pointer-events:none;background:
+  radial-gradient(46% 40% at 50% 58%,rgba(37,224,101,.34),rgba(37,224,101,.13) 48%,rgba(37,224,101,0) 74%),
+  radial-gradient(70% 60% at 50% 55%,rgba(37,224,101,.10),rgba(37,224,101,.035) 55%,rgba(37,224,101,0) 80%),
+  radial-gradient(34% 22% at 50% 96%,rgba(37,224,101,.24),rgba(37,224,101,0) 72%);
+  opacity:.7;will-change:transform,opacity;animation:hx-breathe 9s ease-in-out infinite}
+@keyframes hx-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07) translateY(-1.2%)}}
+.hx-pattern{position:absolute;left:-5%;right:-5%;bottom:-6%;height:66%;pointer-events:none;background:url("shared/patterns/field-03-sunrise.svg") center bottom/cover no-repeat;opacity:.26;-webkit-mask:radial-gradient(70% 90% at 50% 100%,#000 25%,transparent 75%);mask:radial-gradient(70% 90% at 50% 100%,#000 25%,transparent 75%)}
+.hx-grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hx-cam{position:absolute;left:0;right:0;top:64px;bottom:0;perspective:var(--persp,2400px);perspective-origin:50% 30%}
+.hx-book{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;opacity:0;transition:opacity .35s ease}
+.hx-built .hx-book{opacity:1}
+.hx-slot,.hx-turner,.hx-stack,.hx-shadow,.hx-cast,.hx-spine{position:absolute;transform-style:preserve-3d}
+.hx-shadow{border-radius:3px;pointer-events:none;will-change:transform,opacity}
+.hx-shadow-a{box-shadow:0 1px 1px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.55),0 10px 26px rgba(0,0,0,.6),0 30px 68px -10px rgba(0,0,0,.55)}
+.hx-shadow-b{box-shadow:0 24px 52px rgba(0,0,0,.55),0 60px 120px -20px rgba(0,0,0,.5);opacity:0}
+.hx-cast{pointer-events:none;opacity:0;will-change:transform,opacity;transform-origin:100% 50%;background:linear-gradient(270deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.08) 80%,rgba(0,0,0,0) 100%)}
+.hx-stack{background:var(--paper);transform:translateZ(-1.5px)}
+.hx-spine{pointer-events:none;transform:translateZ(.5px);opacity:0;background:linear-gradient(90deg,rgba(20,18,10,0),rgba(20,18,10,.16) 38%,rgba(20,18,10,.5) 49.5%,rgba(255,255,250,.5) 50.5%,rgba(20,18,10,.14) 62%,rgba(20,18,10,0))}
+/* live pages are laid out at a fixed design size and scaled as one, so they match the baked textures exactly */
+.hx-page{position:absolute;left:0;top:0;width:var(--dw);height:var(--dh);transform-origin:0 0;background:var(--paper) var(--grain);color:var(--ink);font-size:calc(17px * var(--fz,1));line-height:1.6;display:none;box-sizing:border-box;overflow:hidden}
+.hx-page *,.hx-page *::before,.hx-page *::after{box-sizing:border-box}
+.hx-page.hx-on,.hx-measure .hx-page,.hx-bake .hx-page{display:block}
+.hx-pg-in{position:absolute;inset:0;padding:26px 30px 24px;display:flex;flex-direction:column}
+.hx-phone .hx-pg-in,.hx-bake-phone .hx-pg-in{padding:20px 18px 17px}
+.hx-page[data-k=cover] .hx-pg-in{padding:26px 28px 22px}
+.hx-measure .hx-pg-body>*{flex:none;height:auto!important}
+.hx-folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2em 1em;font-size:max(10px,.647em);letter-spacing:.14em;color:var(--muted);padding-bottom:.7em;border-bottom:1px solid var(--ink);margin-bottom:1.15em;flex:none;line-height:1.5}
+.hx-folio b{color:var(--ink);font-weight:500}
+.hx-folio>span{white-space:nowrap}
+.hx-folio .hx-date{margin-left:auto}
+/* the folio date is live and appears only once the spread has landed */
+.hx-folio .hx-date{opacity:0;transition:opacity .45s ease}
+.hx-landed .hx-folio .hx-date{opacity:1}
+.hx-pg-body{flex:1;display:flex;flex-direction:column;min-height:0}
+.hx-pg-body>*{flex:1}
+.hx-pg-gut,.hx-pg-sh,.hx-ghost{position:absolute;inset:0;pointer-events:none}
+.hx-ghost{width:100%;height:100%;opacity:.042;filter:blur(.5px);transform:scaleX(-1)}
+.hx-side-l .hx-pg-gut{background:linear-gradient(270deg,rgba(20,18,10,.28),rgba(20,18,10,.1) 3%,rgba(20,18,10,.03) 8%,rgba(20,18,10,0) 14%),linear-gradient(90deg,rgba(20,18,10,.07),rgba(20,18,10,0) 2.5%)}
+.hx-side-r .hx-pg-gut{background:linear-gradient(90deg,rgba(20,18,10,.28),rgba(20,18,10,.1) 3%,rgba(20,18,10,.03) 8%,rgba(20,18,10,0) 14%),linear-gradient(270deg,rgba(20,18,10,.07),rgba(20,18,10,0) 2.5%)}
+.hx-side-p .hx-pg-gut{background:linear-gradient(180deg,rgba(20,18,10,.14),rgba(20,18,10,0) 2.5%)}
+.hx-pg-sh{opacity:0;will-change:transform,opacity;transform-origin:0 50%;background:linear-gradient(90deg,rgba(10,10,6,1) 0%,rgba(10,10,6,.62) 45%,rgba(10,10,6,.3) 78%,rgba(10,10,6,0) 100%)}
+.hx-side-p .hx-pg-sh{transform-origin:50% 0;background:linear-gradient(180deg,rgba(10,10,6,1) 0%,rgba(10,10,6,.62) 45%,rgba(10,10,6,.3) 78%,rgba(10,10,6,0) 100%)}
+/* the turning leaf: strips cut from the baked textures */
+.hx-turner{pointer-events:none}
+.hx-st{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.hx-face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;background-color:var(--paper);background-repeat:no-repeat}
+.hx-desk .hx-fb{transform:rotateY(180deg)}
+.hx-phone .hx-fb{transform:rotateX(180deg)}
+.hx-fsh{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+.hx-fd{background:#120F08}
+.hx-fl{background:#FFFFFA}
+.hx-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.2em;color:#9C9C95;pointer-events:none;transition:opacity .3s}
+.hx-hint i{width:1px;height:24px;background:linear-gradient(#F3F3EF,transparent)}
+.hx-mphone .hx-hint{display:none}
+
+/* page layouts */
+.hx-page[data-k=lead] .lead-story{justify-content:space-between}
+.hx-page[data-k=front] .front{justify-content:space-between}
+.hx-phone .deck,.hx-bake-phone .deck{columns:1}
+
+/* phones: the data boxes and the front page lie flat on the table under the paper */
+.hx-after{display:none;padding:6px 12px 36px;background:transparent;position:relative}
+@media (max-width:999px),(max-height:559px){.hx-after{display:block}}
+.hx-fail .hx-after{display:block}
+.hx-after-sheet{background:var(--paper) var(--grain);color:var(--ink);font-size:15px;line-height:1.6;padding:1.3em 1.15em 1.2em;box-shadow:0 2px 3px rgba(0,0,0,.55),0 30px 60px -24px rgba(0,0,0,.9),1px 1px 0 #EDEDE6,2px 2px 0 rgba(7,7,8,.25);transform:rotate(-.6deg);display:flex;flex-direction:column;gap:1.4em}
+.hx-after .fr-top{grid-template-columns:1fr}
+.hx-after .front-fig{padding:.2em 12% 0}
+
+/* fallback sheet (no JS, or the paper could not be built) */
+.hx-pdoc{display:none;padding:86px 14px 40px}
+.hx-fail .hx-pdoc{display:block}
+.hx-fail .hx-scene{display:none}
+.hx-psheet{max-width:1100px;margin:0 auto;background:var(--paper) var(--grain);color:var(--ink);padding:clamp(20px,4vw,52px);box-shadow:0 30px 70px -30px rgba(0,0,0,.9);font-size:clamp(14px,1.4vw,17px);line-height:1.6;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2.2em 3em;align-items:start}
+.hx-psheet>.cover{grid-column:1/-1;height:auto}
+.hx-psheet .cover-mid{min-height:12em}
+@media (max-width:560px){.hx-psheet .nameplate{font-size:9vw}.hx-psheet .deck{columns:1}.hx-psheet .lboxes{grid-template-columns:1fr}.hx-psheet .fr-top{grid-template-columns:1fr}}
+
+/* bake mode (parts/bake-paper.js): one face, flat, at its design size */
+.hx-bake{position:fixed;left:0;top:0;z-index:100000}
+.hx-bake .hx-page{position:relative}
+.hx-ghost-y{transform:scaleY(-1)}
+
+/* ---------------- the ticker tape (the seam to the page below) ---------------- */
+.hx-tape{position:relative;z-index:3;background:linear-gradient(180deg,#111213 0%,#0A0A0B 55%,#08080A 100%);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 -14px 34px -16px rgba(0,0,0,.9),0 12px 26px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.6);overflow:hidden;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-weight:500;color:#F3F3EF}
+.hx-tape::before,.hx-tape::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none}
+.hx-tape::before{top:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
+.hx-tape::after{bottom:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px)}
+.hx-tape-win{-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.hx-track{display:flex;width:max-content;animation:hx-tape 110s linear infinite;will-change:transform}
+@keyframes hx-tape{to{transform:translateX(-50%)}}
+.hx-q{display:inline-flex;align-items:baseline;gap:.7em;padding:1.05rem 1.35rem;border-right:1px solid rgba(255,255,255,.09);white-space:nowrap;font-size:13px;letter-spacing:.02em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hx-q b{font-weight:500;font-size:11px;letter-spacing:.14em;color:#A4A49D}
+.hx-q .hx-v{font-weight:500;color:#DCDFDC}
+.hx-q .hx-c{font-weight:500;font-size:12px;letter-spacing:.06em}
+.hx-up .hx-c{color:#25E065;text-shadow:0 0 12px rgba(37,224,101,.45)}
+.hx-dn .hx-c{color:#FF4747;text-shadow:0 0 12px rgba(255,71,71,.4)}
+.hx-flat .hx-c{color:#9C9C95}
+.hx-stamp{display:inline-flex;align-items:center;gap:.6em;padding:1.05rem 1.35rem;border-right:1px solid rgba(255,255,255,.12);white-space:nowrap;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#DCDFDC;background:rgba(255,255,255,.035)}
+.hx-stamp i{width:7px;height:7px;border-radius:50%;background:#FF4747;box-shadow:0 0 10px rgba(255,71,71,.7)}
+.hx-rd .hx-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+.hx-rd .hx-tape-win{-webkit-mask:none;mask:none}
+.hx-rd .hx-q,.hx-rd .hx-stamp{padding:.7rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.hx-rd .hx-glow{animation:none}
+@media (prefers-reduced-motion:reduce){.hx-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.hx-tape-win{-webkit-mask:none;mask:none}.hx-glow{animation:none}.hx-book{transition:none}}
+@media (max-width:600px){.hx-q{padding:.9rem 1.05rem}.hx-stamp{padding:.9rem 1.05rem}}
+
+/* ============================================================
+   BANKNOTE PAPER (Dec 2026): the paper on the table now prints like
+   The Stonkzz Daily in paper/: banknote stock, green line print,
+   a framed edge with microprint, medallions and red serials, the
+   blackletter mast and the engraved STONKZZ DAILY block.
+   ============================================================ */
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:600 800;font-stretch:62.5% 100%;font-display:swap;src:url(shared/fonts/noto-serif-display-latin-ext-10.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:600 800;font-stretch:62.5% 100%;font-display:swap;src:url(shared/fonts/noto-serif-display-latin-11.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'UnifrakturMaguntia';font-style:normal;font-weight:400;font-display:swap;src:url(shared/fonts/unifrakturmaguntia-latin-12.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.hx-pv{--paper:#EFEBE3;--paper-2:#E5E0D6;--ink:#1A1A18;--ink-2:#45423E;--muted:#6F6B65;--hair:rgba(26,26,24,.2);--rule:rgba(26,26,24,.8);--g:#0B6B30;
+  --head:'Noto Serif Display',Georgia,serif;--black:'UnifrakturMaguntia',Georgia,serif;--bw:10px;--bo:4px}
+.hx-page,.hx-after-sheet,.hx-psheet{background:var(--paper)}
+.hx-pv .l2,.hx-pv .motto b{color:var(--g)}
+.hx-pv .pen svg{display:none}
+.hx-pv .dropcap::first-letter{color:var(--g)}
+.hx-pv .pbtn{border-radius:4px;font-family:var(--fd);font-weight:700}
+.hx-pv .pbtn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hx-pv .pbtn-primary:hover{background:transparent;color:var(--ink)}
+.hx-pv .pbtn-light{border-color:var(--ink)}
+.hx-pv .pbox{background:rgba(239,235,227,.62);border-color:var(--hair);border-top-color:var(--ink)}
+.hx-pv .up{color:var(--g)}
+
+/* the paper stock: line print strongest at the edges, grain, a green tint, rosette watermarks */
+.hx-pv .tx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hx-pv .tx i{position:absolute;display:block}
+.hx-pv .gf{inset:0}
+.hx-pv .gf::before{content:"";position:absolute;inset:0;background:url(shared/bank/field.svg) 0 0/320px 120px;opacity:.34}
+.hx-pv .gf::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 66% at 50% 50%,rgba(239,235,227,.72) 30%,rgba(239,235,227,0) 100%)}
+.hx-pv .tx::before{content:"";position:absolute;inset:0;z-index:1;background:url(shared/bank/grain-0.webp),url(shared/bank/grain-1.webp),radial-gradient(130% 95% at 50% 42%,rgba(90,68,30,0) 60%,rgba(90,68,30,.08) 100%);background-size:240px 240px,700px 700px,100% 100%}
+.hx-pv .tint{inset:0;z-index:2;background:radial-gradient(60% 40% at 100% 100%,rgba(18,168,69,.09),rgba(18,168,69,0) 70%),radial-gradient(50% 35% at 0 0,rgba(18,168,69,.06),rgba(18,168,69,0) 70%)}
+.hx-pv .wm{z-index:3;bottom:0;right:0;width:118%;aspect-ratio:1;background:url(shared/bank/rosette-green.webp) center/contain no-repeat;opacity:.17;transform:translate(40%,42%)}
+.hx-pv .wm2{z-index:3;top:0;left:0;width:70%;aspect-ratio:1;background:url(shared/bank/rosette-green.webp) center/contain no-repeat;opacity:.1;transform:translate(-46%,-30%)}
+.hx-side-l .tint,.hx-side-l .wm,.hx-side-l .wm2{transform:none}
+.hx-side-l .tint{transform:scaleX(-1)}
+.hx-side-l .wm{right:auto;left:0;transform:translate(-40%,42%)}
+.hx-side-l .wm2{left:auto;right:0;transform:translate(46%,-30%)}
+
+/* the edge of the note */
+.hx-pv .bn{position:absolute;inset:0;pointer-events:none;z-index:4}
+.hx-pv .bn i{position:absolute;display:block;font-style:normal}
+.hx-pv .bn .bl,.hx-pv .bn .br{top:var(--bo);bottom:var(--bo);width:var(--bw);background:url(shared/bank/band-v.svg) 0 0/100% auto repeat-y}
+.hx-pv .bn .bl{left:var(--bo)}.hx-pv .bn .br{right:var(--bo)}
+.hx-pv .bn .mt,.hx-pv .bn .mb{left:calc(var(--bo) + var(--bw));right:calc(var(--bo) + var(--bw));height:var(--bw);overflow:hidden;white-space:nowrap;text-align:center;font:600 calc(var(--bw)*.5)/var(--bw) var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--green);border-block:.6px solid rgba(18,168,69,.7)}
+.hx-pv .bn .mt{top:var(--bo)}.hx-pv .bn .mb{bottom:var(--bo)}
+.hx-pv .bn .ir{inset:calc(var(--bo) + var(--bw) + 3px);border:1px solid rgba(18,168,69,.55)}
+.hx-pv .bn .md{width:calc(var(--bw)*2.6);aspect-ratio:1;background:url(shared/bank/medal.svg) center/contain no-repeat;transform:translate(-50%,-50%)}
+.hx-pv .bn .m1{left:calc(var(--bo) + var(--bw)/2);top:calc(var(--bo) + var(--bw)/2)}
+.hx-pv .bn .m2{left:calc(100% - var(--bo) - var(--bw)/2);top:calc(var(--bo) + var(--bw)/2)}
+.hx-pv .bn .m3{left:calc(var(--bo) + var(--bw)/2);top:calc(100% - var(--bo) - var(--bw)/2)}
+.hx-pv .bn .m4{left:calc(100% - var(--bo) - var(--bw)/2);top:calc(100% - var(--bo) - var(--bw)/2)}
+.hx-pv .bn .sn{height:var(--bw);padding:0 6px;background:var(--paper);font:600 calc(var(--bw)*.8)/var(--bw) var(--fm);letter-spacing:.08em;color:var(--red)}
+.hx-pv .bn .s1{top:var(--bo);left:calc(var(--bo) + var(--bw)*2.4)}
+.hx-pv .bn .s2{bottom:var(--bo);right:calc(var(--bo) + var(--bw)*2.4)}
+/* the print keeps clear of the frame */
+.hx-pg-in{z-index:1}
+.hx-pv .hx-pg-in,.hx-page[data-k=cover] .hx-pg-in{padding:calc(var(--bo) + var(--bw) + 12px) calc(var(--bo) + var(--bw) + 14px)}
+.hx-phone .hx-pg-in,.hx-bake-phone .hx-pg-in,.hx-phone .hx-page[data-k=cover] .hx-pg-in{padding:calc(var(--bo) + var(--bw) + 10px) calc(var(--bo) + var(--bw) + 10px)}
+.hx-pg-gut,.hx-pg-sh{z-index:5}
+
+/* folios: the blackletter name, like the pages of paper/ */
+.hx-pv .hx-folio{text-transform:none;letter-spacing:.03em;align-items:baseline;border-bottom-color:var(--rule)}
+.hx-pv .hx-folio b{font:400 1.3em/1 var(--black);letter-spacing:0;color:var(--ink)}
+
+/* the front page: site bar, nav, the engraved name block */
+.hx-pv .bk-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em;padding-bottom:.55em}
+.hx-pv .bk-bar .loc{font-size:max(11px,.82em);color:var(--ink-2)}
+.hx-pv .bk-mast{display:flex;align-items:center;gap:.4em;text-decoration:none;color:var(--ink)}
+.hx-pv .bk-mast img{width:1.05em;height:auto;display:block}
+.hx-pv .bk-mast span{font:400 1.45em/1 var(--black);white-space:nowrap}
+.hx-pv .bk-btn{justify-self:end;font:700 max(11px,.8em)/1 var(--fd);color:var(--paper);background:var(--ink);border-radius:4px;padding:.75em 1em;text-decoration:none;white-space:nowrap}
+.hx-pv .bk-nav{display:flex;justify-content:center;gap:1.6em;border-top:1px solid var(--hair);border-bottom:1.5px solid var(--ink);padding:.55em 0}
+.hx-pv .bk-nav a{font:600 max(11px,.86em) var(--fd);text-decoration:none;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+.hx-pv .bk-nav a:hover{color:var(--ink)}
+.hx-pv .bk-block{margin-top:.9em;background:url(shared/bank/field-dark.svg) 0 0/320px 120px,var(--ink);overflow:hidden;display:flex;justify-content:center}
+.hx-pv .bk-block .nameplate{font-family:var(--head);font-stretch:62.5%;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:.84;padding:.06em 0 .02em;color:var(--paper);font-size:3.5em}
+.hx-pv .bk-dbl{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:.35em}
+.hx-pv .cover .ears{border-bottom:1px solid var(--rule)}
+.hx-pv .cover-ros{background-image:url(shared/bank/rosette-green.webp);opacity:.3}
+.hx-pv .cover .pticker{border-top:1.5px solid var(--ink);border-bottom:0;margin-top:auto}
+.hx-pv .pticker-item::after{background:var(--g)}
+/* the report on the front page sits on a faint banknote rosette, as in paper/ */
+.hx-pv .front-fig{position:relative;isolation:isolate}
+.hx-pv .front-fig::before{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(shared/bank/rosette-green.webp) center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
+
+/* the flat sheet on phones and the no-script sheet print on the same stock */
+.hx-after-sheet,.hx-psheet{position:relative;overflow:hidden;padding:calc(var(--bo) + var(--bw) + 16px) calc(var(--bo) + var(--bw) + 14px)!important}
+.hx-after-sheet>.blk,.hx-after-sheet>.lboxes,.hx-psheet>.blk{position:relative;z-index:1}
+/* phones: as in paper/ on a narrow page, the place name drops out and the nav spreads */
+.hx-phone .bk-bar{grid-template-columns:auto 1fr auto}
+.hx-phone .bk-bar .loc{display:none}
+.hx-phone .bk-mast span{font-size:1.3em}
+.hx-phone .bk-btn{padding:.7em .85em}
+.hx-phone .bk-nav{justify-content:space-between;gap:.6em}
+.hx-phone .bk-nav a{font-size:max(11px,.8em)}
+
+
+/* ============================================================
+   STONKZZ DAILY · everything below the hero
+   NIGHT variant: #below, #close and #footer all sit on Night
+   Every selector is scoped under #below, #close or #footer.
+   Tokens live on those three ids; nothing relies on :root.
+   ============================================================ */
+
+/* ---------- tokens ---------- */
+#below,#close,#footer{
+  --p-bg:#070708; --p-ink:#F3F3EF; --p-soft:#C3C3BC; --p-mute:#9C9C95;
+  --p-card:rgba(255,255,255,.045); --p-line:rgba(255,255,255,.10); --p-rule:#F3F3EF;
+  --p-surface:#111213; --p-green:#25E065; --p-green-t:#25E065; --p-red:#FF4747; --p-gold:#E2B23E;
+  --p-glow:0 0 28px rgba(37,224,101,.55);
+}
+#below,#close,#footer{
+  --p-d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --p-t:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --p-m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --p-ease:cubic-bezier(.2,.7,.2,1);
+  position:relative;
+  background:var(--p-bg); color:var(--p-ink);
+  font-family:var(--p-t); font-size:17px; line-height:1.6; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+#below *,#close *,#footer *,
+#below *::before,#close *::before,#footer *::before,
+#below *::after,#close *::after,#footer *::after{box-sizing:border-box}
+:is(#below,#close,#footer) :is(h2,h3,h4,p,ul,ol,figure){margin:0}
+:is(#below,#close,#footer) :is(ul,ol){padding:0;list-style:none}
+:is(#below,#close,#footer) img{display:block;max-width:100%;height:auto}
+:is(#below,#close,#footer) :is(a,button,summary):focus-visible{outline:3px solid var(--p-green);outline-offset:3px}
+#below :is(#how,#inside,#rules,#pricing,#team,#faq),#close{scroll-margin-top:80px}
+#below .b-sprite{position:absolute;width:0;height:0;overflow:hidden}
+:is(#below,#footer) .b-ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- layout primitives ---------- */
+:is(#below,#close,#footer) .b-wrap{
+  width:100%; max-width:1180px; margin-inline:auto;
+  padding-inline:max(clamp(20px,4.4vw,64px),env(safe-area-inset-left)) max(clamp(20px,4.4vw,64px),env(safe-area-inset-right));
+}
+#below .b-sec{padding-block:clamp(72px,8vw,120px);position:relative}
+#below .b-sec + .b-sec{border-top:1px solid var(--p-line)}
+
+/* ---------- headline: two lines, line 1 ink, line 2 green ---------- */
+:is(#below,#close) .b-h2{
+  font-family:var(--p-d); font-weight:700; font-optical-sizing:auto;
+  font-size:clamp(2.3rem,4.6vw,4.2rem); line-height:1.03; letter-spacing:-.032em;
+  text-wrap:balance; color:var(--p-ink);
+}
+:is(#below,#close) .b-h2 span{display:block}
+:is(#below,#close) .b-h2 .l1{color:#E9EBE7;background:linear-gradient(180deg,#FFFFFF,#BFC3C0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:is(#below,#close) .b-h2 .l2{color:var(--p-green);text-shadow:0 0 26px rgba(37,224,101,.34)}
+#below .b-h2.is-red .l2{color:var(--p-red);text-shadow:0 0 28px rgba(255,71,71,.35)}
+#close .b-h2 .l2{text-shadow:var(--p-glow)}
+:is(#below,#close) .b-lead{font-size:clamp(1.125rem,1.4vw + .6rem,1.25rem);line-height:1.6;color:var(--p-soft);max-width:560px}
+
+/* ---------- reveals (state is added by JS only; visible by default) ---------- */
+:is(#below,#close) .rv{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .75s var(--p-ease);transition-delay:var(--rd,0s)}
+:is(#below,#close) .rv.in{opacity:1;transform:none}
+
+/* ---------- buttons ---------- */
+:is(#below,#close) .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  font:600 1rem/1 var(--p-t);padding:1.05em 1.7em;border-radius:999px;
+  border:1.5px solid var(--p-ink);cursor:pointer;text-decoration:none;
+  transition:background .2s,color .2s,transform .2s var(--p-ease);
+}
+:is(#below,#close) .btn .arw{transition:transform .25s var(--p-ease)}
+:is(#below,#close) .btn:hover .arw{transform:translateX(4px)}
+:is(#below,#close) .btn-primary{background:#25E065;border-color:#25E065;color:#070708;box-shadow:var(--p-glow)}
+:is(#below,#close) .btn-primary:hover{background:#4CEE80;border-color:#4CEE80}
+#below .btn-ghost{background:transparent;color:var(--p-ink);border-color:rgba(243,243,239,.55)}
+#below .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--p-ink)}
+
+/* =====================================================================
+   A · THE PROBLEM, THEN THE FIX
+   ===================================================================== */
+#below .how{padding-top:clamp(72px,8vw,120px)}
+#below .how-before{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+#below .hb-copy{display:flex;flex-direction:column;gap:12px}
+#below .hb-copy .b-h2{font-size:clamp(1.75rem,3vw,2.625rem);margin-bottom:6px}
+#below .hb-copy .b-lead{font-size:17px;line-height:1.6;max-width:476px}
+
+/* the morning right now: a plain ruled list */
+#below .pile{width:100%}
+#below .pile-cap{display:flex;justify-content:space-between;font:500 .72rem/1 var(--p-m);letter-spacing:.06em;text-transform:uppercase;color:var(--p-mute);padding-bottom:10px;border-bottom:1px solid var(--p-line)}
+#below .tabs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--p-line);font-size:1.0625rem}
+#below .tm{font-family:var(--p-t);font-variant-numeric:tabular-nums;font-weight:600;font-size:.95rem;white-space:nowrap}
+#below .pile-total,#below .pile-vs{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;font-size:1.0625rem;font-weight:500}
+#below .pile-total b{color:var(--p-red)}
+#below .pile-vs b{color:var(--p-green-t)}
+
+/* the after: one time axis */
+#below .how-after{margin-top:clamp(48px,6vw,88px)}
+#below .ha-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+#below .steps{--g:clamp(28px,4vw,56px);position:relative;margin-top:clamp(48px,6vw,96px)}
+#below .steps::before{
+  content:"";position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;
+  left:calc((100% - 2 * var(--g)) / 3 + var(--g) / 2);
+  background:var(--p-ink);transform-origin:top;transform:scaleY(var(--p,1));
+  transition:transform 1.9s cubic-bezier(.55,0,.25,1);
+}
+#below .step{
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);
+  align-items:center;padding-block:clamp(20px,2.6vw,40px);
+}
+#below .step + .step{border-top:1px solid var(--p-line)}
+#below .step::before{
+  content:"";position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
+  left:calc((100% - 2 * var(--g)) / 3 + var(--g) / 2);
+  background:var(--p-bg);border:2px solid var(--p-ink);z-index:1;
+}
+#below .step.is-bell::before{background:var(--p-green);border-color:var(--p-green);box-shadow:0 0 14px rgba(37,224,101,.6)}
+#below .st-time{text-align:right}
+#below .st-time .num{display:block;font:700 clamp(2.2rem,2.9vw,2.625rem)/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#below .st-time small{display:block;margin-top:10px;font:500 .75rem/1 var(--p-m);letter-spacing:.12em;text-transform:uppercase;color:var(--p-mute)}
+#below .st-body{padding-left:calc(var(--g) / 2)}
+#below .st-body h3{font:700 clamp(1.5rem,2.3vw,2rem)/1.03 var(--p-d);letter-spacing:-.032em;margin-bottom:14px}
+#below .st-body p{color:var(--p-soft);max-width:34ch}
+#below .st-art{position:relative;width:min(100%,360px);justify-self:end;aspect-ratio:1}
+#below .st-art img{position:absolute;inset:0;width:100%;height:100%}
+/* clock: hands drawn over the face with the manifest centre + lengths */
+#below .art-clock .hand{position:absolute;background:#DDF7E6;border-radius:2px;transform-origin:50% 100%}
+#below .art-clock .mn{left:calc(43.46% - .55%);top:calc(51.27% - 13.18%);width:1.1%;height:13.18%;transform:rotate(180deg)}
+#below .art-clock .hr{left:calc(43.46% - .95%);top:calc(51.27% - 10.74%);width:1.9%;height:10.74%;transform:rotate(225deg)}
+#below .art-clock .pivot{position:absolute;left:calc(43.46% - 1.3%);top:calc(51.27% - 1.3%);width:2.6%;height:2.6%;border-radius:50%;background:#DDF7E6}
+/* phone rises from its box (sunk state is set by JS only) */
+#below .art-phone .l-body{transition:transform 1.25s cubic-bezier(.2,.85,.25,1.08)}
+#below .art-phone.is-sunk .l-body{transform:translateY(24%)}
+
+/* =====================================================================
+   B · INSIDE THE REPORT
+   ===================================================================== */
+#below .in-head{display:flex;flex-direction:column;gap:clamp(22px,2.4vw,34px)}
+#below .spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,56px);margin-top:clamp(48px,6vw,88px);align-items:start}
+#below .sheet{
+  position:relative;aspect-ratio:1600/1120;overflow:hidden;background:#fff;
+  border:1px solid rgba(255,255,255,.16);border-radius:20px;
+  box-shadow:0 34px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.6);
+  -webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent);
+}
+#below .sheet img{width:100%}
+#below .sheet.s2{margin-top:clamp(28px,6vw,96px)}
+
+#below .index{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(48px,5.5vw,80px) clamp(20px,2.6vw,40px);margin-top:clamp(56px,7vw,112px);
+}
+
+#below .t-mood{grid-column:1 / 5}
+#below .t-heat{grid-column:5 / 13}
+#below .t-flow{grid-column:1 / 5}
+#below .t-oi{grid-column:5 / 9}
+#below .t-gold{grid-column:9 / 13}
+#below .t-score{grid-column:1 / 9}
+#below .t-news{grid-column:9 / 13}
+#below .t-more{grid-column:1 / -1}
+#below .topic{display:flex;flex-direction:column;gap:22px;min-width:0}
+#below .plate{
+  flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+  background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;padding:clamp(20px,2.2vw,30px);
+}
+@supports (grid-template-rows:subgrid){
+  /* each topic spans two rows (figure, text) so plates and captions line up across a row */
+  #below .index{row-gap:0}
+  #below .topic{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0 0}
+  #below .topic .plate{margin-bottom:22px}
+  #below .topic .t-body{padding-bottom:clamp(52px,5.8vw,84px)}
+  #below .t-more .t-body{padding-bottom:0}
+}
+#below .t-body .cap{display:block;font:500 .75rem/1 var(--p-m);letter-spacing:.1em;text-transform:uppercase;color:var(--p-mute);margin-bottom:12px}
+#below .t-body h3{font:700 clamp(1.4rem,2vw,1.75rem)/1.03 var(--p-d);letter-spacing:-.032em;margin-bottom:10px}
+#below .t-body p{color:var(--p-soft);font-size:1.0625rem;max-width:40ch}
+#below .fig-sub{font:500 .72rem/1.3 var(--p-m);letter-spacing:.08em;text-transform:uppercase;color:var(--p-mute);margin-top:10px}
+
+#below .gauge{display:block;width:100%;max-width:290px;margin:0 auto}
+#below .gauge text{font:500 10px var(--p-m);letter-spacing:.08em;fill:var(--p-mute)}
+#below .gauge-val{text-align:center;font:700 1.4rem/1.03 var(--p-d);letter-spacing:-.032em;color:var(--p-green-t);margin-top:8px}
+#below .plate .gauge-val + .fig-sub{text-align:center}
+
+#below .heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#below .heat div{border-radius:12px;padding:12px 11px;min-height:clamp(82px,9vw,112px);font:500 .75rem/1.3 var(--p-m);color:#F3F3EF;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+#below .heat b{display:block;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+#below .heat .p3{background:#1FB854;color:#070708}#below .heat .p2{background:#14502A}
+#below .heat .n3{background:#E24141;color:#070708}#below .heat .n2{background:#5A2226}
+#below .heat-legend{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:500 .72rem/1 var(--p-m);letter-spacing:.08em;color:var(--p-mute)}
+#below .heat-legend i{flex:1;height:6px;margin:0 12px;border-radius:3px;background:linear-gradient(90deg,#E24141,rgba(255,255,255,.18),#1FB854)}
+
+#below .flow{display:flex;flex-direction:column;gap:12px}
+#below .flow-row{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:10px;font:500 .72rem/1 var(--p-m);letter-spacing:.1em}
+#below .flow-bar{height:22px;border-radius:4px;position:relative;background:rgba(255,255,255,.08)}
+#below .flow-bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+#below .flow-bar i.b{left:50%;background:var(--p-green)}
+#below .flow-bar i.s{right:50%;background:var(--p-red)}
+#below .flow-bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(243,243,239,.6)}
+#below .flow-num{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 .75rem/1.3 var(--p-m);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+#below .up{color:var(--p-green-t)}#below .dn{color:var(--p-red)}
+
+#below .oi li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--p-line)}
+#below .oi li:first-child{padding-top:0}
+#below .oi li:last-child{border-bottom:0;padding-bottom:0}
+#below .oi li span:first-child{color:var(--p-mute);font:500 .75rem/1 var(--p-m);letter-spacing:.1em;text-transform:uppercase}
+#below .oi li span:last-child{font:700 1.375rem/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+
+#below .metal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--p-line)}
+#below .metal:first-child{padding-top:0}
+#below .metal:last-child{border-bottom:0;padding-bottom:0}
+#below .metal span{font:500 .72rem/1.3 var(--p-m);letter-spacing:.08em;text-transform:uppercase;color:var(--p-mute)}
+#below .metal b{font:700 1.75rem/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+
+#below .score-row{display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;margin-bottom:24px}
+#below .score-row b{font:700 clamp(2.75rem,4.2vw,3.75rem)/1.03 var(--p-d);letter-spacing:-.032em;color:var(--p-red)}
+#below .score-row span{color:var(--p-soft);font-size:1.0625rem}
+#below .signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px;border-top:1px solid var(--p-line)}
+#below .signals span{padding:12px 0;border-bottom:1px solid var(--p-line);font:500 .72rem/1.3 var(--p-m);letter-spacing:.08em;text-transform:uppercase}
+
+#below .news li{position:relative;padding:15px 0 15px 22px;border-bottom:1px solid var(--p-line);font:600 1.0625rem/1.4 var(--p-t)}
+#below .news li:first-child{padding-top:0}
+#below .news li:first-child::before{top:.45em}
+#below .news li:last-child{border-bottom:0;padding-bottom:0}
+#below .news li::before{content:"";position:absolute;left:0;top:calc(15px + .45em);width:8px;height:8px;background:var(--p-green)}
+#below .news li.neg::before{background:var(--p-red)}
+
+#below .t-more{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(20px,2.6vw,40px);padding-top:30px;border-top:2px solid var(--p-ink);align-items:start}
+#below .more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+#below .more li{position:relative;padding:15px 0 15px 24px;border-bottom:1px solid var(--p-line);font:500 .75rem/1.3 var(--p-m);letter-spacing:.08em;text-transform:uppercase}
+#below .more li::before{content:"";position:absolute;left:0;top:calc(15px + .12em);width:12px;height:12px;border:1.5px solid var(--p-ink);border-radius:2px}
+#below .sample-note{margin-top:clamp(40px,5vw,64px);font:500 .72rem/1.6 var(--p-m);letter-spacing:.08em;text-transform:uppercase;color:var(--p-mute)}
+
+/* =====================================================================
+   C · OUR RULES
+   ===================================================================== */
+#below .rules-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:start}
+#below .r-list{border-top:2px solid var(--p-ink)}
+#below .r-list li{display:grid;grid-template-columns:clamp(96px,13vw,180px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding-block:clamp(24px,3vw,40px);border-bottom:1px solid var(--p-line)}
+#below .r-list h3{font:700 clamp(1.5rem,2.4vw,2.1rem)/1.03 var(--p-d);letter-spacing:-.032em;margin-bottom:12px}
+#below .r-list p{color:var(--p-soft);max-width:44ch}
+
+/* =====================================================================
+   D · PRICING
+   ===================================================================== */
+#below .pr-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:end}
+#below .pr-copy{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)}
+#below .pig{position:relative;width:clamp(190px,23vw,320px);aspect-ratio:1;margin-bottom:-14px}
+#below .pig-img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 92%}
+/* the coin falls straight down; its clip edge is tilted to follow the slot (-11deg) */
+#below .coin-clip{display:none;position:absolute;left:43.56%;top:-12.56%;width:16%;height:40%;clip-path:polygon(0 0,100% 0,100% 92.2%,0 100%);pointer-events:none}
+#below .pig.live .coin-clip{display:block}
+#below .coin{position:absolute;left:50%;top:0;width:78%;height:auto;transform:translate(-50%,-120%) rotateY(78deg)}
+
+#below .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto;gap:clamp(16px,2vw,28px);align-items:stretch;margin-top:clamp(52px,6vw,88px)}
+#below .plan{
+  display:flex;flex-direction:column;background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;
+  padding:clamp(24px,2.4vw,34px);position:relative;
+}
+#below .plan.pop{border:1.5px solid rgba(37,224,101,.6);background:rgba(255,255,255,.07);margin-top:-20px;padding-top:calc(clamp(24px,2.4vw,34px) + 20px)}
+#below .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+#below .plan-name{font:700 1.5rem/1.03 var(--p-d);letter-spacing:-.032em}
+#below .badge-gold{font:500 .7rem/1 var(--p-m);letter-spacing:.1em;text-transform:uppercase;background:var(--p-gold);color:#070708;padding:7px 12px;border-radius:999px}
+#below .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:26px}
+#below .price b{font:700 clamp(3rem,4.4vw,3.75rem)/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+#below .price s{color:var(--p-mute);font-size:1.0625rem;text-decoration-thickness:1.5px}
+#below .price .per{font:500 .72rem/1 var(--p-m);color:var(--p-mute);letter-spacing:.08em;text-transform:uppercase}
+#below .perday{margin:10px 0 26px;font:500 .72rem/1.3 var(--p-m);color:var(--p-green-t);letter-spacing:.08em;text-transform:uppercase}
+#below .plan ul{border-top:1px solid var(--p-line);padding-top:20px;margin-bottom:30px}
+#below .plan li{position:relative;padding-left:28px;margin-bottom:11px;font-size:1.0625rem}
+#below .plan li::before{
+  content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2325E065' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 6.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#below .plan .btn{margin-top:auto;width:100%}
+#below .trust{display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px);padding-top:26px;border-top:1px solid var(--p-line)}
+#below .trust li{display:inline-flex;align-items:center;gap:10px;font-size:1.0625rem;color:var(--p-soft)}
+#below .trust .b-ic{color:var(--p-green-t);width:1.3em;height:1.3em}
+
+/* =====================================================================
+   E · WHO MAKES IT
+   ===================================================================== */
+#below .tm-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+#below .stats{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(24px,5vw,80px);margin-top:clamp(52px,6vw,96px)}
+#below .stat{border-top:2px solid var(--p-ink);padding:26px 0 34px}
+#below .stat .big{font:700 clamp(2.6rem,3.6vw,3.25rem)/1.03 var(--p-d);letter-spacing:-.032em}
+#below .stat .k{margin:16px 0 8px;font:500 .75rem/1 var(--p-m);letter-spacing:.1em;text-transform:uppercase;color:var(--p-green-t)}
+#below .stat p{color:var(--p-soft);max-width:32ch}
+#below .stat.s-big{grid-row:span 2;padding-bottom:0}
+#below .stat.s-big .big{font-size:clamp(3rem,5.4vw,4.875rem);line-height:1.03;letter-spacing:-.032em}
+#below .stat.s-big .k{margin-top:26px}
+
+/* =====================================================================
+   F · FAQ
+   ===================================================================== */
+#below .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,120px);align-items:start}
+#below .faq-list{border-top:2px solid var(--p-ink)}
+#below .faq-item{border-bottom:1px solid var(--p-line)}
+#below .faq-item summary{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;list-style:none;
+  padding:clamp(20px,2vw,28px) 0;font:600 clamp(1.0625rem,1.5vw,1.25rem)/1.4 var(--p-t);
+}
+#below .faq-item summary::-webkit-details-marker{display:none}
+#below .faq-item summary::after{
+  content:"";flex:none;width:20px;height:20px;
+  background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;
+  transition:background-size .3s var(--p-ease);
+}
+#below .faq-item[open] summary::after{background-size:100% 2px,2px 0}
+#below .faq-body{overflow:hidden}
+#below .faq-a{padding:0 clamp(0px,4vw,56px) 28px 0;color:var(--p-soft);max-width:476px}
+
+/* =====================================================================
+   G · CLOSING CTA (Night) + FOOTER
+   ===================================================================== */
+#close{padding-block:clamp(88px,9vw,128px) clamp(80px,8vw,120px);background:#0A0C0B;border-top:1px solid rgba(37,224,101,.35)}
+#close::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 50% 108%,rgba(37,224,101,.13),transparent 70%)}
+#close .cl-pattern{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;object-fit:cover;object-position:center bottom;opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+#close .cl-grid{position:relative;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
+#close .cl-copy{display:flex;flex-direction:column;gap:clamp(22px,2.6vw,36px)}
+#close .b-h2{font-size:clamp(2.5rem,4.8vw,4.2rem)}
+#close .cl-act{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:8px}
+#close .cl-when{font:500 .8rem/1 var(--p-m);letter-spacing:.14em;text-transform:uppercase;color:var(--p-mute)}
+#close .cl-art{width:min(100%,430px);justify-self:end}
+
+#footer{padding-block:0 clamp(40px,5vw,64px)}
+#footer .footer-top{display:grid;gap:2.2rem;grid-template-columns:1fr;padding-block:clamp(48px,6vw,72px) 2.4rem;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line)}
+@media(min-width:820px){#footer .footer-top{grid-template-columns:1.3fr 1fr 1fr}}
+#footer .brand{display:inline-flex;align-items:center;gap:.6rem;font:700 1.45rem/1.03 var(--p-d);letter-spacing:-.032em;color:var(--p-ink);text-decoration:none}
+#footer .brand img{width:26px;height:33px}
+#footer .footer-motto{display:block;margin-top:.9rem;font:700 1.3125rem/1.03 var(--p-d);letter-spacing:-.032em;max-width:24ch}
+#footer .footer-motto .g{color:var(--p-green)}
+#footer .f-col h4{font:500 .72rem/1 var(--p-m);letter-spacing:.16em;text-transform:uppercase;color:var(--p-mute);margin-bottom:1rem}
+#footer .f-col ul{display:flex;flex-direction:column;gap:.65rem}
+#footer .f-col a,#footer .f-col span{display:inline-flex;align-items:center;gap:.55em;color:var(--p-ink);text-decoration:none;word-break:break-word;font-size:1.0625rem}
+#footer .f-col a:hover{color:var(--p-green)}
+#footer .f-col .b-ic{color:var(--p-mute)}
+#footer .footer-bottom{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:flex-start;padding-top:1.8rem;color:var(--p-mute);font:500 .7rem/1.7 var(--p-m);letter-spacing:.08em;text-transform:uppercase}
+#footer .disc{max-width:70ch;line-height:1.55}
+#footer .legal{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+#footer .legal a{color:inherit}
+#footer .legal a:hover{color:var(--p-ink)}
+
+/* =====================================================================
+   floating Subscribe + toast
+   ===================================================================== */
+#below .bz-fab{
+  position:fixed;left:50%;bottom:calc(clamp(14px,3vw,28px) + env(safe-area-inset-bottom,0px));z-index:110;
+  transform:translate(-50%,160%);opacity:0;pointer-events:none;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:.65em;padding:.9em 1.5em;border-radius:999px;
+  background:#25E065;color:#070708;border:1px solid rgba(255,255,255,.25);text-decoration:none;
+  font:600 .95rem/1 var(--p-t);box-shadow:0 0 28px rgba(37,224,101,.45),0 14px 28px -12px rgba(0,0,0,.8);
+  transition:transform .5s var(--p-ease),opacity .3s;
+}
+#below .bz-fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#below .bz-fab .dot{width:8px;height:8px;border-radius:50%;background:#070708}
+#below .bz-toast{
+  position:fixed;left:50%;top:calc(1.1rem + env(safe-area-inset-top,0px));z-index:130;
+  transform:translate(-50%,-180%);max-width:min(92vw,440px);padding:.9rem 1.2rem;border-radius:14px;
+  background:#101112;color:#F3F3EF;border:1px solid #25E065;font-size:.94rem;line-height:1.4;
+  box-shadow:0 20px 40px -20px rgba(7,7,8,.7);transition:transform .45s var(--p-ease);
+}
+#below .bz-toast.show{transform:translate(-50%,0)}
+
+/* =====================================================================
+   responsive
+   ===================================================================== */
+@media (max-width:1000px){
+  #below .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #below .t-mood,#below .t-flow,#below .t-oi,#below .t-gold,#below .t-news{grid-column:auto}
+  #below .t-heat,#below .t-score,#below .t-more{grid-column:1 / -1}
+  #below .t-more{grid-template-columns:1fr}
+  #below .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #below .plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  #below .plan.pop{margin-top:0;padding-top:clamp(24px,2.4vw,34px)}
+}
+@media (max-width:880px){
+  #below .how-before,#below .ha-head,#below .tm-head,#below .rules-grid,#below .faq-grid,#close .cl-grid{grid-template-columns:1fr}
+  #below .pr-head{grid-template-columns:1fr}
+  #below .pig{justify-self:start;width:min(56vw,240px);margin-bottom:0}
+  #below .stats{grid-template-columns:1fr}
+  #below .stat.s-big{grid-row:auto}
+  #below .stat.s-big .big{font-size:clamp(3rem,15vw,3.75rem)}
+  #below .stat{padding-bottom:28px}
+  #below .stat.s-big{padding-bottom:28px}
+
+  #below .steps::before{left:9px}
+  #below .step{grid-template-columns:minmax(0,1fr) 122px;grid-template-areas:"time time" "body art";row-gap:16px;column-gap:20px;padding-left:38px;align-items:start}
+  #below .step::before{left:9px;top:calc(clamp(20px,2.6vw,40px) + 1.1rem);margin-top:-9px}
+  #below .st-time{grid-area:time;text-align:left;display:flex;align-items:baseline;gap:12px}
+  #below .st-time small{margin-top:0}
+  #below .st-time .num{font-size:clamp(2.1rem,10.4vw,2.6rem)}
+  #below .st-body{grid-area:body;padding-left:0}
+  #below .st-art{grid-area:art;width:136px;justify-self:end;margin-right:-14px}
+  #below .st-body p{max-width:none}
+  #below .r-list li{grid-template-columns:84px minmax(0,1fr)}
+  #close .cl-art{justify-self:start;width:min(70vw,300px);order:-1}
+}
+@media (max-width:760px){
+  #below .spread{display:block;position:relative}
+  #below .sheet{width:90%;aspect-ratio:1600/1180}
+  #below .sheet.s2{margin:-86px 0 0 auto}
+  #below .index{grid-template-columns:1fr}
+  #below .topic .t-body{padding-bottom:40px}
+  #below .gauge{max-width:230px}
+  #below .heat div{min-height:68px}
+  #below .t-heat,#below .t-score,#below .t-more{grid-column:auto}
+  #below .heat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #below .more{grid-template-columns:1fr}
+  #below .faq-a{padding-right:0}
+  #below .trust{flex-direction:column}
+}
+
+/* ---------- reduced motion: everything rests in its final state ---------- */
+@media (prefers-reduced-motion:reduce){
+  :is(#below,#close) .rv{opacity:1;transform:none;transition:none}
+  #below .steps::before,#below .art-phone .l-body,#below .bz-fab,#below .bz-toast,#below .faq-item summary::after{transition:none}
+  #below .coin-clip{display:none !important}
+}
+
+</style>
+</head>
+<body>
+<!-- ===================== HERO PART (05 pop-up v3): nav · the paper on a glowing table · ticker tape ===================== -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs><linearGradient id="hx-gaugeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C21B1B"/><stop offset=".5" stop-color="#C9C9C1"/><stop offset="1" stop-color="#12A845"/></linearGradient></defs>
+  <symbol id="hx-i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.3l4.6 2.7-4.6 2.7z"/></symbol>
+</svg>
+
+<nav class="hx-nav" aria-label="Primary">
+  <div class="hx-nav-in">
+    <a href="#top" class="hx-brand"><img src="shared/logo.png" alt="" width="26" height="33"> <span>Stonkzz Daily</span></a>
+    <ul class="hx-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#inside">Inside the report</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#pricing" class="hx-cta">Subscribe</a>
+  </div>
+</nav>
+
+<header class="hx-hero" id="top">
+  <!-- the paper on the table; the script lays the blocks below onto its pages and turns the cover -->
+  <div class="hx-scene scene hx-pv" id="hx-scene">
+    <div class="hx-stage" id="hx-stage">
+      <div class="hx-table" aria-hidden="true"></div>
+      <div class="hx-glow" aria-hidden="true"></div>
+      <div class="hx-pattern" aria-hidden="true"></div>
+      <div class="hx-grain" aria-hidden="true"></div>
+      <div class="hx-cam" id="hx-cam">
+        <div class="hx-book" id="hx-book">
+          <div class="hx-shadow hx-shadow-b" id="hx-shadowB" aria-hidden="true"></div>
+          <div class="hx-shadow hx-shadow-a" id="hx-shadow" aria-hidden="true"></div>
+          <div class="hx-cast" id="hx-castL" aria-hidden="true"></div>
+          <div class="hx-stack" id="hx-stackL" aria-hidden="true"></div>
+          <div class="hx-stack" id="hx-stackR" aria-hidden="true"></div>
+          <div class="hx-slot" id="hx-slotL"></div>
+          <div class="hx-slot" id="hx-slotR"></div>
+          <div class="hx-spine" id="hx-spine" aria-hidden="true"></div>
+          <div class="hx-turner" id="hx-turner" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="hx-hint" id="hx-hint" aria-hidden="true"><i></i>SCROLL</div>
+    </div>
+  </div>
+  <!-- phones: the data boxes and the front page lie flat on the table under the paper (desk: the script lays the front page on the right page of the spread) -->
+  <div class="hx-after hx-pv" id="hx-after"><div class="hx-after-sheet" id="hx-after-sheet">
+    <div class="blk front" data-b="front">
+      <div class="fr-top">
+        <figure class="front-fig" aria-label="Pages from the 13 November 2026 edition of The Stonkzz Daily">
+          <div class="ptip">
+            <img class="ptip-img" src="shared/report/p01.webp" alt="Front page of The Stonkzz Daily, 13 November 2026" width="1600" height="2265">
+          </div>
+          <figcaption><span class="cap1"><span>Real edition ·</span> <span>13 Nov 2026 · 11 pages</span></span><span class="serial">SZ · DL · 131126</span></figcaption>
+        </figure>
+        <div class="pindex">
+          <h3>Inside the report</h3>
+          <span class="kicker">13 November 2026 edition</span>
+          <ol>
+            <li><span>NIFTY 50</span><i></i><b>01</b></li>
+            <li><span>Market Mood Index</span><i></i><b>02</b></li>
+            <li><span>Open interest</span><i></i><b>03</b></li>
+            <li><span>PCR</span><i></i><b>04</b></li>
+            <li><span>Sector heatmap</span><i></i><b>05</b></li>
+            <li><span>Market news</span><i></i><b>06</b></li>
+            <li><span>FII / DII flows</span><i></i><b>07</b></li>
+            <li><span>India VIX</span><i></i><b>08</b></li>
+            <li><span>Crypto</span><i></i><b>08</b></li>
+            <li><span>GIFT NIFTY</span><i></i><b>09</b></li>
+            <li><span>Global indices</span><i></i><b>09</b></li>
+            <li><span>USD / INR</span><i></i><b>09</b></li>
+            <li><span>Gold</span><i></i><b>10</b></li>
+            <li><span>Silver</span><i></i><b>10</b></li>
+          </ol>
+        </div>
+      </div>
+      <section class="pbox" aria-label="Heatmap and sector scoreboard">
+        <span class="ptag">NIFTY 50</span>
+        <h3>Heatmap and sector scoreboard</h3>
+        <p>Which sectors and heavyweights moved the index, sized by market cap, with a plain-English read of the board.</p>
+        <div class="heat">
+          <div class="p3"><b>HDFCLIFE</b>+4.23%</div><div class="p3"><b>SHRIRAMFIN</b>+3.58%</div><div class="p3"><b>BAJFINANCE</b>+3.36%</div><div class="p2"><b>SBIN</b>+2.38%</div>
+          <div class="n3"><b>ONGC</b>−4.39%</div><div class="n3"><b>HINDUNILVR</b>−2.39%</div><div class="n3"><b>NESTLEIND</b>−2.10%</div><div class="n2"><b>M&amp;M</b>−1.90%</div>
+        </div>
+        <div class="heat-legend"><span>−2%+</span><i></i><span>+2%+</span></div>
+      </section>
+      <p class="pnote"><span class="d" aria-hidden="true"></span> Figures from The Stonkzz Daily, 13 November 2026. Not live market data.</p>
+    </div>
+  </div></div>
+
+  <!-- the paper's blocks, in reading order (without JS they read as one sheet) -->
+  <div class="hx-pdoc hx-pv" id="hx-pdoc">
+    <section class="hx-psheet" aria-labelledby="h-hero">
+
+    <div class="blk cover" data-b="cover">
+      <div class="bk-bar">
+        <span class="loc">India</span>
+        <a href="#top" class="bk-mast" aria-label="The Stonkzz Daily, back to top"><img src="shared/logo.png" alt="" width="18" height="23"><span>The Stonkzz Daily</span></a>
+        <a href="#pricing" class="bk-btn">Subscribe</a>
+      </div>
+      <nav class="bk-nav" aria-label="In this paper"><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
+      <div class="bk-block"><span class="nameplate">Stonkzz Daily</span></div>
+      <div class="bk-dbl"></div>
+      <div class="ears">
+        <div class="ear"><span>Every trading day</span><b>8:00 AM</b><span>IST, on your phone</span></div>
+        <a href="#pricing" class="ear ear-r"><span>Subscribe from</span><b>₹199</b><span class="go">See plans →</span></a>
+      </div>
+      <div class="cover-mid">
+        <span class="cover-ros" aria-hidden="true"></span>
+        <p class="motto">Helping India achieve <b>financial independence.</b></p>
+      </div>
+      <div class="pticker" aria-label="What the report covers">
+        <div class="pticker-track"><span class="pticker-item">NIFTY 50</span><span class="pticker-item">Market Mood Index</span><span class="pticker-item">GIFT NIFTY</span><span class="pticker-item">India VIX</span><span class="pticker-item">FII / DII flows</span><span class="pticker-item">Open interest</span><span class="pticker-item">PCR</span><span class="pticker-item">Sector heatmap</span><span class="pticker-item">Gold</span><span class="pticker-item">Silver</span><span class="pticker-item">USD / INR</span><span class="pticker-item">Global indices</span><span class="pticker-item">Crypto</span><span class="pticker-item">Market news</span></div>
+      </div>
+    </div>
+
+    <article class="blk lead-story" data-b="lead">
+      <h1 id="h-hero" class="phl"><span class="ln l1">Know the market</span> <span class="ln l2">before it <span class="pen">opens.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C46 3 150 3 197 6.5"/></svg></span></span></h1>
+      <div class="deck"><p class="dropcap">A morning paper on the Indian market, every trading day. NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the news that matters, on your phone by 8:00 AM IST.</p></div>
+      <div class="actions">
+        <a href="#pricing" class="pbtn pbtn-primary">Subscribe from ₹199 <span class="arw">→</span></a>
+        <a href="#inside" class="pbtn pbtn-light">See what's inside</a>
+      </div>
+      <p class="micro">No auto-renewal · 5-day refund · Secure payment by Razorpay</p>
+      <div class="lboxes">
+        <section class="pbox" aria-label="Market Mood Index">
+          <span class="ptag">Sentiment</span>
+          <h3>Market Mood Index</h3>
+          <p>Fear or greed, scored from 0 to 100, with last week's reading next to this week's.</p>
+          <svg class="pgauge" viewBox="0 0 200 112" aria-hidden="true"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#hx-gaugeGrad)" stroke-width="13" stroke-linecap="round"/><line x1="100" y1="100" x2="156.1" y2="65.3" stroke="#070708" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#070708"/></svg>
+          <div class="gv">82.38 · Extreme Greed</div>
+          <div class="gs">Last week 76.20</div>
+        </section>
+        <section class="pbox" aria-label="FII / DII flows">
+          <span class="ptag">Institutional money</span>
+          <h3>FII / DII flows</h3>
+          <p>Net buying and selling by foreign and domestic institutions, day by day and over the last 7 and 10 sessions.</p>
+          <div class="pflow">
+            <div class="pflow-row"><span>FII</span><div class="pflow-bar"><i class="b" style="width:90%"></i></div></div>
+            <div class="pflow-row"><span>DII</span><div class="pflow-bar"><i class="s" style="width:60%"></i></div></div>
+            <div class="pflow-num"><span class="up">FII +₹63,614 Cr</span><span class="dn">DII −₹42,764 Cr</span></div>
+          </div>
+          <div class="gs" style="text-align:left">Last 7 days, net</div>
+        </section>
+      </div>
+      <p class="proof"><svg class="pic" aria-hidden="true"><use href="#hx-i-youtube"/></svg><span><b>1,50,000+</b> already learn with Stonkzz on YouTube</span></p>
+    </article>
+
+    </section>
+  </div>
+  <noscript><style>.hx-scene{display:none!important}.hx-after{display:block!important}.hx-pdoc{display:block!important}.hx-track{animation:none!important;width:auto!important;flex-wrap:wrap;justify-content:center}</style></noscript>
+
+  <!-- ticker tape: figures as printed in the 13 November 2026 edition -->
+  <div class="hx-tape" role="region" aria-label="Market figures from the 13 November 2026 edition">
+    <div class="hx-tape-win">
+      <div class="hx-track" id="hx-track">
+        <span class="hx-stamp"><i aria-hidden="true"></i>13 Nov 2026 edition</span>
+        <span class="hx-q hx-up"><b>NIFTY 50</b><span class="hx-v">25,255.05</span><span class="hx-c">▲ 210.40 (+0.84%)</span></span>
+        <span class="hx-q hx-dn"><b>GIFT NIFTY</b><span class="hx-v">25,252.5</span><span class="hx-c">▼ 48.5 (−0.19%)</span></span>
+        <span class="hx-q hx-flat"><b>INDIA VIX</b><span class="hx-v">16.62</span><span class="hx-c">0.00 (0.00%)</span></span>
+        <span class="hx-q hx-up"><b>MOOD INDEX</b><span class="hx-v">82.38</span><span class="hx-c">Extreme Greed</span></span>
+        <span class="hx-q hx-flat"><b>PCR</b><span class="hx-v">0.85</span></span>
+        <span class="hx-q hx-up"><b>FII · 7D</b><span class="hx-v">+₹63,614 Cr</span><span class="hx-c">▲</span></span>
+        <span class="hx-q hx-dn"><b>DII · 7D</b><span class="hx-v">−₹42,764 Cr</span><span class="hx-c">▼</span></span>
+        <span class="hx-q hx-dn"><b>GOLD 24K / G</b><span class="hx-v">₹13,979</span><span class="hx-c">▼ ₹1</span></span>
+        <span class="hx-q hx-dn"><b>GOLD 22K / G</b><span class="hx-v">₹12,814</span><span class="hx-c">▼ ₹1</span></span>
+        <span class="hx-q hx-flat"><b>SILVER / KG</b><span class="hx-v">₹1,99,900</span><span class="hx-c">+₹0</span></span>
+        <span class="hx-q hx-flat"><b>USD / INR</b><span class="hx-v">₹94.03</span></span>
+        <span class="hx-q hx-dn"><b>DOW JONES</b><span class="hx-v">52,297.09</span><span class="hx-c">▼ 189.40 (−0.36%)</span></span>
+        <span class="hx-q hx-dn"><b>NASDAQ</b><span class="hx-v">25,366.09</span><span class="hx-c">▼ 100.10 (−0.39%)</span></span>
+        <span class="hx-q hx-dn"><b>S&amp;P 500</b><span class="hx-v">7,592.40</span><span class="hx-c">▼ 26.98 (−0.35%)</span></span>
+        <span class="hx-q hx-dn"><b>HANG SENG</b><span class="hx-v">24,315.92</span><span class="hx-c">▼ 241.12 (−0.98%)</span></span>
+        <span class="hx-q hx-up"><b>FTSE 100</b><span class="hx-v">10,835.50</span><span class="hx-c">▲ 83.90 (+0.78%)</span></span>
+        <span class="hx-q hx-dn"><b>BITCOIN</b><span class="hx-v">$71,076.00</span><span class="hx-c">▼ 3.46%</span></span>
+        <span class="hx-q hx-dn"><b>ETHEREUM</b><span class="hx-v">$2,014.21</span><span class="hx-c">▼ 1.76%</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="below">
+
+  <!-- icon sprite + gauge gradient (self-contained, no dependency on the hero) -->
+  <svg class="b-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bz-gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4747"/><stop offset=".5" stop-color="#C9C9C1"/><stop offset="1" stop-color="#25E065"/></linearGradient>
+      <symbol id="bz-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="bz-refund" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+      <symbol id="bz-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></symbol>
+      <symbol id="bz-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+      <symbol id="bz-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.3l4.6 2.7-4.6 2.7z"/></symbol>
+      <symbol id="bz-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle cx="17.1" cy="6.9" r="1"/></symbol>
+      <symbol id="bz-x" viewBox="0 0 24 24"><path d="M5 4.5l14 15M19 4.5l-14 15"/></symbol>
+      <symbol id="bz-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7l8.4 6 8.4-6"/></symbol>
+      <symbol id="bz-call" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+      <symbol id="bz-pin" viewBox="0 0 24 24"><path d="M12 21s-6.6-5.4-6.6-10.4a6.6 6.6 0 1 1 13.2 0C18.6 15.6 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></symbol>
+    </defs>
+  </svg>
+
+  <a href="#pricing" class="bz-fab" id="bz-fab"><span class="dot" aria-hidden="true"></span> Subscribe · ₹199/month</a>
+  <div class="bz-toast" id="bz-toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== A · THE PROBLEM, THEN THE FIX ===================== -->
+  <section class="b-sec how" id="how">
+    <div class="b-wrap">
+
+      <div class="how-before">
+        <div class="hb-copy">
+          <h2 class="b-h2 is-red" data-rv><span class="l1">Too many tabs</span><span class="l2">before 9:15.</span></h2>
+          <p class="b-lead" data-rv>Index app. A news site. Someone's FII/DII screenshot. A gold rate page. A US futures ticker. By the time you have the picture, the opening bell has already rung.</p>
+          <p class="b-lead" data-rv>Stonkzz Daily puts the whole morning in one report, in the same order every day, so you know where to look.</p>
+        </div>
+
+        <div class="pile" data-rv>
+          <p class="pile-cap"><span>Your morning, right now</span><span>Time</span></p>
+          <ul class="tabs">
+            <li><span class="tn">Index and futures app</span><span class="tm">8 min</span></li>
+            <li><span class="tn">Two or three news sites</span><span class="tm">12 min</span></li>
+            <li><span class="tn">FII / DII data</span><span class="tm">5 min</span></li>
+            <li><span class="tn">Gold, silver, crude rates</span><span class="tm">5 min</span></li>
+            <li><span class="tn">US and Asian markets</span><span class="tm">6 min</span></li>
+          </ul>
+          <div class="pile-total"><span>Before you even start</span><b class="tm">36 min</b></div>
+          <div class="pile-vs"><span>With Stonkzz Daily</span><b class="tm">1 report</b></div>
+        </div>
+      </div>
+
+      <div class="how-after">
+        <div class="ha-head">
+          <h2 class="b-h2" data-rv><span class="l1">Collect. Compile.</span><span class="l2">Deliver.</span></h2>
+          <p class="b-lead" data-rv>We do the reading overnight. You get the result before the market wakes up.</p>
+        </div>
+
+        <ol class="steps" id="timeline">
+          <li class="step">
+            <div class="st-time" data-rv><span class="num">07:00–07:30</span><small>IST</small></div>
+            <div class="st-body" data-rv>
+              <h3>We collect and compile</h3>
+              <p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p>
+            </div>
+            <div class="st-art art-clock" aria-hidden="true" data-rv>
+              <img src="shared/art/night/layers/clock-face.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <i class="hand hr"></i><i class="hand mn"></i><i class="pivot"></i>
+            </div>
+          </li>
+          <li class="step">
+            <div class="st-time" data-rv><span class="num">08:00</span><small>IST</small></div>
+            <div class="st-body" data-rv>
+              <h3>It lands on your phone</h3>
+              <p>The report arrives in the private subscriber channel. Open it with your morning tea.</p>
+            </div>
+            <div class="st-art art-phone" aria-hidden="true" data-rv>
+              <img class="l-in" src="shared/art/night/layers/phone-inside.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img class="l-body" src="shared/art/night/layers/phone-body.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img class="l-box" src="shared/art/night/layers/phone-box.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+            </div>
+          </li>
+          <li class="step is-bell">
+            <div class="st-time" data-rv><span class="num">09:15</span><small>IST</small></div>
+            <div class="st-body" data-rv>
+              <h3>Market opens</h3>
+              <p>You already know the levels, the flows and the headlines. No scrambling.</p>
+            </div>
+            <div class="st-art art-bank" aria-hidden="true" data-rv>
+              <img src="shared/art/night/ill/bank.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== B · INSIDE THE REPORT ===================== -->
+  <section class="b-sec inside" id="inside">
+    <div class="b-wrap">
+      <div class="in-head">
+        <h2 class="b-h2" data-rv><span class="l1">Everything you check.</span><span class="l2">In one morning paper.</span></h2>
+        <p class="b-lead" data-rv>Around 11 pages, in the same order every day. Here is what's inside, with figures from the 13 November 2026 edition.</p>
+      </div>
+
+      <div class="spread" data-rv>
+        <figure class="sheet s1"><img src="shared/report/p01.webp" alt="Page 1 of the 13 November 2026 edition: the Stonkzz Daily nameplate, the key levels strip and the NIFTY 50 chart" width="1600" height="2265" loading="lazy" decoding="async"></figure>
+        <figure class="sheet s2"><img src="shared/report/p02.webp" alt="Page 2 of the same edition: the Market Mood Index gauge reading 82.38, Extreme Greed" width="1600" height="2265" loading="lazy" decoding="async"></figure>
+      </div>
+
+      <div class="index">
+
+        <article class="topic t-mood" data-rv>
+          <figure class="plate">
+            <svg class="gauge" viewBox="0 0 200 118" aria-hidden="true">
+              <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#bz-gauge)" stroke-width="13" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="156.1" y2="65.3" stroke="#F3F3EF" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="8" fill="#F3F3EF"/>
+              <text x="20" y="116" text-anchor="middle">0</text><text x="180" y="116" text-anchor="middle">100</text>
+            </svg>
+            <div class="gauge-val">82.38 · Extreme Greed</div>
+            <div class="fig-sub">Last week 76.20</div>
+          </figure>
+          <div class="t-body">
+            <span class="cap">Sentiment</span>
+            <h3>Market Mood Index</h3>
+            <p>Fear or greed, scored from 0 to 100, with last week's reading next to this week's.</p>
+          </div>
+        </article>
+
+        <article class="topic t-heat" data-rv>
+          <figure class="plate">
+            <div class="heat">
+              <div class="p3"><b>HDFCLIFE</b>+4.23%</div><div class="p3"><b>SHRIRAMFIN</b>+3.58%</div><div class="p3"><b>BAJFINANCE</b>+3.36%</div><div class="p2"><b>SBIN</b>+2.38%</div>
+              <div class="n3"><b>ONGC</b>−4.39%</div><div class="n3"><b>HINDUNILVR</b>−2.39%</div><div class="n3"><b>NESTLEIND</b>−2.10%</div><div class="n2"><b>M&amp;M</b>−1.90%</div>
+            </div>
+            <div class="heat-legend"><span>−2%+</span><i></i><span>+2%+</span></div>
+          </figure>
+          <div class="t-body">
+            <span class="cap">NIFTY 50</span>
+            <h3>Heatmap and sector scoreboard</h3>
+            <p>Which sectors and heavyweights moved the index, sized by market cap, with a plain-English read of the board.</p>
+          </div>
+        </article>
+
+        <article class="topic t-flow" data-rv>
+          <figure class="plate">
+            <div class="flow">
+              <div class="flow-row"><span>FII</span><div class="flow-bar"><i class="b" style="width:45%"></i></div></div>
+              <div class="flow-row"><span>DII</span><div class="flow-bar"><i class="s" style="width:30%"></i></div></div>
+              <div class="flow-num"><span class="up">FII +₹63,614 Cr</span><span class="dn">DII −₹42,764 Cr</span></div>
+            </div>
+            <div class="fig-sub">Last 7 days, net</div>
+          </figure>
+          <div class="t-body">
+            <span class="cap">Institutional money</span>
+            <h3>FII / DII flows</h3>
+            <p>Net buying and selling by foreign and domestic institutions, day by day and over the last 7 and 10 sessions.</p>
+          </div>
+        </article>
+
+        <article class="topic t-oi" data-rv>
+          <figure class="plate">
+            <ul class="oi">
+              <li><span>Spot</span><span>25,299.35</span></li>
+              <li><span>PCR</span><span class="dn">0.85</span></li>
+              <li><span>Call OI</span><span>1,805.64 L</span></li>
+              <li><span>Put OI</span><span>1,539.26 L</span></li>
+            </ul>
+          </figure>
+          <div class="t-body">
+            <span class="cap">F&amp;O</span>
+            <h3>Open interest and PCR</h3>
+            <p>Where call and put writers are building positions, and what the put-call ratio says about the mood.</p>
+          </div>
+        </article>
+
+        <article class="topic t-gold" data-rv>
+          <figure class="plate">
+            <div class="metal"><span>Gold 24K · per gram</span><b>₹13,979</b></div>
+            <div class="metal"><span>Gold 22K · per gram</span><b>₹12,814</b></div>
+            <div class="metal"><span>Silver · per kg</span><b>₹1,99,900</b></div>
+          </figure>
+          <div class="t-body">
+            <span class="cap">Bullion · Chennai</span>
+            <h3>Gold and silver rates</h3>
+            <p>Today's Chennai rates, with the change from yesterday and the recent trend.</p>
+          </div>
+        </article>
+
+        <article class="topic t-score" data-rv>
+          <figure class="plate">
+            <div class="score-row"><b>6 of 10</b><span>signals bearish on 13 November</span></div>
+            <div class="signals"><span>NIFTY 50</span><span>Technical analysis</span><span>Market mood</span><span>Options activity</span><span>PCR</span><span>Market heatmap</span><span>FII / DII flows</span><span>India VIX</span><span>GIFT NIFTY</span><span>Global markets</span></div>
+          </figure>
+          <div class="t-body">
+            <span class="cap">Signals</span>
+            <h3>The Stonkzz Score</h3>
+            <p>Ten indicators on one dashboard, each marked bullish or bearish, so you see the balance before the open.</p>
+          </div>
+        </article>
+
+        <article class="topic t-news" data-rv>
+          <figure class="plate">
+            <ul class="news">
+              <li class="neg">Wall Street ends lower as rising oil prices unsettle investors</li>
+              <li>Control Print promoters acquire over 1% stake</li>
+              <li>Nomura and Aventus launch $1 billion credit platform</li>
+            </ul>
+          </figure>
+          <div class="t-body">
+            <span class="cap">Headlines</span>
+            <h3>The news desk</h3>
+            <p>Market news, the IPO corner, deals and flows, and the stocks to watch today.</p>
+          </div>
+        </article>
+
+        <article class="topic t-more" data-rv>
+          <div class="t-body">
+            <span class="cap">Also in the paper</span>
+            <h3>The rest of your checklist</h3>
+          </div>
+          <ul class="more">
+            <li>NIFTY technical analysis</li><li>Support and resistance</li><li>Top gainers and losers</li><li>52-week highs and lows</li><li>India VIX</li><li>Crypto</li><li>Global indices</li><li>Currency rates</li>
+          </ul>
+        </article>
+
+      </div>
+      <p class="sample-note">Figures from The Stonkzz Daily, 13 November 2026. Not live market data.</p>
+    </div>
+  </section>
+
+  <!-- ===================== C · OUR RULES ===================== -->
+  <section class="b-sec rules" id="rules">
+    <div class="b-wrap rules-grid">
+      <h2 class="b-h2" data-rv><span class="l1">We give you the data.</span><span class="l2">You make the call.</span></h2>
+      <ul class="r-list">
+        <li data-rv>
+          <img src="shared/art/night/ill/umbrella.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div><h3>No tips. No calls.</h3><p>We never tell you what to buy or sell. The report shows what happened and what to watch, and the decision stays yours.</p></div>
+        </li>
+        <li data-rv>
+          <img src="shared/art/night/ill/book.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div><h3>Sources named, every day</h3><p>Market data comes from NSE and BSE and from platforms like Moneycontrol, Investing.com, Trendlyne and Sensibull. Every report lists them.</p></div>
+        </li>
+        <li data-rv>
+          <img src="shared/art/night/ill/bulb.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div><h3>Simple enough for a beginner</h3><p>Clean charts and plain words. If you're new to the market, you'll still understand the page.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== D · PRICING ===================== -->
+  <section class="b-sec pricing" id="pricing">
+    <div class="b-wrap">
+      <div class="pr-head">
+        <div class="pr-copy">
+          <h2 class="b-h2" data-rv><span class="l1">Less than a cup of tea.</span><span class="l2">Every trading day.</span></h2>
+          <p class="b-lead" data-rv>Pay once for the period you choose. Nothing renews on its own, and we remind you before your plan ends.</p>
+        </div>
+        <div class="pig" id="pig" aria-hidden="true">
+          <img class="pig-img" src="shared/art/night/ill/piggy.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div class="coin-clip"><img class="coin" src="shared/art/night/layers/coin.webp" alt="" width="128" height="128" decoding="async"></div>
+        </div>
+      </div>
+
+      <div class="plans">
+        <div class="plan pop" data-rv>
+          <div class="plan-top"><span class="plan-name">Monthly</span><span class="badge-gold">Most popular</span></div>
+          <div class="price"><b>₹199</b><s>₹300</s><span class="per">/ month</span></div>
+          <div class="perday">About ₹7 a day</div>
+          <ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>Try it with no long commitment</li></ul>
+          <button class="btn btn-primary" type="button" data-plan="monthly">Start monthly <span class="arw" aria-hidden="true">→</span></button>
+        </div>
+        <div class="plan" data-rv>
+          <div class="plan-top"><span class="plan-name">Annual</span></div>
+          <div class="price"><b>₹999</b><s>₹1,800</s><span class="per">/ 12 months</span></div>
+          <div class="perday">About ₹83 a month</div>
+          <ul><li>Full report every trading day</li><li>Private subscriber channel</li><li>One payment for the whole year</li></ul>
+          <button class="btn btn-ghost" type="button" data-plan="annual">Choose annual</button>
+        </div>
+      </div>
+
+      <ul class="trust" data-rv>
+        <li><svg class="b-ic" aria-hidden="true"><use href="#bz-lock"/></svg> Secure payment by Razorpay</li>
+        <li><svg class="b-ic" aria-hidden="true"><use href="#bz-refund"/></svg> 5-day money-back guarantee</li>
+        <li><svg class="b-ic" aria-hidden="true"><use href="#bz-shield"/></svg> No auto-renewal</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== E · WHO MAKES IT ===================== -->
+  <section class="b-sec team" id="team">
+    <div class="b-wrap">
+      <div class="tm-head">
+        <h2 class="b-h2" data-rv><span class="l1">Made by the team</span><span class="l2">behind Stonkzz.</span></h2>
+        <p class="b-lead" data-rv>Stonkzz started on YouTube with one goal: helping India achieve financial independence. The daily report is the same idea, delivered every morning.</p>
+      </div>
+      <div class="stats">
+        <div class="stat s-big" data-rv><div class="big">1,50,000+</div><div class="k">Learners</div><p>People learning about money with Stonkzz on YouTube.</p></div>
+        <div class="stat" data-rv><div class="big">NISM</div><div class="k">Certified</div><p>Series XV (Research Analyst).</p></div>
+        <div class="stat" data-rv><div class="big">8:00 AM</div><div class="k">Every trading day</div><p>The report arrives before the market opens at 9:15.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== F · FAQ ===================== -->
+  <section class="b-sec faq" id="faq">
+    <div class="b-wrap faq-grid">
+      <h2 class="b-h2 one" data-rv><span class="l1">Questions,</span><span class="l2">answered.</span></h2>
+      <div class="faq-list" data-rv>
+        <details class="faq-item"><summary>What is Stonkzz Daily?</summary><div class="faq-body"><p class="faq-a">A daily report on the Indian stock market, laid out like a morning newspaper. Around 11 pages cover NIFTY levels, the mood index, options data, FII/DII flows, global cues, gold and silver, and the day's important news.</p></div></details>
+        <details class="faq-item"><summary>Who is it for?</summary><div class="faq-body"><p class="faq-a">Investors, traders and anyone learning about the market who wants a clear picture every morning without checking ten apps. Beginners are welcome; the report is written in plain language.</p></div></details>
+        <details class="faq-item"><summary>When and where do I get the report?</summary><div class="faq-body"><p class="faq-a">By 8:00 AM IST on every trading day, in our private subscriber channel. You get your personal join link right after payment. There is no report on weekends or market holidays.</p></div></details>
+        <details class="faq-item"><summary>Do you give stock tips or buy/sell calls?</summary><div class="faq-body"><p class="faq-a">No. Stonkzz Daily does not give recommendations, tips or investment advice. It presents market data and news so you can make your own decisions.</p></div></details>
+        <details class="faq-item"><summary>Where does the data come from?</summary><div class="faq-body"><p class="faq-a">Market data is gathered from publicly available platforms: NSE, BSE, Moneycontrol, Investing.com, Trendlyne and Sensibull. The sources are listed at the end of every report.</p></div></details>
+        <details class="faq-item"><summary>Does my plan renew automatically?</summary><div class="faq-body"><p class="faq-a">No. You pay once for the period you choose. We send you a reminder before your plan ends, and you can renew in a couple of taps if you want to continue.</p></div></details>
+        <details class="faq-item"><summary>Can I get a refund?</summary><div class="faq-body"><p class="faq-a">Yes. If you're not happy within 5 days of your first payment, email us with your registered mobile number and we'll refund you in full.</p></div></details>
+        <details class="faq-item"><summary>What happens when my plan ends?</summary><div class="faq-body"><p class="faq-a">Your access to the subscriber channel ends on the last day of your plan. Renew any time and you're back in straight away.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== G · CLOSING CTA (Night) ===================== -->
+<section id="close">
+  <img class="cl-pattern" src="shared/patterns/field-03-sunrise.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="b-wrap cl-grid">
+    <div class="cl-copy">
+      <h2 class="b-h2" data-rv><span class="l1">Your first report is</span><span class="l2">one step away.</span></h2>
+      <p class="b-lead" data-rv>Subscribe today and wake up to the full picture tomorrow morning.</p>
+      <div class="cl-act" data-rv>
+        <a href="#pricing" class="btn btn-primary">See plans <span class="arw" aria-hidden="true">→</span></a>
+        <span class="cl-when">Tomorrow, 8:00 AM</span>
+      </div>
+    </div>
+    <img class="cl-art" src="shared/art/night/ill/calendar.webp" alt="" width="640" height="640" loading="lazy" decoding="async" data-rv>
+  </div>
+</section>
+
+<!-- ===================== FOOTER (Night) ===================== -->
+<footer id="footer">
+  <div class="b-wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="brand"><img src="shared/logo.png" alt="" width="26" height="33"> Stonkzz Daily</a>
+        <span class="footer-motto">Helping India achieve <span class="g">financial independence.</span></span>
+      </div>
+      <div class="f-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener"><svg class="b-ic" aria-hidden="true"><use href="#bz-youtube"/></svg> YouTube</a></li>
+          <li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener"><svg class="b-ic" aria-hidden="true"><use href="#bz-instagram"/></svg> Instagram</a></li>
+          <li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener"><svg class="b-ic" aria-hidden="true"><use href="#bz-x"/></svg> X</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span><svg class="b-ic" aria-hidden="true"><use href="#bz-mail"/></svg> thestonkzz@gmail.com</span></li>
+          <li><span><svg class="b-ic" aria-hidden="true"><use href="#bz-call"/></svg> +91 90255 69271</span></li>
+          <li><span><svg class="b-ic" aria-hidden="true"><use href="#bz-pin"/></svg> Chennai, India</span></li>
+          <li><span>Monday - Friday, 9:00 AM - 6:00 PM IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="disc">Stonkzz Daily is for information and education only. Nothing in the report or on this site is investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks.</span>
+      <span class="legal">
+        <a href="../paper/terms-conditions/">Terms &amp; Conditions</a>
+        <a href="../paper/privacy-policy/">Privacy Policy</a>
+        <a href="../paper/refund-policy/">Refund Policy</a>
+        <a href="../paper/disclaimer/">Disclaimer</a>
+        <span>© <span id="yr">2026</span> Stonkzz. All rights reserved.</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===================== HERO PART (05 pop-up v3) =====================
+   One flip: the cover lifts on a cylindrical fold and opens onto A1.
+   The turning leaf is cut from BAKED textures of the paper
+   (shared/paper/*.webp, made by parts/bake-paper.js at a fixed design
+   size), so the strips carry no live text and no per-frame repaint.
+   Live pages are laid out at the same design size and scaled as one,
+   so leaf and page match where they hand over. Dates and live links are
+   on the live pages only. Reduced motion: built open on A1, still.
+   ==================================================================== */
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var scene = document.getElementById('hx-scene');
+  if(!scene) return;
+  var BAKE = window.__HX_BAKE || null;            /* set only by parts/bake-paper.js */
+  var REDUCE = !BAKE && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(REDUCE) root.classList.add('hx-rd');
+  if(!BAKE && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* written by bake-paper.js: type scale per page and nameplate size, measured when the textures were made */
+  var FZ = /*FZ*/{"desk":{"cover":0.999,"plate":60.2,"lead":0.835,"front":0.549},"phone":{"cover":0.999,"plate":38,"lead":0.824}}/*FZ*/;
+  var TEXV = /*TEXV*/'mxhbqwrz'/*TEXV*/;
+  var TEX = 'shared/paper/';
+  var DESIGN = {desk:{w:550, h:752}, phone:{w:360, h:740}};
+  var TEXFILE = {desk:{front:'cover-desk.webp', back:'back-desk.webp'}, phone:{front:'cover-phone.webp', back:'back-phone.webp'}};
+  function tex(mode, face){ return TEX + TEXFILE[mode][face] + '?v=' + TEXV; }
+
+  /* today's date (IST), on the live folios only */
+  var today = null;
+  try{ today = new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}); }catch(e){}
+  /* (in bake mode too: the date stays invisible until landing, but it must take its place in the layout) */
+  function fillDates(){}
+
+  /* the tape: a second copy makes the loop seamless (not needed when it is still) */
+  var track = document.getElementById('hx-track');
+  if(track && !REDUCE && !BAKE){
+    $$('.hx-q, .hx-stamp', track).forEach(function(n){ var c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+  }
+
+  /* ---------------- helpers ---------------- */
+  var clamp = function(v, a, b){ return v < a ? a : v > b ? b : v; };
+  var lerp = function(a, b, t){ return a + (b - a) * t; };
+  var ramp = function(x, a, b){ return clamp((x - a) / (b - a), 0, 1); };
+  var sm = function(t){ return t * t * (3 - 2 * t); };
+  var smoother = function(t){ return t * t * t * (t * (t * 6 - 15) + 10); };
+  var D2R = Math.PI / 180;
+
+  function fitPlate(np){
+    if(!np) return 0;
+    var avail = np.parentNode.clientWidth, size = 60;
+    for(var k = 0; k < 6; k++){
+      np.style.fontSize = size + 'px';
+      var w = np.getBoundingClientRect().width;
+      if(!w || !avail) break;
+      var nx = Math.min(size * avail / w, 240);
+      if(Math.abs(nx - size) < .1){ size = nx; break; }
+      size = nx;
+    }
+    size = Math.floor(size * 10) / 10;
+    np.style.fontSize = size + 'px';
+    return size;
+  }
+
+  var stage = $('#hx-stage'), cam = $('#hx-cam'), book = $('#hx-book'), doc = $('#hx-pdoc'), after = $('#hx-after-sheet');
+  var slotL = $('#hx-slotL'), slotR = $('#hx-slotR'), turner = $('#hx-turner'), stackL = $('#hx-stackL'), stackR = $('#hx-stackR');
+  var glow = $('.hx-glow'), last = {};
+  var shadow = $('#hx-shadow'), shadowB = $('#hx-shadowB'), castL = $('#hx-castL'), spine = $('#hx-spine'), hint = $('#hx-hint');
+  var BAR = 64;
+  var BLK = {};
+  $$('.blk', document.getElementById('hx-top') || document).forEach(function(b){ if(!b.closest('#hx-scene, #hx-pdoc, #hx-after')) return; BLK[b.getAttribute('data-b')] = b; b.__home = b.parentNode; b.__next = b.nextSibling; });
+  var LBOX = $('.lboxes', doc); if(LBOX){ LBOX.__home = LBOX.parentNode; LBOX.__next = LBOX.nextSibling; }
+  var ORDER = [BLK.cover, BLK.lead, BLK.front, LBOX].filter(Boolean);
+  function homeAll(){ ORDER.forEach(function(b){ b.__home.insertBefore(b, b.__next && b.__next.parentNode === b.__home ? b.__next : null); }); }
+
+  /* [kind, block, hold] — desk: cover, then the A1 spread; phone: cover, then the lead page.
+     Holds and the turn are fractions of the pin, which is reserved in CSS (hero.css .hx-scene). */
+  var MAPS = {
+    desk:  [['cover', 'cover', .2], ['lead', 'lead', .42], ['front', 'front', .42]],
+    phone: [['cover', 'cover', .2], ['lead', 'lead', .34]]
+  };
+  var TURNLEN = {desk:1, phone:.85};
+  var MODE = null, S = 1, PW = 0, PH = 0, DW = 0, DH = 0, N = 40, vh = innerHeight, vw = innerWidth;
+  var pages = [], segs = [], total = 0, sceneTop = 0, texOK = false;
+  var T = {strips:[], shF:[], shB:[], N:0};
+  var shown = {};
+
+  function pick(){ return (innerWidth >= 1000 && innerHeight >= 560) ? 'desk' : 'phone'; }
+
+  /* ---------------- pages ---------------- */
+  /* banknote stock (as in paper/): line print, grain, tint, rosette watermarks, and the framed edge of the note
+     with microprint, medallions and a serial number of its own on every page */
+  var PAPERTEX = '<div class="tx" aria-hidden="true"><i class="tint"></i><i class="gf"></i><i class="wm2"></i><i class="wm"></i></div>';
+  var MICRO = new Array(15).join('The Stonkzz Daily \u00b7 Know the market before it opens \u00b7 ');
+  var SERIAL = 0;
+  function bankFrame(k){
+    var n = String(104730 + k * 1117); while(n.length < 6) n = '0' + n;
+    return '<div class="bn" aria-hidden="true"><i class="bl"></i><i class="br"></i><i class="mt">' + MICRO + '</i><i class="mb">' + MICRO + '</i><i class="ir"></i>' +
+      '<i class="md m1"></i><i class="md m2"></i><i class="md m3"></i><i class="md m4"></i><i class="sn s1">SD ' + n + '</i><i class="sn s2">SD ' + n + '</i></div>';
+  }
+  /* the flat sheet (phones) and the fallback sheet print on the same stock */
+  [after, $('.hx-psheet')].forEach(function(sh, i){
+    if(sh && !sh.querySelector('.tx')){ sh.insertAdjacentHTML('afterbegin', PAPERTEX); sh.insertAdjacentHTML('beforeend', bankFrame(7 + i)); }
+  });
+  function makePage(kind, side, desk){
+    var pg = document.createElement('div');
+    pg.className = 'hx-page ' + side;
+    pg.setAttribute('data-k', kind);
+    var folio = (kind === 'cover' || kind === 'stock') ? '' : '<div class="hx-folio" aria-hidden="true"><b>The Stonkzz Daily</b><span>' + (kind === 'front' ? 'Page 3' : 'Page 2') + '</span></div>';
+    var ghost = '';
+    /* the left page is the back of the cover sheet: the cover's ink shows through, mirrored */
+    /* no show-through ghost: the mirrored cover ink read as a rendering glitch on the landed page */
+    pg.innerHTML = ghost + PAPERTEX + '<div class="hx-pg-in">' + folio + '<div class="hx-pg-body"></div></div>' + bankFrame(++SERIAL) + '<div class="hx-pg-gut"></div><div class="hx-pg-sh"></div>';
+    return pg;
+  }
+  /* largest type scale at which the page's block fits its body (measured at the fixed design size) */
+  function fitPage(P, desk){
+    var body = P.el.querySelector('.hx-pg-body'), blk = body.firstElementChild;
+    if(!blk) return 1;
+    var lo = .5, hi = P.kind === 'cover' ? 1 : 1.6, best = lo;
+    var fits = function(){
+      if(blk.offsetHeight > body.clientHeight - 2) return false;
+      /* desk headlines keep one line each: nothing may run wider than its box */
+      var over = $$('.phl .ln, .pbox, .deck, .actions, .pindex li', blk).some(function(e){ return e.scrollWidth > e.clientWidth + 1; });
+      return !over;
+    };
+    for(var k = 0; k < 12; k++){
+      var mid = (lo + hi) / 2;
+      P.el.style.setProperty('--fz', mid.toFixed(4));
+      if(fits()){ best = mid; lo = mid; } else hi = mid;
+    }
+    best = Math.floor(best * 1000) / 1000;
+    P.el.style.setProperty('--fz', best);
+    return best;
+  }
+
+  /* ---------------- build (once; on resize only the geometry changes) ---------------- */
+  function build(){
+    MODE = BAKE ? BAKE.mode : pick();
+    var desk = MODE === 'desk';
+    homeAll();
+    slotL.replaceChildren(); slotR.replaceChildren(); turner.replaceChildren();
+    shown = {}; last = {};
+    book.className = 'hx-book ' + (desk ? 'hx-desk' : 'hx-phone');
+    root.classList.toggle('hx-mphone', !desk);
+    DW = DESIGN[MODE].w; DH = DESIGN[MODE].h;
+    book.style.setProperty('--dw', DW + 'px'); book.style.setProperty('--dh', DH + 'px');
+    if(!desk && LBOX) after.insertBefore(LBOX, after.firstChild);     /* phones: the data boxes go to the flat sheet */
+
+    pages = []; SERIAL = 0;
+    MAPS[MODE].forEach(function(m, i){
+      var side = desk ? (i % 2 ? 'hx-side-l' : 'hx-side-r') : 'hx-side-p';
+      var pg = makePage(m[0], side, desk);
+      if(BLK[m[1]]) pg.querySelector('.hx-pg-body').appendChild(BLK[m[1]]);
+      (desk && side === 'hx-side-l' ? slotL : slotR).appendChild(pg);
+      pages.push({el:pg, kind:m[0], rest:m[2], sh:pg.querySelector('.hx-pg-sh')});
+    });
+    fillDates();
+
+    /* type scale: measured in bake mode, read from FZ otherwise */
+    var fz = FZ[MODE] || {};
+    book.classList.add('hx-measure');
+    pages.forEach(function(P){
+      if(P.kind === 'cover'){
+        var np = $('.nameplate', P.el);
+        if(BAKE){ P.el.style.setProperty('--fz', 1); P.plate = fitPlate(np); P.fz = fitPage(P, desk); P.plate = fitPlate(np); }
+        else { P.el.style.setProperty('--fz', fz.cover || 1); np.style.fontSize = (fz.plate || 60) + 'px'; P.fz = fz.cover || 1; P.plate = fz.plate; }
+      } else {
+        P.fz = BAKE ? fitPage(P, desk) : (fz[P.kind] || 1);
+        P.el.style.setProperty('--fz', P.fz);
+      }
+    });
+    book.classList.remove('hx-measure');
+    if(BAKE) return;
+
+    layout();
+    buildTurner();
+    measurePin();
+  }
+
+  /* geometry only: page scale, slots, strips, shadows (safe to run on resize) */
+  function layout(){
+    var desk = MODE === 'desk';
+    vw = innerWidth; vh = innerHeight;
+    if(desk){
+      PH = Math.round((vh - BAR) * .9); PW = Math.round(PH * DW / DH);
+      if(2 * PW > vw * .94){ PW = Math.round(vw * .47); PH = Math.round(PW * DH / DW); }
+      S = PW / DW; N = 40;
+      var R = 'left:0;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:' + PH + 'px', Lb = 'left:' + (-PW) + 'px;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:' + PH + 'px';
+      slotR.style.cssText = R; stackR.style.cssText = R; slotL.style.cssText = Lb; stackL.style.cssText = Lb; castL.style.cssText = Lb;
+      turner.style.cssText = 'left:0;top:' + (-PH / 2) + 'px;width:0;height:' + PH + 'px;transform:translateZ(1px)';
+      spine.style.cssText = 'left:-' + Math.round(PW * .07) + 'px;top:' + (-PH / 2) + 'px;width:' + Math.round(PW * .14) + 'px;height:' + PH + 'px';
+      var sh = 'left:' + (-PW) + 'px;top:' + (-PH / 2) + 'px;width:' + (2 * PW) + 'px;height:' + PH + 'px;transform-origin:100% 50%';
+      shadow.style.cssText = sh + ';transform:translateZ(-4px) scaleX(.5)'; shadowB.style.cssText = sh + ';transform:translateZ(-4.5px) scaleX(.5);opacity:0';
+      castL.style.transform = 'translateZ(-2.5px) scaleX(.01)';
+      stackEdges(stackR, 5, 1, 1); stackEdges(stackL, 2, -1, 1);
+    } else {
+      var aw = vw - 24, ah = Math.round(vh - BAR - 34);
+      S = Math.min(aw / DW, ah / DH); PW = Math.round(DW * S); PH = Math.round(DH * S); S = PW / DW; N = 24;
+      var box = 'left:' + (-PW / 2) + 'px;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:' + PH + 'px';
+      slotR.style.cssText = box; stackR.style.cssText = box;
+      slotL.style.cssText = 'display:none'; stackL.style.cssText = 'display:none'; castL.style.cssText = 'display:none'; spine.style.cssText = 'display:none';
+      turner.style.cssText = 'left:' + (-PW / 2) + 'px;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:0;transform:translateZ(1px)';
+      shadow.style.cssText = box + ';transform:translateZ(-4px)'; shadowB.style.cssText = box + ';transform:translateZ(-4.5px);opacity:0';
+      stackEdges(stackR, 4, 0, 1);
+    }
+    /* every live page: design size, scaled as one; the cover sits a hair above the page under it */
+    pages.forEach(function(P){ P.el.style.transform = (P.kind === 'cover' ? 'translateZ(.4px) ' : '') + 'scale(' + S.toFixed(5) + ')'; });
+    cam.style.setProperty('--persp', (desk ? 2600 * S * (DH / 820) : 1200 + PH * .6) + 'px');
+  }
+  function measurePin(){
+    var stageH = stage.offsetHeight, pin = scene.offsetHeight - stageH;
+    var M = MAPS[MODE], desk = MODE === 'desk';
+    var hold0 = M[0][2], turn = TURNLEN[MODE], hold1 = desk ? Math.max(M[1][2], M[2][2]) : M[1][2], sum = hold0 + turn + hold1;
+    if(REDUCE || pin < 10){ pin = sum * vh; }
+    segs = []; total = 0;
+    function seg(type, i, f){ segs.push({type:type, i:i, a:total, len:f / sum * pin}); total += f / sum * pin; }
+    seg('rest', 0, hold0); seg('turn', 0, turn); seg('rest', 1, hold1);
+    sceneTop = scene.getBoundingClientRect().top + scrollY;
+  }
+
+  /* ---------------- the turning leaf: strips cut from the textures ---------------- */
+  function mk(cls){ var e = document.createElement('i'); e.className = cls; return e; }
+  function buildTurner(){
+    turner.replaceChildren();
+    T = {strips:[], shF:[], shB:[], N:0};     /* N stays 0 until the strips exist, so renderTurn never reads a missing strip */
+    if(!texOK) return;
+    T.N = N;
+    var desk = MODE === 'desk', L = desk ? PW : PH, w = L / N, size = PW + 'px ' + PH + 'px';
+    var fURL = 'url("' + tex(MODE, 'front') + '")', bURL = 'url("' + tex(MODE, 'back') + '")';
+    T.w = w;
+    for(var i = 0; i < N; i++){
+      var s = document.createElement('div'); s.className = 'hx-st';
+      if(desk){ s.style.width = (w + 1) + 'px'; s.style.height = PH + 'px'; s.style.transformOrigin = '0 50%'; }
+      else { s.style.height = (w + 1) + 'px'; s.style.width = PW + 'px'; s.style.transformOrigin = '50% 0'; }
+      var f = document.createElement('div'); f.className = 'hx-face';
+      f.style.backgroundImage = fURL; f.style.backgroundSize = size;
+      f.style.backgroundPosition = desk ? (-i * w).toFixed(2) + 'px 0' : '0 ' + (-i * w).toFixed(2) + 'px';
+      var sf = [mk('hx-fsh hx-fd'), mk('hx-fsh hx-fl')]; f.appendChild(sf[0]); f.appendChild(sf[1]);
+      /* the back: the page behind it (desk: the A1 left page; phones: blank stock), with the cover's ink showing through */
+      var b = document.createElement('div'); b.className = 'hx-face hx-fb';
+      b.style.backgroundImage = bURL; b.style.backgroundSize = size;
+      /* the back face flips about the strip's own centre, and the strip is 1px wider than its slice (seam overlap) */
+      b.style.backgroundPosition = desk ? (-(PW - (i + 1) * w - 1)).toFixed(2) + 'px 0' : '0 ' + (-(PH - (i + 1) * w - 1)).toFixed(2) + 'px';
+      var sb = [mk('hx-fsh hx-fd'), mk('hx-fsh hx-fl')]; b.appendChild(sb[0]); b.appendChild(sb[1]);
+      s.appendChild(f); s.appendChild(b);
+      turner.appendChild(s);
+      T.strips.push(s); T.shF.push(sf); T.shB.push(sb);
+    }
+    renderTurn(0);
+  }
+
+  /* the fold: the free edge lifts first, a cylindrical bend runs in from the edge toward the
+     spine and back out, the leaf goes over, and the edge trails as it lands */
+  var TH = [];
+  function foldAngles(t){
+    var A = 180 * smoother(clamp((t - .08) / .84, 0, 1));
+    var Lf = 82 * Math.sin(Math.PI * t) * (1 - t / .57);
+    var f = .9 - .56 * Math.sin(Math.PI * Math.min(1, t * 1.08));
+    var w = .26 + .24 * Math.sin(Math.PI * t);
+    for(var i = 0; i < T.N; i++){
+      var s = (i + .5) / T.N, b = smoother(clamp((s - (f - w / 2)) / w, 0, 1));
+      TH[i] = clamp(A + Lf * b, 0, 180);
+    }
+  }
+  function lit(a, back, curv){
+    var r = a * D2R, s = Math.sin(r), c = Math.cos(r), desk = MODE === 'desk';
+    var lam = desk ? .5 * s + .8 * c : .42 * s + .9 * c, ref = desk ? .8 : .9;
+    var nh = desk ? .26 * s + .95 * c : .22 * s + .97 * c;
+    if(back){ lam = -lam; nh = desk ? .26 * s - .95 * c : .22 * s - .97 * c; }
+    var spec = nh > 0 ? Math.max(0, Math.pow(nh, 60) - .05) * .4 : 0;
+    var d = (ref - lam) * .42;
+    var ao = clamp((back ? -curv : curv) * .028, 0, .24);
+    return d + ao - spec;
+  }
+  function tone(pair, D){
+    var dk = D > 0 ? Math.min(.5, D) : 0, lt = D < 0 ? Math.min(.38, -D) : 0;
+    if(pair.d !== (dk = +dk.toFixed(3))){ pair[0].style.opacity = dk; pair.d = dk; }
+    if(pair.l !== (lt = +lt.toFixed(3))){ pair[1].style.opacity = lt; pair.l = lt; }
+  }
+  function renderTurn(t){
+    if(!T.N) return {xe:t < .5 ? 1 : -1, lift:0};
+    foldAngles(t);
+    var desk = MODE === 'desk', n = T.N, w = T.w, x = 0, z = 0, zmax = 0;
+    for(var i = 0; i < n; i++){
+      var a = TH[i];
+      T.strips[i].style.transform = desk
+        ? 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (-a).toFixed(3) + 'deg)'
+        : 'translate3d(0,' + x.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + a.toFixed(3) + 'deg)';
+      x += w * Math.cos(a * D2R); z += w * Math.sin(a * D2R);
+      if(z > zmax) zmax = z;
+    }
+    for(var j = 0; j < n; j++){
+      var cv = ((j < n - 1 ? TH[j + 1] : TH[j]) - (j ? TH[j - 1] : TH[j])) / 2;
+      tone(T.shF[j], lit(TH[j], false, cv));
+      tone(T.shB[j], lit(TH[j], true, cv));
+    }
+    return {xe:x / (desk ? PW : PH), lift:zmax / (desk ? PW : PH)};
+  }
+
+  /* shadows the leaf throws: on the page under it, and on the table where it is heading */
+  function shadeUnder(P, xe, lift, t, desk){
+    var a = .1 + .32 * Math.sin(Math.PI * clamp(t, 0, 1)), ext, op;
+    if(xe > 0){ ext = Math.min(1, xe * 1.05 + .06 + lift * .38); op = a; }
+    else { var k = 1 - clamp(-xe, 0, 1); ext = .04 + k * .22; op = a * k; }
+    P.sh.style.transform = (desk ? 'scaleX(' : 'scaleY(') + Math.max(.01, ext).toFixed(4) + ')';
+    P.sh.style.opacity = op.toFixed(3);
+  }
+
+  /* ---------------- one frame ---------------- */
+  function locate(y){
+    if(y <= 0) return {type:'rest', i:0, r:0};
+    for(var k = 0; k < segs.length; k++){ var s = segs[k]; if(y < s.a + s.len) return {type:s.type, i:s.i, r:(y - s.a) / s.len}; }
+    return {type:'rest', i:1, r:1};
+  }
+  function setShown(list){
+    var want = {};
+    list.forEach(function(i){ if(i != null) want[i] = 1; });
+    pages.forEach(function(P, i){ var on = !!want[i]; if(on !== !!shown[i]) P.el.classList.toggle('hx-on', on); });
+    shown = want;
+  }
+  function stackEdges(el, n, dx, dy){
+    var out = [];
+    for(var i = 1; i <= n; i++){
+      out.push((dx * i * .9).toFixed(1) + 'px ' + (dy * i * .9).toFixed(1) + 'px 0 ' + (i % 2 ? '#E0DBD0' : '#EFEBE3'));
+      if(i === n) out.push((dx * (i + .6)).toFixed(1) + 'px ' + (dy * (i + .6)).toFixed(1) + 'px 0 rgba(7,7,8,.35)');
+    }
+    el.style.boxShadow = out.join(',');
+  }
+  /* write a style only when it changes */
+  function set(el, prop, v){ var k = (el.id || el.className) + prop; if(last[k] !== v){ el.style[prop] = v; last[k] = v; } }
+
+  /* hand-overs: the leaf (texture) lies over the live cover at rest, so nothing swaps when the turn
+     starts; at the end the leaf fades into the live left page beneath it over the last few frames */
+  var LAND0 = .965;
+  function render(){
+    if(!segs.length) return;
+    var y = scrollY - sceneTop;
+    if(!REDUCE && y > total + vh * 1.2) return;
+    var st = REDUCE ? {type:'rest', i:1, r:1} : locate(y);
+    var desk = MODE === 'desk';
+    var open, tt = 0, turning = st.type === 'turn', lift = 0, xe = 1, settle = 0;
+    var cover = pages[0], landed = !turning && st.i === 1;
+
+    if(turning || (st.i === 0 && texOK)){
+      tt = turning ? st.r : 0;
+      set(turner, 'display', '');
+      var res = renderTurn(tt); xe = res.xe; lift = res.lift;
+      if(desk){
+        setShown(tt > .9 ? [0, 1, 2] : [0, 2]);
+        set(cover.el, 'visibility', (tt > 0 || !texOK) ? 'hidden' : 'visible');
+        if(turning) shadeUnder(pages[2], xe, lift, tt, true);
+        var over = clamp(-xe, 0, 1);
+        castL.style.opacity = turning ? (Math.sin(over * Math.PI / 2) * (1 - ramp(tt, .93, 1))).toFixed(3) : 0;
+        castL.style.transform = 'translateZ(-2.5px) scaleX(' + Math.max(.01, Math.min(1, over + .12 + lift * .4)).toFixed(4) + ')';
+        set(turner, 'opacity', (1 - ramp(tt, LAND0, 1)).toFixed(3));
+      } else {
+        setShown([0, 1]);
+        set(cover.el, 'visibility', (tt > 0 || !texOK) ? 'hidden' : 'visible');
+        if(turning) shadeUnder(pages[1], xe, lift, tt, false);
+        set(turner, 'opacity', (1 - ramp(tt, .9, 1)).toFixed(3));
+      }
+      open = turning ? sm(clamp(tt * 1.05, 0, 1)) : 0;
+      if(!turning) pages.forEach(function(P){ if(P.sh.style.opacity !== '0') P.sh.style.opacity = 0; });
+    } else {
+      set(turner, 'display', 'none');
+      castL.style.opacity = 0;
+      if(st.i === 0){ setShown(desk ? [0, 2] : [0, 1]); set(cover.el, 'visibility', 'visible'); open = 0; }
+      else {
+        setShown(desk ? [1, 2] : [1]); open = 1;
+        settle = REDUCE ? 0 : Math.sin(st.r * Math.PI * 2.6) * Math.exp(-st.r * 7) * .9;
+      }
+      pages.forEach(function(P){ if(P.sh.style.opacity !== '0') P.sh.style.opacity = 0; });
+      if(!texOK && turning) open = st.r > .5 ? 1 : 0;
+    }
+    /* without textures (should not happen) the flip degrades to a swap at mid-turn */
+    if(!texOK && turning){ setShown(tt < .5 ? (desk ? [0, 2] : [0, 1]) : (desk ? [1, 2] : [1])); set(cover.el, 'visibility', 'visible'); }
+    if(last.landed !== landed){ book.classList.toggle('hx-landed', landed); last.landed = landed; }
+
+    /* camera, table shadow, paper edges, glow */
+    if(desk){
+      var shift = -(1 - open) * PW / 2;
+      var theta = lerp(22, 11.5, open) + (turning ? 2.4 * Math.sin(Math.PI * tt) : 0) + settle;
+      var psi = lerp(-2.6, 0, open);
+      var dz = turning ? -110 * S * Math.sin(Math.PI * tt) : -settle * 6 * S;
+      book.style.transform = 'translate3d(' + shift.toFixed(2) + 'px,' + (PH * -.004).toFixed(2) + 'px,' + dz.toFixed(1) + 'px) rotateX(' + theta.toFixed(3) + 'deg) rotateZ(' + psi.toFixed(3) + 'deg)';
+      var o3 = open * open * open, sx = ((1 + o3) / 2).toFixed(4);
+      shadow.style.transform = 'translateZ(-4px) scaleX(' + sx + ')';
+      shadowB.style.transform = 'translateZ(-4.5px) scaleX(' + sx + ')';
+      shadowB.style.opacity = Math.min(1, lift * 2.2).toFixed(3);
+      set(stackL, 'visibility', (landed || (turning && tt > LAND0)) ? 'visible' : 'hidden');
+      set(spine, 'opacity', landed ? '1' : '0');
+    } else {
+      var thetaP = 8 + (turning ? 2.4 * Math.sin(Math.PI * tt) : 0) + (st.type === 'rest' && st.i === 0 ? 2.5 : 0) + settle * .7;
+      book.style.transform = 'translate3d(0,' + (PH * -.004).toFixed(1) + 'px,' + (turning ? -60 * Math.sin(Math.PI * tt) : 0).toFixed(1) + 'px) rotateX(' + thetaP.toFixed(3) + 'deg)';
+      shadowB.style.opacity = Math.min(1, lift * 2.2).toFixed(3);
+    }
+    set(glow, 'opacity', (.7 + .3 * open).toFixed(3));
+    if(hint) set(hint, 'opacity', (!REDUCE && y < vh * .08) ? '1' : '0');
+  }
+
+  var ticking = false;
+  function frame(){ ticking = false; render(); }
+  function request(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+
+  /* ---------------- bake mode: one face, flat, at its design size ---------------- */
+  function bake(){
+    build();
+    var desk = MODE === 'desk', face = BAKE.face, P = null;
+    var box = document.createElement('div');
+    box.id = 'hx-bake';
+    box.className = 'hx-bake hx-pv ' + (desk ? 'hx-desk' : 'hx-phone');
+    box.style.setProperty('--dw', DW + 'px'); box.style.setProperty('--dh', DH + 'px');
+    document.body.appendChild(box);
+    if(face === 'cover') P = pages[0];
+    else if(face === 'back' && desk) P = pages[1];
+    else if(face === 'back'){ P = {el:makePage('stock', 'hx-side-p', false), kind:'stock'}; }
+    box.appendChild(P.el);
+    P.el.style.transform = 'none';
+    var imgs = $$('img', box);
+    return Promise.all(imgs.map(function(im){ return im.decode ? im.decode().catch(function(){}) : null; })).then(function(){
+      var fz = {}; pages.forEach(function(Q){ fz[Q.kind] = Q.fz; if(Q.plate) fz.plate = Q.plate; });
+      window.__hxBake = {w:DW, h:DH, fz:fz};
+    });
+  }
+
+  function decodeTextures(mode){
+    var urls = [tex(mode, 'front'), tex(mode, 'back')];
+    return Promise.all(urls.map(function(u){
+      return new Promise(function(res){
+        var im = new Image(); im.onload = function(){ (im.decode ? im.decode() : Promise.resolve()).then(function(){ res(true); }, function(){ res(true); }); }; im.onerror = function(){ res(false); }; im.src = u;
+      });
+    })).then(function(r){ return r.every(Boolean); });
+  }
+
+  function start(){
+    try{
+      texOK = !!T.ok;
+      build();
+      render();
+      root.classList.add('hx-built');
+      window.__hx = {segs:function(){ return segs.map(function(s){ return {type:s.type, i:s.i, a:s.a + sceneTop, len:s.len}; }); }, mode:function(){ return MODE; }, pages:function(){ return pages.map(function(P){ return {kind:P.kind, fz:P.fz}; }); }, strips:function(){ return T.N; }, tex:function(){ return texOK; }};
+      var h = location.hash && document.getElementById(location.hash.slice(1));
+      if(h && !scene.contains(h) && h.id !== 'top') window.scrollTo({top:h.getBoundingClientRect().top + scrollY - BAR, behavior:'instant'});
+    }catch(err){
+      homeAll();
+      root.classList.add('hx-fail');
+      fitPlate($('.nameplate', doc));
+      if(window.console) console.error(err);
+    }
+  }
+
+  if(BAKE){
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(bake);
+    return;
+  }
+
+  /* build once: after the brand fonts and the paper textures are ready (or 2.5 s, whichever is first) */
+  var started = false;
+  function go(ok){ if(started) return; started = true; T.ok = ok; start(); if(!REDUCE) addEventListener('scroll', request, {passive:true}); }
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  var mode0 = pick();
+  Promise.all([fontsReady, decodeTextures(mode0)]).then(function(r){
+    if(!started) go(r[1]);
+    else if(r[1] && !texOK && pick() === MODE){ texOK = true; buildTurner(); render(); }   /* textures arrived after the fallback */
+  }, function(){ go(false); });
+  setTimeout(function(){ go(false); }, 2500);
+
+  /* resize: debounced; the same mode keeps its pages and only re-lays the geometry */
+  var rzT = null;
+  addEventListener('resize', function(){
+    clearTimeout(rzT);
+    rzT = setTimeout(function(){
+      if(!started || root.classList.contains('hx-fail')) return;
+      if(Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 2) return;
+      if(pick() === MODE){ layout(); buildTurner(); measurePin(); render(); return; }
+      var inHero = scrollY < sceneTop + total + vh;
+      decodeTextures(pick()).then(function(ok){ texOK = ok; build(); if(inHero) window.scrollTo({top:0, behavior:'instant'}); render(); });
+    }, 200);
+  }, {passive:true});
+})();
+
+
+/* Stonkzz Daily · below the hero. One IIFE, no globals, no dependencies on the hero.
+   Motion moments (all once, all guarded by prefers-reduced-motion):
+   1. short fade/slide reveals  2. the time axis draws  3. clock hands run 07:00 -> 07:30
+   4. the phone rises from its box at 08:00  5. the coin drops into the piggy  6. FAQ open/close */
+(function () {
+  "use strict";
+
+  var below = document.getElementById("below");
+  if (!below) return;
+  var close = document.getElementById("close");
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var canIO = "IntersectionObserver" in window;
+  var canWA = typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
+  var motion = !reduce && canIO;
+
+  /* ---- year ---- */
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---- small helper: run cb once when el is ~in view ---- */
+  function once(el, cb, threshold, margin) {
+    if (!el) return;
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting) { io.disconnect(); cb(); }
+      });
+    }, { threshold: threshold || 0.3, rootMargin: margin || "0px" });
+    io.observe(el);
+  }
+
+  /* ---- 1. reveals: only things below the first screen start hidden ---- */
+  if (motion) {
+    var rio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("#below [data-rv], #close [data-rv]"), function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+        el.style.setProperty("--rd", Math.min(sib, 4) * 0.07 + "s");
+        el.classList.add("rv");
+        rio.observe(el);
+      }
+    });
+  }
+
+  /* ---- 2. the time axis draws once ---- */
+  var steps = document.getElementById("timeline");
+  if (motion && steps) {
+    steps.style.setProperty("--p", 0);
+    once(steps, function () { steps.style.setProperty("--p", 1); }, 0.12, "0px 0px -10% 0px");
+  }
+
+  /* ---- 3. clock hands: 07:00 -> 07:30 (the resting state is 07:30) ---- */
+  var clock = below.querySelector(".art-clock");
+  if (motion && canWA && clock) {
+    var mn = clock.querySelector(".mn"), hr = clock.querySelector(".hr");
+    once(clock, function () {
+      var opt = { duration: 1700, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" };
+      mn.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(180deg)" }], opt);
+      hr.animate([{ transform: "rotate(210deg)" }, { transform: "rotate(225deg)" }], opt);
+    }, 0.5);
+  }
+
+  /* ---- 4. the phone rises out of its box at 08:00 ---- */
+  var phone = below.querySelector(".art-phone");
+  if (motion && phone) {
+    phone.classList.add("is-sunk");
+    once(phone, function () {
+      /* a frame later, so the sunk state has been painted before it rises */
+      requestAnimationFrame(function () { requestAnimationFrame(function () { phone.classList.remove("is-sunk"); }); });
+    }, 0.55);
+  }
+
+  /* ---- 5. the coin drops into the piggy, the pig squashes once ---- */
+  var pig = document.getElementById("pig");
+  if (motion && canWA && pig) {
+    once(pig, function () {
+      var coin = pig.querySelector(".coin"), body = pig.querySelector(".pig-img");
+      pig.classList.add("live");
+      var fall = coin.animate([
+        { transform: "translate(-50%,-120%) rotateY(30deg)" },
+        { transform: "translate(-50%,360%) rotateY(80deg)" }
+      ], { duration: 1000, delay: 250, easing: "cubic-bezier(.55,.02,.9,.5)", fill: "both" });
+      var squash = function () {
+        body.animate([
+          { transform: "scale(1,1)" },
+          { transform: "scale(1.045,.94)", offset: 0.35 },
+          { transform: "scale(.99,1.02)", offset: 0.7 },
+          { transform: "scale(1,1)" }
+        ], { duration: 520, easing: "ease-out" });
+      };
+      if (fall.finished && fall.finished.then) fall.finished.then(squash); else fall.onfinish = squash;
+    }, 0.6);
+  }
+
+  /* ---- 6. FAQ: native <details>, with a short height animation ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("#below .faq-item"), function (d) {
+    var sum = d.querySelector("summary"), body = d.querySelector(".faq-body");
+    if (!sum || !body) return;
+    var anim = null;
+    sum.addEventListener("click", function (ev) {
+      if (reduce || !canWA) return;              /* native toggle, instant */
+      ev.preventDefault();
+      if (anim) { anim.cancel(); anim = null; }
+      if (d.open) {
+        var h = body.offsetHeight;
+        anim = body.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 240, easing: "ease" });
+        anim.onfinish = function () { d.open = false; anim = null; };
+        anim.oncancel = function () { anim = null; };
+      } else {
+        d.open = true;
+        var h2 = body.offsetHeight;
+        anim = body.animate([{ height: "0px", opacity: 0 }, { height: h2 + "px", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
+        anim.onfinish = function () { anim = null; };
+        anim.oncancel = function () { anim = null; };
+      }
+    });
+  });
+
+  /* ---- floating Subscribe: after the hero, hidden over pricing and the close ---- */
+  var fab = document.getElementById("bz-fab");
+  var pricing = document.getElementById("pricing");
+  var ticking = false;
+  function over(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.85 && r.bottom > 0;
+  }
+  function frame() {
+    ticking = false;
+    if (!fab) return;
+    var heroGone = below.getBoundingClientRect().top < window.innerHeight * 0.15;
+    if (heroGone && !over(pricing) && !over(close)) fab.classList.add("show"); else fab.classList.remove("show");
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+
+  /* ---- toast ---- */
+  var toast = document.getElementById("bz-toast"), tTimer;
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
+  }
+
+  /* ---- Checkout ----
+     INTEGRATION HOOK: once Razorpay is live, set RAZORPAY_KEY_ID and
+     CREATE_ORDER_URL (a server function that creates the order and
+     returns {order_id, amount}). Payment is confirmed on the server by
+     Razorpay's webhook, never in the browser. */
+  var RAZORPAY_KEY_ID = "";            // e.g. "rzp_live_xxxxxxxx"
+  var CREATE_ORDER_URL = "/api/create-order";
+  var PLANS = {
+    "monthly":     {label:"Monthly",     amount:19900},
+    "annual":      {label:"Annual",      amount:99900}
+  };
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var plan = PLANS[b.getAttribute('data-plan')];
+      if(!plan) return;
+      if(!RAZORPAY_KEY_ID){
+        say(plan.label + ' plan selected. Checkout opens here once Razorpay is connected.');
+        return;
+      }
+      /* live flow goes here: fetch(CREATE_ORDER_URL) → new Razorpay({...}).open() */
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
