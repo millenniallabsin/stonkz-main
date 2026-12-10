@@ -383,21 +383,17 @@ body{margin:0;background:#070708}
 
 /* ============================================================
    STONKZZ DAILY · everything below the hero
-   Paper ground (#below) -> Night close (#close) + footer (#footer)
+   NIGHT variant: #below, #close and #footer all sit on Night
    Every selector is scoped under #below, #close or #footer.
    Tokens live on those three ids; nothing relies on :root.
    ============================================================ */
 
 /* ---------- tokens ---------- */
-#below{
-  --p-bg:#F3F3EF; --p-ink:#070708; --p-soft:#3B3B37; --p-mute:#6C6C66;
-  --p-card:#fff; --p-line:rgba(7,7,8,.14); --p-rule:#070708;
-  --p-green:#12A845; --p-green-t:#0B7A33; --p-red:#C21B1B; --p-gold:#E2B23E;
-}
-#close,#footer{
-  --p-bg:#070708; --p-ink:#F3F3EF; --p-soft:#C9C9C2; --p-mute:#9C9C95;
-  --p-card:rgba(255,255,255,.045); --p-line:rgba(255,255,255,.14); --p-rule:#F3F3EF;
-  --p-green:#25E065; --p-green-t:#25E065; --p-red:#FF4747; --p-gold:#E2B23E;
+#below,#close,#footer{
+  --p-bg:#070708; --p-ink:#F3F3EF; --p-soft:#C3C3BC; --p-mute:#9C9C95;
+  --p-card:rgba(255,255,255,.045); --p-line:rgba(255,255,255,.10); --p-rule:#F3F3EF;
+  --p-surface:#111213; --p-green:#25E065; --p-green-t:#25E065; --p-red:#FF4747; --p-gold:#E2B23E;
+  --p-glow:0 0 28px rgba(37,224,101,.55);
 }
 #below,#close,#footer{
   --p-d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
@@ -436,10 +432,10 @@ body{margin:0;background:#070708}
   text-wrap:balance; color:var(--p-ink);
 }
 :is(#below,#close) .b-h2 span{display:block}
-:is(#below,#close) .b-h2 .l2{color:var(--p-green)}
-#below .b-h2.is-red .l2{color:var(--p-red)}
-#close .b-h2 .l1{color:#E6E8E4}
-#close .b-h2 .l2{text-shadow:0 0 28px rgba(37,224,101,.55)}
+:is(#below,#close) .b-h2 .l1{color:#E9EBE7;background:linear-gradient(180deg,#FFFFFF,#BFC3C0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:is(#below,#close) .b-h2 .l2{color:var(--p-green);text-shadow:0 0 26px rgba(37,224,101,.34)}
+#below .b-h2.is-red .l2{color:var(--p-red);text-shadow:0 0 28px rgba(255,71,71,.35)}
+#close .b-h2 .l2{text-shadow:var(--p-glow)}
 :is(#below,#close) .b-lead{font-size:clamp(1.125rem,1.4vw + .6rem,1.25rem);line-height:1.6;color:var(--p-soft);max-width:560px}
 
 /* ---------- reveals (state is added by JS only; visible by default) ---------- */
@@ -455,12 +451,10 @@ body{margin:0;background:#070708}
 }
 :is(#below,#close) .btn .arw{transition:transform .25s var(--p-ease)}
 :is(#below,#close) .btn:hover .arw{transform:translateX(4px)}
-#below .btn-primary{background:var(--p-ink);color:var(--p-bg)}
-#below .btn-primary:hover{background:#26262A}
-#below .btn-ghost{background:transparent;color:var(--p-ink)}
-#below .btn-ghost:hover{background:var(--p-ink);color:var(--p-bg)}
-#close .btn-primary{background:#25E065;border-color:#25E065;color:#070708;box-shadow:0 0 28px rgba(37,224,101,.55)}
-#close .btn-primary:hover{background:#4CEE80;border-color:#4CEE80}
+:is(#below,#close) .btn-primary{background:#25E065;border-color:#25E065;color:#070708;box-shadow:var(--p-glow)}
+:is(#below,#close) .btn-primary:hover{background:#4CEE80;border-color:#4CEE80}
+#below .btn-ghost{background:transparent;color:var(--p-ink);border-color:rgba(243,243,239,.55)}
+#below .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--p-ink)}
 
 /* =====================================================================
    A · THE PROBLEM, THEN THE FIX
@@ -500,7 +494,7 @@ body{margin:0;background:#070708}
   left:calc((100% - 2 * var(--g)) / 3 + var(--g) / 2);
   background:var(--p-bg);border:2px solid var(--p-ink);z-index:1;
 }
-#below .step.is-bell::before{background:var(--p-green);border-color:var(--p-green)}
+#below .step.is-bell::before{background:var(--p-green);border-color:var(--p-green);box-shadow:0 0 14px rgba(37,224,101,.6)}
 #below .st-time{text-align:right}
 #below .st-time .num{display:block;font:700 clamp(2.2rem,2.9vw,2.625rem)/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #below .st-time small{display:block;margin-top:10px;font:500 .75rem/1 var(--p-m);letter-spacing:.12em;text-transform:uppercase;color:var(--p-mute)}
@@ -510,10 +504,10 @@ body{margin:0;background:#070708}
 #below .st-art{position:relative;width:min(100%,360px);justify-self:end;aspect-ratio:1}
 #below .st-art img{position:absolute;inset:0;width:100%;height:100%}
 /* clock: hands drawn over the face with the manifest centre + lengths */
-#below .art-clock .hand{position:absolute;background:#03170B;border-radius:2px;transform-origin:50% 100%}
+#below .art-clock .hand{position:absolute;background:#DDF7E6;border-radius:2px;transform-origin:50% 100%}
 #below .art-clock .mn{left:calc(43.46% - .55%);top:calc(51.27% - 13.18%);width:1.1%;height:13.18%;transform:rotate(180deg)}
 #below .art-clock .hr{left:calc(43.46% - .95%);top:calc(51.27% - 10.74%);width:1.9%;height:10.74%;transform:rotate(225deg)}
-#below .art-clock .pivot{position:absolute;left:calc(43.46% - 1.3%);top:calc(51.27% - 1.3%);width:2.6%;height:2.6%;border-radius:50%;background:#03170B}
+#below .art-clock .pivot{position:absolute;left:calc(43.46% - 1.3%);top:calc(51.27% - 1.3%);width:2.6%;height:2.6%;border-radius:50%;background:#DDF7E6}
 /* phone rises from its box (sunk state is set by JS only) */
 #below .art-phone .l-body{transition:transform 1.25s cubic-bezier(.2,.85,.25,1.08)}
 #below .art-phone.is-sunk .l-body{transform:translateY(24%)}
@@ -525,8 +519,8 @@ body{margin:0;background:#070708}
 #below .spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,56px);margin-top:clamp(48px,6vw,88px);align-items:start}
 #below .sheet{
   position:relative;aspect-ratio:1600/1120;overflow:hidden;background:#fff;
-  border:1px solid var(--p-line);border-radius:20px;
-  box-shadow:0 26px 40px -30px rgba(7,7,8,.55);
+  border:1px solid rgba(255,255,255,.16);border-radius:20px;
+  box-shadow:0 34px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.6);
   -webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent);
 }
 #below .sheet img{width:100%}
@@ -569,20 +563,20 @@ body{margin:0;background:#070708}
 #below .plate .gauge-val + .fig-sub{text-align:center}
 
 #below .heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#below .heat div{border-radius:12px;padding:12px 11px;min-height:clamp(82px,9vw,112px);font:500 .75rem/1.3 var(--p-m);color:#070708;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+#below .heat div{border-radius:12px;padding:12px 11px;min-height:clamp(82px,9vw,112px);font:500 .75rem/1.3 var(--p-m);color:#F3F3EF;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
 #below .heat b{display:block;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-#below .heat .p3{background:#3DBD68}#below .heat .p2{background:#86D6A1}
-#below .heat .n3{background:#E5605E}#below .heat .n2{background:#F0A3A1}
+#below .heat .p3{background:#1FB854;color:#070708}#below .heat .p2{background:#14502A}
+#below .heat .n3{background:#E24141;color:#070708}#below .heat .n2{background:#5A2226}
 #below .heat-legend{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:500 .72rem/1 var(--p-m);letter-spacing:.08em;color:var(--p-mute)}
-#below .heat-legend i{flex:1;height:6px;margin:0 12px;border-radius:3px;background:linear-gradient(90deg,#E5605E,#E6E6E0,#3DBD68)}
+#below .heat-legend i{flex:1;height:6px;margin:0 12px;border-radius:3px;background:linear-gradient(90deg,#E24141,rgba(255,255,255,.18),#1FB854)}
 
 #below .flow{display:flex;flex-direction:column;gap:12px}
 #below .flow-row{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:10px;font:500 .72rem/1 var(--p-m);letter-spacing:.1em}
-#below .flow-bar{height:22px;border-radius:4px;position:relative;background:rgba(7,7,8,.06)}
+#below .flow-bar{height:22px;border-radius:4px;position:relative;background:rgba(255,255,255,.08)}
 #below .flow-bar i{position:absolute;top:0;bottom:0;border-radius:4px}
 #below .flow-bar i.b{left:50%;background:var(--p-green)}
 #below .flow-bar i.s{right:50%;background:var(--p-red)}
-#below .flow-bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--p-ink)}
+#below .flow-bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(243,243,239,.6)}
 #below .flow-num{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 .75rem/1.3 var(--p-m);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 #below .up{color:var(--p-green-t)}#below .dn{color:var(--p-red)}
 
@@ -640,10 +634,10 @@ body{margin:0;background:#070708}
 
 #below .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto;gap:clamp(16px,2vw,28px);align-items:stretch;margin-top:clamp(52px,6vw,88px)}
 #below .plan{
-  display:flex;flex-direction:column;background:#fff;border:1px solid var(--p-line);border-radius:18px;
+  display:flex;flex-direction:column;background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;
   padding:clamp(24px,2.4vw,34px);position:relative;
 }
-#below .plan.pop{border:2px solid var(--p-ink);margin-top:-20px;padding-top:calc(clamp(24px,2.4vw,34px) + 20px)}
+#below .plan.pop{border:1.5px solid rgba(37,224,101,.6);background:rgba(255,255,255,.07);margin-top:-20px;padding-top:calc(clamp(24px,2.4vw,34px) + 20px)}
 #below .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
 #below .plan-name{font:700 1.5rem/1.03 var(--p-d);letter-spacing:-.032em}
 #below .badge-gold{font:500 .7rem/1 var(--p-m);letter-spacing:.1em;text-transform:uppercase;background:var(--p-gold);color:#070708;padding:7px 12px;border-radius:999px}
@@ -656,7 +650,7 @@ body{margin:0;background:#070708}
 #below .plan li{position:relative;padding-left:28px;margin-bottom:11px;font-size:1.0625rem}
 #below .plan li::before{
   content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7A33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 6.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2325E065' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 6.5'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 #below .plan .btn{margin-top:auto;width:100%}
 #below .trust{display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px);padding-top:26px;border-top:1px solid var(--p-line)}
@@ -699,7 +693,8 @@ body{margin:0;background:#070708}
 /* =====================================================================
    G · CLOSING CTA (Night) + FOOTER
    ===================================================================== */
-#close{padding-block:clamp(88px,9vw,128px) clamp(80px,8vw,120px)}
+#close{padding-block:clamp(88px,9vw,128px) clamp(80px,8vw,120px);background:#0A0C0B;border-top:1px solid rgba(37,224,101,.35)}
+#close::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 50% 108%,rgba(37,224,101,.13),transparent 70%)}
 #close .cl-pattern{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;object-fit:cover;object-position:center bottom;opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
 #close .cl-grid{position:relative;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
 #close .cl-copy{display:flex;flex-direction:column;gap:clamp(22px,2.6vw,36px)}
@@ -733,16 +728,16 @@ body{margin:0;background:#070708}
   position:fixed;left:50%;bottom:calc(clamp(14px,3vw,28px) + env(safe-area-inset-bottom,0px));z-index:110;
   transform:translate(-50%,160%);opacity:0;pointer-events:none;white-space:nowrap;
   display:inline-flex;align-items:center;gap:.65em;padding:.9em 1.5em;border-radius:999px;
-  background:#070708;color:#F3F3EF;border:1px solid rgba(255,255,255,.18);text-decoration:none;
-  font:600 .95rem/1 var(--p-t);box-shadow:0 16px 30px -14px rgba(7,7,8,.6);
+  background:#25E065;color:#070708;border:1px solid rgba(255,255,255,.25);text-decoration:none;
+  font:600 .95rem/1 var(--p-t);box-shadow:0 0 28px rgba(37,224,101,.45),0 14px 28px -12px rgba(0,0,0,.8);
   transition:transform .5s var(--p-ease),opacity .3s;
 }
 #below .bz-fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#below .bz-fab .dot{width:8px;height:8px;border-radius:50%;background:#25E065}
+#below .bz-fab .dot{width:8px;height:8px;border-radius:50%;background:#070708}
 #below .bz-toast{
   position:fixed;left:50%;top:calc(1.1rem + env(safe-area-inset-top,0px));z-index:130;
   transform:translate(-50%,-180%);max-width:min(92vw,440px);padding:.9rem 1.2rem;border-radius:14px;
-  background:#070708;color:#F3F3EF;border:1px solid #25E065;font-size:.94rem;line-height:1.4;
+  background:#101112;color:#F3F3EF;border:1px solid #25E065;font-size:.94rem;line-height:1.4;
   box-shadow:0 20px 40px -20px rgba(7,7,8,.7);transition:transform .45s var(--p-ease);
 }
 #below .bz-toast.show{transform:translate(-50%,0)}
@@ -990,7 +985,7 @@ body{margin:0;background:#070708}
   <!-- icon sprite + gauge gradient (self-contained, no dependency on the hero) -->
   <svg class="b-sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="bz-gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C21B1B"/><stop offset=".5" stop-color="#CFCFC7"/><stop offset="1" stop-color="#12A845"/></linearGradient>
+      <linearGradient id="bz-gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4747"/><stop offset=".5" stop-color="#C9C9C1"/><stop offset="1" stop-color="#25E065"/></linearGradient>
       <symbol id="bz-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
       <symbol id="bz-refund" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
       <symbol id="bz-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></symbol>
@@ -1046,7 +1041,7 @@ body{margin:0;background:#070708}
               <p>Closing data from NSE and BSE, FII/DII flows, overnight US and Asian markets, metals, currency and the morning's news. Everything is charted and laid out as one morning paper.</p>
             </div>
             <div class="st-art art-clock" aria-hidden="true" data-rv>
-              <img src="../shared/art/layers/clock-face.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img src="../shared/art/night/layers/clock-face.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
               <i class="hand hr"></i><i class="hand mn"></i><i class="pivot"></i>
             </div>
           </li>
@@ -1057,9 +1052,9 @@ body{margin:0;background:#070708}
               <p>The report arrives in the private subscriber channel. Open it with your morning tea.</p>
             </div>
             <div class="st-art art-phone" aria-hidden="true" data-rv>
-              <img class="l-in" src="../shared/art/layers/phone-inside.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-              <img class="l-body" src="../shared/art/layers/phone-body.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-              <img class="l-box" src="../shared/art/layers/phone-box.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img class="l-in" src="../shared/art/night/layers/phone-inside.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img class="l-body" src="../shared/art/night/layers/phone-body.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img class="l-box" src="../shared/art/night/layers/phone-box.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
             </div>
           </li>
           <li class="step is-bell">
@@ -1069,7 +1064,7 @@ body{margin:0;background:#070708}
               <p>You already know the levels, the flows and the headlines. No scrambling.</p>
             </div>
             <div class="st-art art-bank" aria-hidden="true" data-rv>
-              <img src="../shared/art/ill/bank.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+              <img src="../shared/art/night/ill/bank.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
             </div>
           </li>
         </ol>
@@ -1097,8 +1092,8 @@ body{margin:0;background:#070708}
           <figure class="plate">
             <svg class="gauge" viewBox="0 0 200 118" aria-hidden="true">
               <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#bz-gauge)" stroke-width="13" stroke-linecap="round"/>
-              <line x1="100" y1="100" x2="156.1" y2="65.3" stroke="#070708" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="100" cy="100" r="8" fill="#070708"/>
+              <line x1="100" y1="100" x2="156.1" y2="65.3" stroke="#F3F3EF" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="8" fill="#F3F3EF"/>
               <text x="20" y="116" text-anchor="middle">0</text><text x="180" y="116" text-anchor="middle">100</text>
             </svg>
             <div class="gauge-val">82.38 · Extreme Greed</div>
@@ -1219,15 +1214,15 @@ body{margin:0;background:#070708}
       <h2 class="b-h2" data-rv><span class="l1">We give you the data.</span><span class="l2">You make the call.</span></h2>
       <ul class="r-list">
         <li data-rv>
-          <img src="../shared/art/ill/umbrella.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <img src="../shared/art/night/ill/umbrella.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
           <div><h3>No tips. No calls.</h3><p>We never tell you what to buy or sell. The report shows what happened and what to watch, and the decision stays yours.</p></div>
         </li>
         <li data-rv>
-          <img src="../shared/art/ill/book.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <img src="../shared/art/night/ill/book.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
           <div><h3>Sources named, every day</h3><p>Market data comes from NSE and BSE and from platforms like Moneycontrol, Investing.com, Trendlyne and Sensibull. Every report lists them.</p></div>
         </li>
         <li data-rv>
-          <img src="../shared/art/ill/bulb.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <img src="../shared/art/night/ill/bulb.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
           <div><h3>Simple enough for a beginner</h3><p>Clean charts and plain words. If you're new to the market, you'll still understand the page.</p></div>
         </li>
       </ul>
@@ -1243,8 +1238,8 @@ body{margin:0;background:#070708}
           <p class="b-lead" data-rv>Pay once for the period you choose. Nothing renews on its own, and we remind you before your plan ends.</p>
         </div>
         <div class="pig" id="pig" aria-hidden="true">
-          <img class="pig-img" src="../shared/art/ill/piggy.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <div class="coin-clip"><img class="coin" src="../shared/art/layers/coin.webp" alt="" width="128" height="128" decoding="async"></div>
+          <img class="pig-img" src="../shared/art/night/ill/piggy.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div class="coin-clip"><img class="coin" src="../shared/art/night/layers/coin.webp" alt="" width="128" height="128" decoding="async"></div>
         </div>
       </div>
 
