@@ -379,6 +379,9 @@ body{margin:0;background:#070708}
 .hx-phone .bk-btn{padding:.7em .85em}
 .hx-phone .bk-nav{justify-content:space-between;gap:.6em}
 .hx-phone .bk-nav a{font-size:max(11px,.8em)}
+/* 10 Dec: no gutter shadow on the open spread (it used to switch on as the page landed) */
+.hx-spine{display:none}
+.hx-pg-gut{display:none}
 
 
 /* ============================================================
@@ -495,6 +498,10 @@ body{margin:0;background:#070708}
   background:var(--p-bg);border:2px solid var(--p-ink);z-index:1;
 }
 #below .step.is-bell::before{background:var(--p-green);border-color:var(--p-green);box-shadow:0 0 14px rgba(37,224,101,.6)}
+/* the line ends exactly at the 09:15 dot, and the dot glows once the line reaches it */
+#below .steps::before{top:var(--lt,0);bottom:var(--lb,0)}
+#below .steps.js-line .step.is-bell::before{box-shadow:0 0 0 0 rgba(37,224,101,0),0 0 0 rgba(37,224,101,0);transition:box-shadow .9s ease}
+#below .steps.js-line.reached .step.is-bell::before{box-shadow:0 0 0 6px rgba(37,224,101,.16),0 0 26px 4px rgba(37,224,101,.7)}
 #below .st-time{text-align:right}
 #below .st-time .num{display:block;font:700 clamp(2.2rem,2.9vw,2.625rem)/1.03 var(--p-d);letter-spacing:-.032em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #below .st-time small{display:block;margin-top:10px;font:500 .75rem/1 var(--p-m);letter-spacing:.12em;text-transform:uppercase;color:var(--p-mute)}
@@ -1381,7 +1388,7 @@ body{margin:0;background:#070708}
 
   /* written by bake-paper.js: type scale per page and nameplate size, measured when the textures were made */
   var FZ = /*FZ*/{"desk":{"cover":0.999,"plate":60.2,"lead":0.835,"front":0.549},"phone":{"cover":0.999,"plate":38,"lead":0.824}}/*FZ*/;
-  var TEXV = /*TEXV*/'mxhbqwrz'/*TEXV*/;
+  var TEXV = /*TEXV*/'mxhd61p3'/*TEXV*/;
   var TEX = '../shared/paper/';
   var DESIGN = {desk:{w:550, h:752}, phone:{w:360, h:740}};
   var TEXFILE = {desk:{front:'cover-desk.webp', back:'back-desk.webp'}, phone:{front:'cover-phone.webp', back:'back-phone.webp'}};
@@ -1684,7 +1691,7 @@ body{margin:0;background:#070708}
     var out = [];
     for(var i = 1; i <= n; i++){
       out.push((dx * i * .9).toFixed(1) + 'px ' + (dy * i * .9).toFixed(1) + 'px 0 ' + (i % 2 ? '#E0DBD0' : '#EFEBE3'));
-      if(i === n) out.push((dx * (i + .6)).toFixed(1) + 'px ' + (dy * (i + .6)).toFixed(1) + 'px 0 rgba(7,7,8,.35)');
+      if(i === n && dx >= 0) out.push((dx * (i + .6)).toFixed(1) + 'px ' + (dy * (i + .6)).toFixed(1) + 'px 0 rgba(7,7,8,.35)');
     }
     el.style.boxShadow = out.join(',');
   }
@@ -1891,10 +1898,26 @@ body{margin:0;background:#070708}
 
   /* ---- 2. the time axis draws once ---- */
   var steps = document.getElementById("timeline");
+  /* the line runs from the first dot to the 09:15 dot, no further */
+  function fitLine() {
+    if (!steps) return;
+    var dots = steps.querySelectorAll(".step"), r = steps.getBoundingClientRect();
+    if (!dots.length) return;
+    var dot = function (li) { var cs = getComputedStyle(li, "::before"), b = li.getBoundingClientRect(); return b.top - r.top + parseFloat(cs.top) + parseFloat(cs.marginTop) + parseFloat(cs.height) / 2; };
+    steps.style.setProperty("--lt", Math.max(0, dot(dots[0])) + "px");
+    steps.style.setProperty("--lb", Math.max(0, r.height - dot(dots[dots.length - 1])) + "px");
+  }
+  if (steps) {
+    fitLine();
+    steps.classList.add("js-line");
+    addEventListener("resize", fitLine, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLine);
+  }
   if (motion && steps) {
     steps.style.setProperty("--p", 0);
-    once(steps, function () { steps.style.setProperty("--p", 1); }, 0.12, "0px 0px -10% 0px");
-  }
+    steps.addEventListener("transitionend", function (e) { if (e.pseudoElement === "::before" && e.propertyName === "transform") steps.classList.add("reached"); });
+    once(steps, function () { steps.style.setProperty("--p", 1); setTimeout(function () { steps.classList.add("reached"); }, 2000); }, 0.12, "0px 0px -10% 0px");
+  } else if (steps) steps.classList.add("reached");
 
   /* ---- 3. clock hands: 07:00 -> 07:30 (the resting state is 07:30) ---- */
   var clock = below.querySelector(".art-clock");
