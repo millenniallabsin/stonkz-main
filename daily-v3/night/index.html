@@ -1604,13 +1604,13 @@ body{margin:0;background:#070708}
       var f = document.createElement('div'); f.className = 'hx-face';
       f.style.backgroundImage = fURL; f.style.backgroundSize = size;
       f.style.backgroundPosition = desk ? (-i * w).toFixed(2) + 'px 0' : '0 ' + (-i * w).toFixed(2) + 'px';
-      var sf = [mk('hx-fsh hx-fd'), mk('hx-fsh hx-fl')]; f.appendChild(sf[0]); f.appendChild(sf[1]);
+      var sf = {el:mk('hx-fsh hx-fd')}; f.appendChild(sf.el);
       /* the back: the page behind it (desk: the A1 left page; phones: blank stock), with the cover's ink showing through */
       var b = document.createElement('div'); b.className = 'hx-face hx-fb';
       b.style.backgroundImage = bURL; b.style.backgroundSize = size;
       /* the back face flips about the strip's own centre, and the strip is 1px wider than its slice (seam overlap) */
       b.style.backgroundPosition = desk ? (-(PW - (i + 1) * w - 1)).toFixed(2) + 'px 0' : '0 ' + (-(PH - (i + 1) * w - 1)).toFixed(2) + 'px';
-      var sb = [mk('hx-fsh hx-fd'), mk('hx-fsh hx-fl')]; b.appendChild(sb[0]); b.appendChild(sb[1]);
+      var sb = {el:mk('hx-fsh hx-fd')}; b.appendChild(sb.el);
       s.appendChild(f); s.appendChild(b);
       turner.appendChild(s);
       T.strips.push(s); T.shF.push(sf); T.shB.push(sb);
@@ -1641,10 +1641,12 @@ body{margin:0;background:#070708}
     var ao = clamp((back ? -curv : curv) * .028, 0, .24);
     return d + ao - spec;
   }
-  function tone(pair, D){
-    var dk = D > 0 ? Math.min(.5, D) : 0, lt = D < 0 ? Math.min(.38, -D) : 0;
-    if(pair.d !== (dk = +dk.toFixed(3))){ pair[0].style.opacity = dk; pair.d = dk; }
-    if(pair.l !== (lt = +lt.toFixed(3))){ pair[1].style.opacity = lt; pair.l = lt; }
+  /* one shade layer per face (was two: a dark and a light one, never both on at once).
+     It switches colour only when the light flips from shading to sheen, and fades with opacity. */
+  function tone(o, D){
+    var dark = D > 0, v = +(dark ? Math.min(.5, D) : Math.min(.38, -D)).toFixed(3);
+    if(v > 0 && o.dark !== dark){ o.el.className = 'hx-fsh ' + (dark ? 'hx-fd' : 'hx-fl'); o.dark = dark; }
+    if(o.v !== v){ o.el.style.opacity = v; o.v = v; }
   }
   function renderTurn(t){
     if(!T.N) return {xe:t < .5 ? 1 : -1, lift:0};
@@ -1652,9 +1654,11 @@ body{margin:0;background:#070708}
     var desk = MODE === 'desk', n = T.N, w = T.w, x = 0, z = 0, zmax = 0;
     for(var i = 0; i < n; i++){
       var a = TH[i];
-      T.strips[i].style.transform = desk
+      var tf = desk
         ? 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (-a).toFixed(3) + 'deg)'
         : 'translate3d(0,' + x.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + a.toFixed(3) + 'deg)';
+      /* strips lying still (flat at the start and end of the turn) are not written again */
+      if(T.strips[i].__tf !== tf){ T.strips[i].style.transform = tf; T.strips[i].__tf = tf; }
       x += w * Math.cos(a * D2R); z += w * Math.sin(a * D2R);
       if(z > zmax) zmax = z;
     }
@@ -1841,6 +1845,9 @@ body{margin:0;background:#070708}
     rzT = setTimeout(function(){
       if(!started || root.classList.contains('hx-fail')) return;
       if(Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 2) return;
+      /* phones: the browser bar sliding away changes only the height, by a little. Keep the paper as it is
+         (rebuilding the leaf mid-scroll was a visible hitch) and only re-measure where the turn sits. */
+      if(MODE === 'phone' && Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 160){ measurePin(); render(); return; }
       if(pick() === MODE){ layout(); buildTurner(); measurePin(); render(); return; }
       var inHero = scrollY < sceneTop + total + vh;
       decodeTextures(pick()).then(function(ok){ texOK = ok; build(); if(inHero) window.scrollTo({top:0, behavior:'instant'}); render(); });
