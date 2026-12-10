@@ -1665,6 +1665,41 @@ html:not(.js) .pcard{opacity:1;transform:none}
 .dbar em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
 .dbar.tea i{background:linear-gradient(90deg,#8C8C85,#CFCFC7);box-shadow:none}
 .dbar.tea b{color:var(--paper)}
+
+/* Dec 10 (client): the price comparison plays slower and lands harder. The spend bar crawls across while its
+   figure counts up, a beat of silence, then the course bar shoots out, overshoots a touch and glows. */
+.dcmp .dbar i{transition:none}
+.dcmp:not(.go) .dbar i{transform:scaleX(0)}
+.dcmp.go .dbar.tea i{transform:scaleX(1);transition:transform 3.4s cubic-bezier(.42,0,.25,1) .25s}
+.dcmp.go .dbar:not(.tea) i{transform:scaleX(1);transition:transform 1.5s cubic-bezier(.25,1.45,.45,1) 4.1s;animation:dbarGlow 1.6s ease-out 5.3s both}
+@keyframes dbarGlow{0%{box-shadow:0 0 22px rgba(37,224,101,.35)}35%{box-shadow:0 0 46px 6px rgba(67,242,124,.75)}100%{box-shadow:0 0 22px rgba(37,224,101,.35)}}
+.dcmp .dbar b{font-variant-numeric:tabular-nums}
+.dcmp .dbar:not(.tea) b{transition:transform .5s cubic-bezier(.25,1.6,.45,1) 5.5s,text-shadow .5s 5.5s}
+.dcmp.go .dbar:not(.tea) b{transform:scale(1.12);transform-origin:100% 100%;text-shadow:0 0 18px rgba(67,242,124,.55)}
+.dcmp .fine{opacity:0;transform:translateY(8px);transition:opacity .8s ease 6s,transform .8s ease 6s}
+.dcmp.go .fine{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dcmp .dbar i{transform:none!important;transition:none!important;animation:none!important}.dcmp .fine{opacity:1;transform:none;transition:none}}
+
+/* Dec 10 (client): the answers wheel pins and turns with the scroll, like the main site's questions */
+.aw-sec{height:340vh;margin-top:0}
+.aw-sec .ans{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
+.aw-sec .ans::before,.aw-sec .ans::after{content:"";position:absolute;left:0;right:0;height:clamp(60px,12vh,130px);z-index:12;pointer-events:none}
+.aw-sec .ans::before{top:0;background:linear-gradient(#070708 35%,transparent)}
+.aw-sec .ans::after{bottom:0;background:linear-gradient(transparent,#070708 65%)}
+@media (min-width:901px){.aw-sec .ans{min-height:0;padding-top:84px;padding-bottom:28px}}
+@media (max-width:900px){.aw-sec{height:360vh;margin-top:0}.aw-sec .ans{min-height:0;padding-top:76px;padding-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.aw-sec{height:auto}.aw-sec .ans{position:relative;height:auto;min-height:100svh}}
+
+/* Dec 10 (client: "not as smooth on mobile"). Same look on phones, cheaper to draw:
+   the fixed bar and pill no longer re-blur the page behind them on every scroll frame (a near-solid fill reads the same on this dark page),
+   the faint back cards skip a 1px blur nobody can see at 18% opacity. */
+@media (hover:none) and (pointer:coarse){
+  .nav.solid{background:rgba(8,10,9,.95);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pill{background:rgba(11,15,12,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hx-sound{background:rgba(7,7,8,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pcard.pop.back{filter:none}
+  .pcard.pop{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+}
 </style>
 <!-- Meta Pixel / GA4: paste the base snippet here. The page fires ViewContent, Lead (Notify me) and InitiateCheckout (Enroll) automatically. -->
 <script>
@@ -1692,8 +1727,8 @@ window.SZ = {
   "final": "",
   "buyNow": true,
   "includes": [
-    "14 modules · 76 lessons, lifetime access",
-    "13 module games, a final assessment and a certificate of completion",
+    "14 money skills · 76 lessons, lifetime access",
+    "13 practice games, a final assessment and a certificate of completion",
     "In the Stonkzz School app: Android, iPhone and web"
   ],
   "check": "<svg class=\"glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
@@ -1703,14 +1738,14 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 <link rel="stylesheet" href="../footer/footer.css">
 </head>
 <body class="personal-finance">
-<a class="skip" href="#enroll">Skip to price and enrollment</a>
+<a class="skip" href="#enroll">Skip to the price</a>
 <div class="atmos" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Stonkzz School, back to top"><img src="assets/logo.svg" alt="" width="27" height="34">Stonkzz <span>School</span></a>
     <nav class="nav-links" aria-label="Page">
-      <a class="hide-md" href="#syllabus">Syllabus</a>
+      <a class="hide-md" href="#syllabus">What you learn</a>
       <a class="hide-md" href="#play">Try a lesson</a>
       <a href="#faq">FAQs</a>
       <a class="btn btn-green btn-sm" href="#enroll">Start learning</a>
@@ -1731,9 +1766,9 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       <p class="lead" data-r>Budgeting, insurance, tax, credit and investing, taught in simple Tamil and in the order your life needs them.</p>
       <div class="hero-ctas" data-r>
         <a class="btn btn-green" href="#enroll">Start learning <span class="arw">→</span></a>
-        <a class="btn btn-ghost" href="#syllabus">See the syllabus</a>
+        <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
       </div>
-      <p class="hx-facts" data-r>14 modules · 76 lessons · Simple Tamil · Lifetime access</p>
+      <p class="hx-facts" data-r>14 money skills · 76 lessons · Simple Tamil · Lifetime access</p>
     </div>
     <div class="hx-vid" data-shape="wide" data-r>
       <video data-trailer data-seg="4,6.6" src="assets/mentor.mp4#t=4" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="Personal Finance Mastery trailer"></video>
@@ -1783,7 +1818,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
           </div>
         </div>
         <article class="pcard pop pop-l" data-i="0" data-anim="upi">
-                <header><h3>Where did my salary go?</h3><span class="mod">Module 2</span></header>
+                <header><h3>Where did my salary go?</h3><span class="mod">Part 2</span></header>
                 <div class="upi">
                   <div class="upi-top"><small>Balance · November</small><b data-from="35000" data-to="5">₹35,000</b></div>
                   <svg viewBox="0 0 320 130" preserveAspectRatio="none">
@@ -1801,7 +1836,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
                 </div>
               </article>
         <article class="pcard pop pop-r" data-i="1" data-anim="wallet">
-                <header><h3>Why is ₹5 all that's left?</h3><span class="mod">Module 1</span></header>
+                <header><h3>Why is ₹5 all that's left?</h3><span class="mod">Part 1</span></header>
                 <div class="wallet">
                   <svg viewBox="0 0 220 150">
                     <rect class="w-back" x="34" y="48" width="152" height="88" rx="14"/>
@@ -1814,7 +1849,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
                 </div>
               </article>
         <article class="pcard pop pop-tl" data-i="2" data-anim="card">
-                <header><h3>Is paying the minimum due okay?</h3><span class="mod">Module 11</span></header>
+                <header><h3>Is paying the minimum due okay?</h3><span class="mod">Part 11</span></header>
                 <div class="bill">
                   <div class="b-row"><span>Total due</span><b>₹18,400</b></div>
                   <div class="b-row min"><span>Minimum due</span><b>₹920</b></div>
@@ -1823,14 +1858,14 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
                 </div>
               </article>
         <article class="pcard pop pop-tr" data-i="3" data-anim="save">
-                <header><h3>Am I saving anything at all?</h3><span class="mod">Module 7</span></header>
+                <header><h3>Am I saving anything at all?</h3><span class="mod">Part 7</span></header>
                 <div class="save">
                   <img src="assets/map1.webp" alt="" width="104" height="104">
                   <div class="s-meta"><small>Emergency fund</small><b>₹0</b><div class="s-bar"><i></i></div><span>Goal: ₹1,80,000, or 6 months of costs</span></div>
                 </div>
               </article>
         <article class="pcard pop pop-br" data-i="4" data-anim="emi">
-                <header><h3>Why do the EMIs never end?</h3><span class="mod">Module 11</span></header>
+                <header><h3>Why do the EMIs never end?</h3><span class="mod">Part 11</span></header>
                 <div class="cal">
                   <div class="c-grid"><i><span>1</span></i><i><span>2</span></i><i><span>3</span></i><i><span>4</span></i><i class="emi" data-k="0"><span>5</span></i><i><span>6</span></i><i class="emi" data-k="1"><span>7</span></i><i><span>8</span></i><i><span>9</span></i><i><span>10</span></i><i><span>11</span></i><i><span>12</span></i><i><span>13</span></i><i><span>14</span></i><i class="emi bill" data-k="2"><span>15</span></i><i><span>16</span></i><i><span>17</span></i><i><span>18</span></i><i><span>19</span></i><i><span>20</span></i><i><span>21</span></i><i><span>22</span></i><i><span>23</span></i><i><span>24</span></i><i><span>25</span></i><i><span>26</span></i><i><span>27</span></i><i><span>28</span></i><i><span>29</span></i><i><span>30</span></i></div>
                   <div class="c-leg"><span data-k="0">5th · Bike EMI</span><span data-k="1">7th · Phone EMI</span><span data-k="2" class="bill">15th · Card bill</span></div>
@@ -1841,7 +1876,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       </div>
     </div>
     <div class="ans-line">
-        <h2 id="h-ans"><span class="silver">Every one of these has an answer.</span> <span class="pay">It's in the course.</span></h2>
+        <h2 id="h-ans"><span class="silver">Every one of these has an answer.</span> <span class="pay">Soon, you&rsquo;ll know them all.</span></h2>
     </div>
 
   </div>
@@ -1849,22 +1884,22 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 
 <!-- 2b · THE ANSWERS: five round boards on a turning wheel, its own section -->
 <section class="aw-sec" id="answers">
-  <div class="ans" aria-label="Five questions from the month, and where the course answers them">
+  <div class="ans" aria-label="Five questions from the month, and where you learn the answers">
       <div class="qwheel" aria-hidden="true">
         <i class="qtrack t1"></i><i class="qtrack t2"></i>
-        <div class="qboard" data-q="0"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp0" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp0" textLength="524" lengthAdjust="spacing">MODULE 2 · WHERE DID MY SALARY GO? · MODULE 2 · WHERE DID MY SALARY GO? · </textPath></text></svg><img src="assets/a-envelope.webp" alt="" loading="lazy"><b class="qno">1</b></div></div>
-        <div class="qboard" data-q="1"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp1" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp1" textLength="524" lengthAdjust="spacing">MODULE 1 · WHY IS ₹5 ALL THAT'S LEFT? · MODULE 1 · WHY IS ₹5 ALL THAT'S LEFT? · </textPath></text></svg><img src="assets/a-tickets.webp" alt="" loading="lazy"><b class="qno">2</b></div></div>
-        <div class="qboard" data-q="2"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp2" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp2" textLength="524" lengthAdjust="spacing">MODULE 11 · IS PAYING THE MINIMUM DUE OKAY? · MODULE 11 · IS PAYING THE MINIMUM DUE OKAY? · </textPath></text></svg><img src="assets/i3.webp" alt="" loading="lazy"><b class="qno">3</b></div></div>
-        <div class="qboard" data-q="3"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp3" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp3" textLength="524" lengthAdjust="spacing">MODULE 7 · AM I SAVING ANYTHING AT ALL? · MODULE 7 · AM I SAVING ANYTHING AT ALL? · </textPath></text></svg><img src="assets/a-piggy.webp" alt="" loading="lazy"><b class="qno">4</b></div></div>
-        <div class="qboard" data-q="4"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp4" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp4" textLength="524" lengthAdjust="spacing">MODULE 11 · WHY DO THE EMIS NEVER END? · MODULE 11 · WHY DO THE EMIS NEVER END? · </textPath></text></svg><img src="assets/a-phone.webp" alt="" loading="lazy"><b class="qno">5</b></div></div>
+        <div class="qboard" data-q="0"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp0" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp0" textLength="524" lengthAdjust="spacing">PART 2 · WHERE DID MY SALARY GO? · PART 2 · WHERE DID MY SALARY GO? · </textPath></text></svg><img src="assets/a-envelope.webp" alt="" loading="lazy"><b class="qno">1</b></div></div>
+        <div class="qboard" data-q="1"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp1" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp1" textLength="524" lengthAdjust="spacing">PART 1 · WHY IS ₹5 ALL THAT'S LEFT? · PART 1 · WHY IS ₹5 ALL THAT'S LEFT? · </textPath></text></svg><img src="assets/a-tickets.webp" alt="" loading="lazy"><b class="qno">2</b></div></div>
+        <div class="qboard" data-q="2"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp2" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp2" textLength="524" lengthAdjust="spacing">PART 11 · IS PAYING THE MINIMUM DUE OKAY? · PART 11 · IS PAYING THE MINIMUM DUE OKAY? · </textPath></text></svg><img src="assets/i3.webp" alt="" loading="lazy"><b class="qno">3</b></div></div>
+        <div class="qboard" data-q="3"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp3" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp3" textLength="524" lengthAdjust="spacing">PART 7 · AM I SAVING ANYTHING AT ALL? · PART 7 · AM I SAVING ANYTHING AT ALL? · </textPath></text></svg><img src="assets/a-piggy.webp" alt="" loading="lazy"><b class="qno">4</b></div></div>
+        <div class="qboard" data-q="4"><div class="qface"><svg class="qrim" viewBox="0 0 200 200"><circle class="o" cx="100" cy="100" r="97"/><circle class="m" cx="100" cy="100" r="74"/><circle class="d" cx="100" cy="100" r="70"/><path id="arp4" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none"/><text><textPath href="#arp4" textLength="524" lengthAdjust="spacing">PART 11 · WHY DO THE EMIS NEVER END? · PART 11 · WHY DO THE EMIS NEVER END? · </textPath></text></svg><img src="assets/a-phone.webp" alt="" loading="lazy"><b class="qno">5</b></div></div>
       </div>
       <div class="qcol">
         <div class="qcopy">
-          <article class="qtext" data-q="0"><h3><span class="sr">Question 1 of 5: </span>&ldquo;Where did my salary go?&rdquo;</h3><p>See every rupee before the month ends, then build a salary budget that saves first.</p><span class="amod">Answered in Module 2</span></article>
-          <article class="qtext" data-q="1"><h3><span class="sr">Question 2 of 5: </span>&ldquo;Why is ₹5 all that's left?&rdquo;</h3><p>The small spends you never note add up. Learn to spot them and plan for them before payday.</p><span class="amod">Answered in Module 1</span></article>
-          <article class="qtext" data-q="2"><h3><span class="sr">Question 3 of 5: </span>&ldquo;Is paying the minimum due okay?&rdquo;</h3><p>How card interest really adds up, and how to pay the bill in full every month.</p><span class="amod">Answered in Module 11</span></article>
-          <article class="qtext" data-q="3"><h3><span class="sr">Question 4 of 5: </span>&ldquo;Am I saving anything at all?&rdquo;</h3><p>An emergency fund first, then where your savings should go, and why.</p><span class="amod">Answered in Module 7</span></article>
-          <article class="qtext" data-q="4"><h3><span class="sr">Question 5 of 5: </span>&ldquo;Why do the EMIs never end?&rdquo;</h3><p>What each EMI really costs you, and an order for getting out of debt.</p><span class="amod">Answered in Module 11</span></article>
+          <article class="qtext" data-q="0"><h3><span class="sr">Question 1 of 5: </span>&ldquo;Where did my salary go?&rdquo;</h3><p>See every rupee before the month ends, then build a salary budget that saves first.</p><span class="amod">Answered in Part 2</span></article>
+          <article class="qtext" data-q="1"><h3><span class="sr">Question 2 of 5: </span>&ldquo;Why is ₹5 all that's left?&rdquo;</h3><p>The small spends you never note add up. Learn to spot them and plan for them before payday.</p><span class="amod">Answered in Part 1</span></article>
+          <article class="qtext" data-q="2"><h3><span class="sr">Question 3 of 5: </span>&ldquo;Is paying the minimum due okay?&rdquo;</h3><p>How card interest really adds up, and how to pay the bill in full every month.</p><span class="amod">Answered in Part 11</span></article>
+          <article class="qtext" data-q="3"><h3><span class="sr">Question 4 of 5: </span>&ldquo;Am I saving anything at all?&rdquo;</h3><p>An emergency fund first, then where your savings should go, and why.</p><span class="amod">Answered in Part 7</span></article>
+          <article class="qtext" data-q="4"><h3><span class="sr">Question 5 of 5: </span>&ldquo;Why do the EMIs never end?&rdquo;</h3><p>What each EMI really costs you, and an order for getting out of debt.</p><span class="amod">Answered in Part 11</span></article>
         </div>
         <div class="qfoot"><div class="qdots"><button type="button" aria-label="Question 1">1</button><button type="button" aria-label="Question 2">2</button><button type="button" aria-label="Question 3">3</button><button type="button" aria-label="Question 4">4</button><button type="button" aria-label="Question 5">5</button></div><a class="btn btn-green" href="#enroll">See the answers <span class="arw">→</span></a></div>
       </div>
@@ -1899,18 +1934,18 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     <div class="c-head">
       <p class="hand" data-r>Introducing</p>
       <h2 data-r><span class="silver">Personal Finance Mastery.</span> <span class="pay">Money lessons, in the right order.</span></h2>
-      <p class="lead" data-r>Most people learn money backwards: a tip here, a reel there. This course starts with your salary, then protection, then investing, then the long-term plan.</p>
+      <p class="lead" data-r>Most people learn money backwards: a tip here, a reel there. Here you start with your salary, then protection, then investing, then the long-term plan.</p>
     </div>
     <div class="sph-wrap" data-r>
       <div class="sph" data-sphere="lines">
         <canvas aria-hidden="true"></canvas>
-        <div class="sph-mid"><p class="hand">What you'll cover</p><b>6 stages · 14 modules</b></div>
+        <div class="sph-mid"><p class="hand">What you'll cover</p><b>6 stages · 14 money skills</b></div>
         <div class="orbs" aria-hidden="true"><span class="orb" data-k="0"><b>01</b>Money, income and habits</span><span class="orb" data-k="1"><b>02</b>Inflation and compounding</span><span class="orb" data-k="2"><b>03</b>Protection and taxes</span><span class="orb" data-k="3"><b>04</b>Investing foundations</span><span class="orb" data-k="4"><b>05</b>Goals, credit and debt</span><span class="orb" data-k="5"><b>06</b>Independence and money psychology</span></div>
       </div>
     </div>
     <p class="acc-tip" data-r>Tap any stage to see what's inside ↓</p>
-    <div class="stages-acc" data-r><details name="stages" class="stg" open><summary><span class="sn">01</span><span class="st">Money, income and habits</span><span class="sm">Modules 0–2</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Banking, good and bad debt, a salary budget, an emergency fund.</p><p class="out">Outline your own monthly money plan</p></div></details><details name="stages" class="stg"><summary><span class="sn">02</span><span class="st">Inflation and compounding</span><span class="sm">Modules 3–4</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Time value of money, the Rule of 72, and why starting early matters.</p><p class="out">Work out what time does to your money</p></div></details><details name="stages" class="stg"><summary><span class="sn">03</span><span class="st">Protection and taxes</span><span class="sm">Modules 5–6</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Life and health insurance, Indian income tax, how investments are taxed.</p><p class="out">Know what to ask before you buy a policy</p></div></details><details name="stages" class="stg"><summary><span class="sn">04</span><span class="st">Investing foundations</span><span class="sm">Modules 7–9</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Saving vs investing, asset classes, allocation, diversification.</p><p class="out">Match an investment to a goal and a risk level</p></div></details><details name="stages" class="stg"><summary><span class="sn">05</span><span class="st">Goals, credit and debt</span><span class="sm">Modules 10–11</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Goal planning, credit cards, CIBIL, and getting out of debt.</p><p class="out">Turn a goal into a monthly saving number</p></div></details><details name="stages" class="stg"><summary><span class="sn">06</span><span class="st">Independence and money psychology</span><span class="sm">Modules 12–13</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>FIRE, why smart people make poor money choices, discipline.</p><p class="out">Calculate your own FIRE number</p></div></details><details name="stages" class="stg bonus"><summary><span class="sn">+</span><span class="st">Bonus and Level 2 previews</span><span class="sm">15 lessons</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Powerful Financial Habits (3 lessons), plus 12 preview lessons from Mutual Funds, Stock Market and Options.</p></div></details></div>
-    <h2 class="fit-h" data-r><span class="silver">Is this course</span> <span class="pay">for you?</span></h2>
+    <div class="stages-acc" data-r><details name="stages" class="stg" open><summary><span class="sn">01</span><span class="st">Money, income and habits</span><span class="sm">Parts 0–2</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Banking, good and bad debt, a salary budget, an emergency fund.</p><p class="out">Outline your own monthly money plan</p></div></details><details name="stages" class="stg"><summary><span class="sn">02</span><span class="st">Inflation and compounding</span><span class="sm">Parts 3–4</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Time value of money, the Rule of 72, and why starting early matters.</p><p class="out">Work out what time does to your money</p></div></details><details name="stages" class="stg"><summary><span class="sn">03</span><span class="st">Protection and taxes</span><span class="sm">Parts 5–6</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Life and health insurance, Indian income tax, how investments are taxed.</p><p class="out">Know what to ask before you buy a policy</p></div></details><details name="stages" class="stg"><summary><span class="sn">04</span><span class="st">Investing foundations</span><span class="sm">Parts 7–9</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Saving vs investing, asset classes, allocation, diversification.</p><p class="out">Match an investment to a goal and a risk level</p></div></details><details name="stages" class="stg"><summary><span class="sn">05</span><span class="st">Goals, credit and debt</span><span class="sm">Parts 10–11</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Goal planning, credit cards, CIBIL, and getting out of debt.</p><p class="out">Turn a goal into a monthly saving number</p></div></details><details name="stages" class="stg"><summary><span class="sn">06</span><span class="st">Independence and money psychology</span><span class="sm">Parts 12–13</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>FIRE, why smart people make poor money choices, discipline.</p><p class="out">Calculate your own FIRE number</p></div></details><details name="stages" class="stg bonus"><summary><span class="sn">+</span><span class="st">Bonus and Level 2 previews</span><span class="sm">15 lessons</span><i class="pl" aria-hidden="true"></i></summary><div class="sb"><p>Powerful Financial Habits (3 lessons), plus 12 preview lessons from Mutual Funds, Stock Market and Options.</p></div></details></div>
+    <h2 class="fit-h" data-r><span class="silver">Is this</span> <span class="pay">for you?</span></h2>
     <div class="fit" data-r>
       <div class="fit-y"><h3>A good fit if you…</h3><ul><li>are earning your first salary, or want to finally plan what to do with it</li><li>want budgeting, insurance and basic investing explained properly</li><li>learn best in simple Tamil, with Indian examples</li></ul></div>
       <div class="fit-n"><h3>Probably not if you…</h3><ul><li>want today's stock tip or a trading signal</li><li>are looking for quick income or guaranteed returns</li><li>already have a solid plan and only want advanced portfolio theory</li></ul></div>
@@ -1925,23 +1960,23 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     <div>
       <div class="sec-head" style="margin-bottom:0">
         <h2 data-r><span class="silver">Try a lesson.</span> <span class="pay">Right now.</span></h2>
-        <p class="lead" data-r>Every module ends with a game, not a boring quiz. This one comes after Module 3: guess what an idli, cash in a locker and a fixed deposit are really worth as the years go by.</p>
+        <p class="lead" data-r>Every skill ends with a game, not a boring quiz. This one comes after Part 3: guess what an idli, cash in a locker and a fixed deposit are really worth as the years go by.</p>
       </div>
       <ul class="play-points" data-r>
-        <li><b>01</b>13 module games and a final assessment</li>
+        <li><b>01</b>13 practice games and a final assessment</li>
         <li><b>02</b>Unlimited attempts, with the reason behind every answer</li>
         <li><b>03</b>Score 60 out of 100 to earn your certificate of completion</li>
       </ul>
-      <a class="btn btn-green" href="#enroll" data-r style="margin-top:26px">Unlock all 14 modules <span class="arw">→</span></a>
+      <a class="btn btn-green" href="#enroll" data-r style="margin-top:26px">Unlock all 14 skills <span class="arw">→</span></a>
       <div class="after-play" role="status">
-        <p>That's one module of fourteen. The rest are waiting.</p>
+        <p>That's one skill of fourteen. The rest are waiting.</p>
         <a class="btn btn-green btn-sm" href="#enroll">Keep learning <span class="arw">→</span></a>
       </div>
     </div>
     <div class="phone" data-r>
-      <div class="gbar" aria-hidden="true"><i></i><b>The Idli Index</b><span>Module 3 · Inflation and time value</span><span>Free to play · scores in points</span></div>
+      <div class="gbar" aria-hidden="true"><i></i><b>The Idli Index</b><span>Part 3 · Inflation and time value</span><span>Free to play · scores in points</span></div>
       <div class="screen">
-        <button type="button" class="poster" data-game="play/idli-index/index.html?mode=play&amp;chrome=none&amp;theme=dark&amp;sound=0" data-title="The Idli Index, the Module 3 game from Personal Finance Mastery" aria-label="Play The Idli Index, the Module 3 game">
+        <button type="button" class="poster" data-game="play/idli-index/index.html?mode=play&amp;chrome=none&amp;theme=dark&amp;sound=0" data-title="The Idli Index, the Part 3 game from Personal Finance Mastery" aria-label="Play The Idli Index, the Part 3 game">
           <picture><source media="(min-width:701px)" srcset="assets/game-poster-wide.webp"><img src="assets/game-poster.webp" alt="" width="390" height="760" loading="lazy"></picture>
         </button>
       </div>
@@ -1981,7 +2016,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   <div class="wrap">
     <div class="c-head">
       <h2 data-r><span class="silver">One price.</span> <span class="pay">Everything included.</span></h2>
-      <p class="lead" data-r>Pay once. The whole course is yours for life, with every update.</p>
+      <p class="lead" data-r>Pay once. Everything you learn here stays yours for a lifetime, with every update.</p>
     </div>
     <div class="buy3">
       <div class="dcard-col" data-r>
@@ -1993,20 +2028,20 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
               <div class="drow"><span class="dlogo"><img src="assets/logo.svg" alt="" width="27" height="34">Stonkzz <span>School</span></span><svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
               <div class="dchips" aria-hidden="true"><i class="chip"></i></div>
               <div class="price">₹2,999</div>
-              <div class="dfoot"><div><small>Course</small><b>Personal Finance Mastery</b></div><div class="dvalid"><small>Valid</small><b>For life</b></div></div>
+              <div class="dfoot"><div><small>Access</small><b>Personal Finance Mastery</b></div><div class="dvalid"><small>Valid</small><b>Lifetime</b></div></div>
             </div>
           </div>
         </div>
         <p class="dday">That's about <b>₹8 a day</b> for one year. After that, it's still yours.</p>
-        <a class="btn btn-green dbtn" href="#enroll" data-enroll>Enroll now <span class="arw">→</span></a>
+        <a class="btn btn-green dbtn" href="#enroll" data-enroll>Start now <span class="arw">→</span></a>
         <div class="secure"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure payment · start the same day · 7-day refund</div>
       </div>
       <div class="dside" data-r>
         <h3>Everything you get</h3>
         <div class="dstats">
-          <div><b>14</b><span>modules, in the order your life needs them</span></div>
+          <div><b>14</b><span>money skills, in the order your life needs them</span></div>
           <div><b>76</b><span>lessons in simple Tamil, with Indian examples</span></div>
-          <div><b>13</b><span>module games and a final assessment <span class="tbd">VERIFY LIVE</span></span></div>
+          <div><b>13</b><span>practice games and a final assessment <span class="tbd">VERIFY LIVE</span></span></div>
           <div><b>1</b><span>certificate of completion when you score 60 or more</span></div>
         </div>
         <ul class="incl">
@@ -2024,8 +2059,8 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     <div class="dcmp" data-r>
       <p class="dcmp-h">Costs less than a year of your evening tea.</p>
       <div class="dbar tea" style="--w:100%"><span>One ₹15 tea a day <em>₹15 × 365 days, about ₹450 a month</em></span><b>₹5,475</b><i></i></div>
-      <div class="dbar" style="--w:54.8%"><span>Personal Finance Mastery <em>once, and it's yours for life</em></span><b>₹2,999</b><i></i></div>
-      <p class="fine">Keep the tea. The course is about where the rest of the salary goes.</p>
+      <div class="dbar" style="--w:54.8%"><span>Personal Finance Mastery <em>once, and it's yours for a lifetime</em></span><b>₹2,999</b><i></i></div>
+      <p class="fine">Keep the tea. This is about where the rest of the salary goes.</p>
     </div>
   </div>
 </section>
@@ -2037,11 +2072,11 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       <h2 data-r style="font-size:clamp(30px,3.6vw,48px);margin:16px 0 26px"><span class="silver">Good questions.</span> <span class="pay">Straight answers.</span></h2>
       <div class="faq" data-r>
         <details id="faq-beginner"><summary>I'm new to money. Is this for me?</summary><div class="a">Yes. It starts from the basics and builds up in order. You don't need any finance background.</div></details>
-        <details id="faq-tips"><summary>Do you give stock tips?</summary><div class="a">No. This course teaches you to manage money. No tips, no trading calls and no personal investment advice.</div></details>
+        <details id="faq-tips"><summary>Do you give stock tips?</summary><div class="a">No. Stonkzz School teaches you to manage money. No tips, no trading calls and no personal investment advice.</div></details>
         <details id="faq-phone"><summary>Can I learn on my phone?</summary><div class="a">Yes. Use the Stonkzz School app on Android or iPhone, or learn on the web, on up to 2 devices.</div></details>
-        <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 13 module games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
+        <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 13 practice games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
         <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Straight after you pay. Log in to the app with the same phone number and start. Access is lifetime, and updates are included.</div></details>
-        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">It's one price for the full course with lifetime access. You'll find it, and everything included, in the <a href="#enroll" style="color:var(--green);font-weight:600">enrollment section</a>. Refunds follow our <a href="#" data-todo="refund">7-day refund policy</a>.</div></details>
+        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">It's one price, with lifetime access. You'll find it, and everything included, in the <a href="#enroll" style="color:var(--green);font-weight:600">price section</a>. Refunds follow our <a href="#" data-todo="refund">7-day refund policy</a>.</div></details>
       </div>
       <p class="faq-more" data-r>Still have a question? Write to <a href="mailto:thestonkzz@gmail.com?subject=Question%20about%20Personal%20Finance%20Mastery">thestonkzz@gmail.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
     </div>
@@ -2051,12 +2086,12 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 </main>
 
 <footer class="sfx sf-hasbar" aria-label="Site footer">
-  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p></blockquote><figcaption>– Prasanna</figcaption></figure></div>
+  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. <em>Time is your biggest asset.</em></p></blockquote><figcaption>Adapted from a Chinese proverb</figcaption></figure></div>
   <div class="sf-card">
     <div class="sf-top"><a class="sf-logo" href="../"><img src="../footer/logo.svg" alt="" width="22" height="28">Stonkzz <span>School</span></a><svg class="sf-tap" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
     <div class="sf-chip" aria-hidden="true"></div>
     <div class="sf-cols">
-      <nav aria-label="Courses"><h2>Courses</h2><ul><li><a href="#top">Personal Finance Mastery</a></li><li><a href="../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
+      <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="#top">Personal Finance Mastery</a></li><li><a href="../stock-market/">A to Z of the Stock Market</a></li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
       <nav aria-label="Stonkzz"><h2>Stonkzz</h2><ul><li><a href="../paper/">The Stonkzz Daily</a></li><li><a href="mailto:thestonkzz@gmail.com">thestonkzz@gmail.com</a></li><li><a href="tel:+919025569271">+91 90255 69271</a></li><li><span>Chennai, India</span></li></ul></nav>
       <nav aria-label="Follow"><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/stonkzz._/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/stonkz_daily" target="_blank" rel="noopener">X</a></li></ul></nav>
       <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="../paper/terms-conditions/">Terms &amp; Conditions</a></li><li><a href="../paper/privacy-policy/">Privacy Policy</a></li><li><a href="../paper/refund-policy/">Refund Policy</a></li><li><a href="../paper/disclaimer/">Disclaimer</a></li></ul></nav>
@@ -2094,7 +2129,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   } else rv.forEach(function(el){ el.classList.add('in'); });
 
   /* ---------- status text ---------- */
-  $$('[data-status]').forEach(function(el){ el.textContent = live ? 'Enrollment open' : 'Enrollment opens ' + (C.opensOn || 'soon'); });
+  $$('[data-status]').forEach(function(el){ el.textContent = live ? 'Open now' : 'Opens ' + (C.opensOn || 'soon'); });
 
   /* ---------- hero: sparks + tilt (objects that react to you) ---------- */
   var sparks = $('.sparks');
@@ -2242,28 +2277,27 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     };
     qGeo(); if(window.ResizeObserver) new ResizeObserver(qGeo).observe(wheel); addEventListener('load', qGeo);
     var QB = [.28, .46, .64, .82], QAT = [.14, .37, .55, .73, .93];
-    /* no scroll hold: the section scrolls like any other, and the wheel turns on its own while it's on screen */
-    var qidx = 0, qnext = 0, QHOLD = 3400, qhover = false;
+    /* Dec 10 (client): the same wheel as the main site. The section holds still while you scroll,
+       and the scroll turns the wheel one answer at a time; the dots take you straight to an answer. */
+    QSTEP = 60;
+    var pinP = function(){ var r = asec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
     qdots.forEach(function(d, i){ d.addEventListener('click', function(){
-      var at = ((qidx % NB) + NB) % NB, fwd = (i - at + NB) % NB; qidx += fwd; qnext = performance.now() + QHOLD * 1.6;
+      var r = asec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * QAT[i], behavior: reduce ? 'auto' : 'smooth' });
     }); });
-    ans.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') qhover = true; });
-    ans.addEventListener('pointerleave', function(){ qhover = false; });
     var qTick = function(now){
       requestAnimationFrame(qTick);
       var dt = Math.min(.05, (now - qlast) / 1000); qlast = now;
       var r = asec.getBoundingClientRect(); if(r.bottom < -50 || r.top > innerHeight + 50) return;
-      var seen = r.top < innerHeight * .55 && r.bottom > innerHeight * .45;
-      if(!seen || qhover || reduce) qnext = Math.max(qnext, now + QHOLD * .6);
-      else if(now >= qnext){ if(qnext) qidx++; qnext = now + QHOLD; }
-      var target = qidx;
-      qf += (target - qf) * (reduce ? 1 : 1 - Math.exp(-dt * 4.2)); if(Math.abs(target - qf) < .0005) qf = target;
+      var p = pinP(), target = 0;
+      QB.forEach(function(x){ target += sm(x - .075, x + .075, p); });
+      qf += (target - qf) * (reduce ? 1 : 1 - Math.exp(-dt * 7)); if(Math.abs(target - qf) < .0005) qf = target;
+      var intro = sm(0, .06, p + .06);
       boards.forEach(function(b, k){
         var rel = ((k - qf) % NB + NB) % NB; if(rel > NB / 2) rel -= NB;
         var ang = (QG.base + rel * QSTEP) * Math.PI / 180, near = Math.max(0, 1 - Math.abs(rel) / 1.6), x = QG.cx + Math.cos(ang) * QG.R, y = QG.cy + Math.sin(ang) * QG.R;
         var sc = .5 + .5 * Math.pow(near, 1.3), roll = rel * QSTEP * 1.35;
         b.style.transform = 'translate(' + (x - QG.D / 2).toFixed(1) + 'px,' + (y - QG.D / 2).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ') rotate(' + roll.toFixed(2) + 'deg)';
-        b.style.opacity = ((.3 + .7 * Math.pow(near, 1.5)) * (Math.abs(rel) > 2.2 ? 0 : 1)).toFixed(3);
+        b.style.opacity = ((.3 + .7 * Math.pow(near, 1.5)) * intro * (Math.abs(rel) > 2.2 ? 0 : 1)).toFixed(3);
         b.style.zIndex = String(Math.round(near * 10));
         b.classList.toggle('front', Math.abs(rel) < .12);
       });
@@ -2553,7 +2587,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   function loadGame(b, focus){
     if(b.dataset.loaded) return; b.dataset.loaded = 1;
     var phone = b.closest('.phone'), scr = $('.screen', phone);
-    phone.classList.add('busy');
+    phone.classList.add('busy'); phone._poster = b;
     var f = document.createElement('iframe');
     f.src = b.getAttribute('data-game'); f.title = b.getAttribute('data-title') || 'Course game'; f.setAttribute('allow', 'autoplay'); f.setAttribute('scrolling', 'no');
     f.addEventListener('load', function(){ phone.classList.remove('busy'); });
@@ -2561,8 +2595,8 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     track('ViewContent', {content_name: C.course + ' – game'});
   }
   $$('[data-game]').forEach(function(b){
+    /* the game waits for a tap: nothing plays on its own (client, 10 Dec) */
     b.addEventListener('click', function(){ loadGame(b, true); });
-    if('IntersectionObserver' in window){ var gio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ loadGame(b, false); gio.disconnect(); } }, {rootMargin:'300px 0px'}); gio.observe(b); }
   });
   addEventListener('resize', function(){ $$('.phone .screen').forEach(fitGame); });
   var after = $('.after-play');
@@ -2570,6 +2604,15 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
     var m = e.data; if(typeof m === 'string'){ try{ m = JSON.parse(m); }catch(x){ return; } }
     if(!m || m.source !== 'stonkzz-game') return;
     if(m.type === 'complete' || (m.type === 'exit' && m.reason === 'done')){ if(after) after.classList.add('on'); track('CompleteGame', {content_name: C.course}); }
+    /* Done: close the game, put the poster back (tap it to play again) and show what comes next */
+    if(m.type === 'exit' && m.reason === 'done'){
+      $$('.phone .screen').forEach(function(scr){
+        var f = $('iframe', scr); if(!f || f.contentWindow !== e.source) return;
+        var b = scr.closest('.phone')._poster;
+        if(!b) return; b.dataset.loaded = ''; scr.innerHTML = ''; scr.appendChild(b);
+        if(after){ var r = after.getBoundingClientRect(); if(r.top < 70 || r.bottom > innerHeight) after.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); }
+      });
+    }
   });
 
   /* ---------- enroll: straight to checkout when the link is set ---------- */
@@ -2605,13 +2648,13 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
       f.classList.toggle('bad', !p); inp.setAttribute('aria-invalid', p ? 'false' : 'true');
       if(!p){ inp.focus(); return; }
       if(!C.notifyUrl){
-        location.href = 'mailto:' + C.supportEmail + '?subject=' + encodeURIComponent('Notify me: ' + C.course) + '&body=' + encodeURIComponent('Please let me know when enrollment opens for ' + C.course + '.\nMy ' + (p.type === 'email' ? 'email' : 'WhatsApp number') + ': ' + p.value);
+        location.href = 'mailto:' + C.supportEmail + '?subject=' + encodeURIComponent('Notify me: ' + C.course) + '&body=' + encodeURIComponent('Please let me know when it opens for ' + C.course + '.\nMy ' + (p.type === 'email' ? 'email' : 'WhatsApp number') + ': ' + p.value);
         out.textContent = 'Your email app should open with the request ready to send. If it doesn\'t, write to ' + C.supportEmail + '.';
         track('Lead', {content_name: C.course}); return;
       }
       btn.disabled = true; out.textContent = 'Saving…';
       fetch(C.notifyUrl, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({contact:p.value, type:p.type, course:C.course, page:location.pathname, at:new Date().toISOString()})})
-        .then(function(r){ if(!r.ok) throw 0; out.textContent = 'Done. We\'ll message you when enrollment opens.'; f.reset(); track('Lead', {content_name: C.course}); })
+        .then(function(r){ if(!r.ok) throw 0; out.textContent = 'Done. We\'ll message you when it opens.'; f.reset(); track('Lead', {content_name: C.course}); })
         .catch(function(){ out.textContent = 'That didn\'t go through. Please try again, or write to ' + C.supportEmail + '.'; })
         .then(function(){ btn.disabled = false; });
     });
@@ -2629,12 +2672,35 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
   /* ---------- pending policy pages ---------- */
   $$('[data-todo]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault();
     var t = {terms:'Terms of use', privacy:'Privacy policy', refund:'Refund policy'}[a.getAttribute('data-todo')] || a.textContent;
-    open('<span class="tag gold">Being finalised</span><h3>' + t + '</h3><p>This page will be published before enrollment opens. For anything urgent, write to ' + mail + '.</p><button type="button" class="btn btn-white" data-close>Okay</button>', true); }); });
+    open('<span class="tag gold">Being finalised</span><h3>' + t + '</h3><p>This page will be published before launch. For anything urgent, write to ' + mail + '.</p><button type="button" class="btn btn-white" data-close>Okay</button>', true); }); });
 
   var yr = $('#yr'); if(yr) yr.textContent = new Date().getFullYear();
   onScroll();
 })();
 
+</script>
+
+<script>
+/* Dec 10: the price comparison starts once it is well in view; the rupee figures count up with their bars */
+(function(){
+  var box = document.querySelector('.dcmp'); if(!box) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){ return '\u20b9' + Math.round(n).toLocaleString('en-IN'); }
+  function count(el, delay, dur, ease){
+    var to = +el.textContent.replace(/[^0-9]/g, ''); el.textContent = fmt(0);
+    var t0 = performance.now() + delay;
+    requestAnimationFrame(function f(now){ var k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = fmt(to * ease(k)); if(k < 1) requestAnimationFrame(f); });
+  }
+  function go(){
+    if(box.classList.contains('go')) return; box.classList.add('go'); if(reduce) return;
+    var b = box.querySelectorAll('.dbar b');
+    if(b[0]) count(b[0], 250, 3400, function(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; });
+    if(b[1]) count(b[1], 4100, 1100, function(k){ return 1 - Math.pow(1 - k, 3); });
+  }
+  if(reduce || !('IntersectionObserver' in window)){ box.classList.add('go'); return; }
+  var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } }, {threshold: .6});
+  io.observe(box);
+})();
 </script>
 </body>
 </html>

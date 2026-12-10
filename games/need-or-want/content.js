@@ -13,16 +13,16 @@ window.STONKZZ_CONTENT = {
       secondLook: true                           // cards missed in a round come back once at the end, unscored
     },
     copy: {
-      lessonEyebrow: 'Module 1 · Basics of Money',
+      lessonEyebrow: 'Part 1 · Basics of Money',
       stepSort: 'Sort {n} cards',
       stepCheck: 'Answer {n} quick questions',
-      stepCheckText: 'From the module. Get {need} of {total} right to pass.',
+      stepCheckText: 'From this part. Get {need} of {total} right to pass.',
       checkEyebrow: 'Part 2 of 2',
       checkTitle: 'Now, {n} quick questions',
-      checkText: 'These are the module quiz. Get {need} of {total} right to pass. Each answer shows you why.',
+      checkText: 'These are the quick check. Get {need} of {total} right to pass. Each answer shows you why.',
       checkGo: 'Start the questions',
       cardsSorted: 'cards sorted right first time',
-      passTitle: 'Module 1 cleared',
+      passTitle: 'Part 1 cleared',
       failTitle: 'Almost there',
       statCheck: 'Questions right',
       startTitle: 'Sort every card into the right pile',
@@ -216,7 +216,7 @@ window.STONKZZ_CONTENT.quiz = {
     "Because cash expires after a few years"
    ],
    "answer": 1,
-   "explanation": "₹1,000 today buys more than ₹1,000 will buy in ten years, because prices generally rise over time - that's inflation. Idle cash doesn't grow, so its buying power quietly shrinks. This is exactly why money needs to be put to work, not just stored, and it's a theme the course returns to.",
+   "explanation": "₹1,000 today buys more than ₹1,000 will buy in ten years, because prices generally rise over time - that's inflation. Idle cash doesn't grow, so its buying power quietly shrinks. This is exactly why money needs to be put to work, not just stored, and it's a theme you'll come back to.",
    "wrongWhy": {
     "0": "A is the comforting myth this question is designed to break.",
     "2": "C isn't how holding cash works.",
@@ -237,7 +237,7 @@ window.STONKZZ_CONTENT.quiz = {
     "It's something only wealthy people set"
    ],
    "answer": 1,
-   "explanation": "\"I want to be rich\" is a wish. \"I want ₹5 lakh saved for a house down-payment in 4 years\" is a goal - it has a number and a deadline, which means you can actually plan and measure it. Specificity is what turns a hope into something you can work toward, and it's the foundation of the goal-planning you'll do later in this course.",
+   "explanation": "\"I want to be rich\" is a wish. \"I want ₹5 lakh saved for a house down-payment in 4 years\" is a goal - it has a number and a deadline, which means you can actually plan and measure it. Specificity is what turns a hope into something you can work toward, and it's the foundation of the goal-planning you'll do later on.",
    "wrongWhy": {
     "0": "A confuses size with usefulness - a vague big number is still vague.",
     "2": "C and D are myths; goals work best when shared with people who support you, and they're for everyone, at every income level.",
@@ -247,7 +247,7 @@ window.STONKZZ_CONTENT.quiz = {
    "data": null
   }
  ],
- "passMessage": "Nicely done - you've got the foundations of how money actually works. This is the groundwork everything else in the course builds on. On to Module 2.",
+ "passMessage": "Nicely done - you've got the foundations of how money actually works. This is the groundwork everything else builds on. On to Part 2.",
  "failMessage": "Close - a couple of these are worth a second look. Money's foundations matter more than they seem, so it's worth getting solid here. Revisit the lessons on [flag weak areas], then try again - no limit on attempts."
 };
 /* QUIZ:END */

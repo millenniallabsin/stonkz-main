@@ -31,7 +31,7 @@ window.STONKZZ_CONTENT = {
         why: '₹1,00,000. The balance grew to about ₹1,33,800, but prices grew just as fast. Your real return was zero: the growth was cancelled out by rising prices.' }
     ],
     copy: {
-      lessonEyebrow: 'Module 3 · Inflation and Time Value',
+      lessonEyebrow: 'Part 3 · Inflation and Time Value',
       startTitle: 'Guess the price, then watch the years run',
       startLede: 'Drag the coin to your guess. Lock it, and the tag runs the years one by one. Land within 10 percent to earn the most.',
       stepGuess: 'Make {n} guesses',
@@ -54,13 +54,13 @@ window.STONKZZ_CONTENT = {
       loading: 'Plating up…',
       railLabel: 'Your guess',
       summary: 'guesses within 10 percent',
-      passTitle: 'Module 3 cleared',
+      passTitle: 'Part 3 cleared',
       failTitle: 'Almost there',
       statHits: 'Within 10%',
       statClosest: 'Closest guess',
       closest: '{n}% off',
       perfectTitle: 'Calibrated',
-      perfectText: 'Every guess landed close. You can feel what inflation does to prices, to idle cash and to a “safe” return. That instinct is what this module is for.',
+      perfectText: 'Every guess landed close. You can feel what inflation does to prices, to idle cash and to a “safe” return. That instinct is what this skill is for.',
       playTitle: '{n} of {total} within 10 percent',
       playText: 'The gap between your guess and the truth is the lesson. Inflation compounds, and it is bigger than it feels. Play again to tighten every guess.'
     }
@@ -185,7 +185,7 @@ window.STONKZZ_CONTENT.quiz = {
    "data": null
   }
  ],
- "passMessage": "Well done - you now understand two forces most people never think about: how inflation quietly drains idle money, and why a rupee today beats a rupee tomorrow. These ideas are the reason the next module matters so much. On to Module 4.",
+ "passMessage": "Well done - you now understand two forces most people never think about: how inflation quietly drains idle money, and why a rupee today beats a rupee tomorrow. These ideas are the reason the next part matters so much. On to Part 4.",
  "failMessage": "A couple of these are worth another look - especially the difference between the number on your money and what it can actually buy. Revisit the inflation and real-return lessons, then try again. No limit on attempts."
 };
 /* QUIZ:END */

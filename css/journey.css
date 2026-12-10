@@ -863,3 +863,12 @@ body.no3d #track,body.no3d #cue{display:none}
 .jmap.vert .jmark span{top:-7px}
 .jmap.vert .jmark.hz span{left:16px;right:auto}
 .jmap.vert .jmark.ck span{right:16px;left:auto}
+
+/* ---- Dec 10, client corrections ---- */
+/* nothing from the page shows while the 3D opening is still loading */
+body.loading #flow,body.loading .panel.hero{visibility:hidden}
+/* bull and bear: the same visual weight as the piggy bank, open or folded */
+@media (min-width:901px){
+  .cfull .art3.wide img{max-width:none;max-height:none;width:min(255px,140%);left:50%;right:auto;margin:0;translate:calc(-50% - 10px) -50%}
+}
+.cpan.l2 .cmini img{width:min(100%,240px)}

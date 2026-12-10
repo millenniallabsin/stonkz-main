@@ -35,8 +35,8 @@ window.STONKZZ_CONTENT.quiz = {
  "questions": [
   {
    "id": "sm9q1",
-   "prompt": "Why do chart patterns actually tend to work, according to this course?",
-   "stem": "Why do chart patterns actually tend to work, according to this course?",
+   "prompt": "Why do chart patterns actually tend to work, according to what you learn here?",
+   "stem": "Why do chart patterns actually tend to work, according to what you learn here?",
    "context": null,
    "options": [
     "They're a proven, scientific guarantee of future price movement",
@@ -227,7 +227,7 @@ window.STONKZZ_CONTENT.quiz = {
    }
   }
  ],
- "passMessage": "Well done - you can now recognise the major multi-week chart patterns, including the genuinely tricky ones like telling a Rising Wedge apart from an Ascending Triangle. That's real, applicable pattern-reading skill. On to Module 10, where we add mathematical indicators to confirm what your eyes are seeing.",
+ "passMessage": "Well done - you can now recognise the major multi-week chart patterns, including the genuinely tricky ones like telling a Rising Wedge apart from an Ascending Triangle. That's real, applicable pattern-reading skill. On to Part 10, where we add mathematical indicators to confirm what your eyes are seeing.",
  "failMessage": "These multi-week patterns take practice to tell apart - especially triangles versus wedges, since both involve rising prices but mean very different things. Revisit those specific lessons, then try again. No limit on attempts."
 };
 /* QUIZ:END */

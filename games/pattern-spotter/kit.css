@@ -412,3 +412,17 @@ html.sz-holding .sz-stage{pointer-events:none}
 .g-rl .rl-rail{padding:0 6px}
 .g-rl .go{display:flex;justify-content:center}
 .g-rl .rl-lock{min-width:220px}
+
+/* Dec 10: card art can never run into the card text, and the back fits small cards */
+.sz-sort .stack{container-type:size}
+.sz-sort .art{position:relative;overflow:hidden}
+.sz-sort .art img{position:absolute;left:0;right:0;top:4px;bottom:4px;margin:auto;height:calc(100% - 8px);max-height:150px}
+.sz-sort .front .txt{font-size:clamp(.86rem,7.4cqw,1.25rem)}
+.sz-sort .back{justify-content:safe center;gap:clamp(4px,3cqw,10px);padding:clamp(12px,7cqw,20px)}
+.sz-sort .back h4{font-size:clamp(1.15rem,10.5cqw,1.7rem)}
+.sz-sort .back p{font-size:clamp(.8rem,5.6cqw,.98rem);line-height:1.35}
+.sz-sort .back .item{font-size:clamp(.72rem,4.8cqw,.82rem)}
+.sz-sort .back .sz-btn{min-height:36px;flex:none}
+/* Dec 10: on the website the game sits inside a page, so the mouse wheel and swipes pass through to the page instead of getting stuck */
+html,body{overscroll-behavior:auto}
+.sz-stage{overscroll-behavior:auto}

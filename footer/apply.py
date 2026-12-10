@@ -6,12 +6,12 @@ TAP='<svg class="sf-tap" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke
 def footer(r,home,pf,sm,disc,bar=False):
     a=lambda href,t,ext=False:f'<a href="{href}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{t}</a>'
     return f'''<footer class="sfx{" sf-hasbar" if bar else ""}" aria-label="Site footer">
-  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. Time is your biggest asset.</p></blockquote><figcaption>– Prasanna</figcaption></figure></div>
+  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. <em>Time is your biggest asset.</em></p></blockquote><figcaption>Adapted from a Chinese proverb</figcaption></figure></div>
   <div class="sf-card">
     <div class="sf-top"><a class="sf-logo" href="{home}"><img src="{r}footer/logo.svg" alt="" width="22" height="28">Stonkzz <span>School</span></a>{TAP}</div>
     <div class="sf-chip" aria-hidden="true"></div>
     <div class="sf-cols">
-      <nav aria-label="Courses"><h2>Courses</h2><ul><li>{pf}</li><li>{sm}</li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
+      <nav aria-label="Learn"><h2>Learn</h2><ul><li>{pf}</li><li>{sm}</li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
       <nav aria-label="Stonkzz"><h2>Stonkzz</h2><ul><li>{a(r+"paper/","The Stonkzz Daily")}</li><li>{a("mailto:thestonkzz@gmail.com","thestonkzz@gmail.com")}</li><li>{a("tel:+919025569271","+91 90255 69271")}</li><li><span>Chennai, India</span></li></ul></nav>
       <nav aria-label="Follow"><h2>Follow</h2><ul><li>{a("https://www.youtube.com/@stonkzz-bg","YouTube",1)}</li><li>{a("https://www.instagram.com/stonkzz._/","Instagram",1)}</li><li>{a("https://x.com/stonkz_daily","X",1)}</li></ul></nav>
       <nav aria-label="Legal"><h2>Legal</h2><ul><li>{a(r+"paper/terms-conditions/","Terms &amp; Conditions")}</li><li>{a(r+"paper/privacy-policy/","Privacy Policy")}</li><li>{a(r+"paper/refund-policy/","Refund Policy")}</li><li>{a(r+"paper/disclaimer/","Disclaimer")}</li></ul></nav>
@@ -24,9 +24,11 @@ def footer(r,home,pf,sm,disc,bar=False):
 def disc_of(s):
     m=re.search(r'<p class="disc">(.*?)©',s,re.S)
     if m: return m.group(1).strip()
+    m=re.search(r'<div class="sf-fine"><p>(.*?)</p>',s,re.S)  # already on the shared footer: keep the page's own text
+    if m: return m.group(1).strip()
     return "Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes."
 pages={
- 'index.html':dict(r='',home='#',pf='<a href="#" data-pending="The Personal Finance course page">Personal Finance Mastery</a>',sm='<a href="#" data-pending="The Stock Market course page">A to Z of the Stock Market</a>'),
+ 'index.html':dict(r='',home='#',pf='<a href="#" data-pending="The Personal Finance page">Personal Finance Mastery</a>',sm='<a href="#" data-pending="The Stock Market page">A to Z of the Stock Market</a>'),
  'personal-finance/index.html':dict(r='../',home='../',pf='<a href="#top">Personal Finance Mastery</a>',sm='<a href="../stock-market/">A to Z of the Stock Market</a>',bar=True),
  'stock-market/index.html':dict(r='../',home='../',pf='<a href="../personal-finance/">Personal Finance Mastery</a>',sm='<a href="#top">A to Z of the Stock Market</a>',bar=True),
 }

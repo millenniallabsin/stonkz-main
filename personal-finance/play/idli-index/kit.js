@@ -96,7 +96,7 @@ function applyConfig(){ document.documentElement.setAttribute('data-chrome', SZ.
 SZ.colors = function(){ const cs=getComputedStyle(document.documentElement); const g=n=>cs.getPropertyValue(n).trim(); return { paper:g('--paper'), paperHi:g('--paper-hi'), ink:g('--ink'), ink2:g('--ink-2'), ink3:g('--ink-3'), line:g('--line'), line2:g('--line-2'), up:g('--up'), down:g('--down'), gold:g('--gold'), foil:g('--foil'), pf:g('--pf'), sm:g('--sm'), uv:SZ.isUV() }; };
 
 /* ---------- words the kit itself shows (games keep theirs in content.js) ---------- */
-const KIT_STRINGS = { en:{ close:'Close', soundOn:'Sound on', soundOff:'Sound off', earned:'Score', earnedLong:'Points scored this round', bestNote:'new best', tryAgain:'Try again', continue:'Continue', playAgain:'Play again', done:'Done', passed:'Passed', notYet:'Not passed yet', cleared:'Module cleared', goodAttempt:'Good attempt', newMedal:'New medal: ', medal:'Medal: ', noHost:'In the app, this button takes the learner back.', final:'Final assessment', module:'Module ', paused:'Paused' } };
+const KIT_STRINGS = { en:{ close:'Close', soundOn:'Sound on', soundOff:'Sound off', earned:'Score', earnedLong:'Points scored this round', bestNote:'new best', tryAgain:'Try again', continue:'Continue', playAgain:'Play again', done:'Done', passed:'Passed', notYet:'Not passed yet', cleared:'Skill cleared', goodAttempt:'Good attempt', newMedal:'New medal: ', medal:'Medal: ', noHost:'In the app, this button takes the learner back.', final:'Final assessment', module:'Part ', paused:'Paused' } };
 SZ.t = (k) => { const L=SZ.config.lang||'en'; const extra=(window.STONKZZ_CONTENT&&window.STONKZZ_CONTENT.kitStrings)||{}; return (extra[L]&&extra[L][k]) || (KIT_STRINGS[L]&&KIT_STRINGS[L][k]) || KIT_STRINGS.en[k] || k; };
 
 /* ---------- sound: tiny WebAudio synth, no files ---------- */
@@ -399,7 +399,7 @@ SZ.panel = panel;
    api.intro(host, { eyebrow, title, text, steps, body, start, onStart }) shows the start panel. In lesson mode it adds the
    quick-check step on its own, with the module's pass rule. api.lessonEnd(host, {...}) shows the check intro, runs the
    module's quiz questions and finishes the game by the course's own pass rule. */
-const LESSON_COPY = { start:'Start', stepCheck:'Answer {n} quick questions', stepCheckText:'From the module. Get {need} of {total} right to pass.', checkEyebrow:'Last part', checkTitle:'Now, {n} quick questions', checkText:'These are the module quiz. Get {need} of {total} right to pass. Each answer shows you why.', checkGo:'Start the questions', statCheck:'Questions right', passTitle:'Module {m} cleared', failTitle:'Almost there', taskTitle:'Task not finished yet' };
+const LESSON_COPY = { start:'Start', stepCheck:'Answer {n} quick questions', stepCheckText:'From this part. Get {need} of {total} right to pass.', checkEyebrow:'Last part', checkTitle:'Now, {n} quick questions', checkText:'These are the quick check. Get {need} of {total} right to pass. Each answer shows you why.', checkGo:'Start the questions', statCheck:'Questions right', passTitle:'Part {m} cleared', failTitle:'Almost there', taskTitle:'Task not finished yet' };
 const fillT=(s,v)=>String(s==null?'':s).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
 function lessonCopy(o){ return Object.assign({}, LESSON_COPY, (window.STONKZZ_CONTENT&&window.STONKZZ_CONTENT.checkCopy)||{}, (o&&o.copy)||{}); }
 function hasQuiz(){ const Q=window.STONKZZ_CONTENT&&window.STONKZZ_CONTENT.quiz; return !!(Q&&Q.questions&&Q.questions.length); }
@@ -414,7 +414,7 @@ function intro(host, o, api){
    seconds each, then the screen blurs and a Start button appears. Start unfreezes the game and its clocks.
    api.guide({ eyebrow, title, text, start, steps, onStart }) or api.intro(host, { ..., onStart }) both do this.
    steps come from content.js (game.guide): [{ target:'css selector', text:'what to do', gesture:'tap'|'swipe'|'drag'|'point' }]. */
-const GUIDE_COPY = { skip:'Skip', next:'Next', start:'Start', again:'Show me again', howTo:'How to play', check:'Then {n} quick questions from the module. Get {need} right to pass.' };
+const GUIDE_COPY = { skip:'Skip', next:'Next', start:'Start', again:'Show me again', howTo:'How to play', check:'Then {n} quick questions from this part. Get {need} right to pass.' };
 function guideCopy(){ return Object.assign({}, GUIDE_COPY, (window.STONKZZ_CONTENT&&window.STONKZZ_CONTENT.guideCopy)||{}); }
 function hold(sess){ if(sess.held) return; sess.held=true; sess.heldQ=[]; heldAt=realNow(); SZ.paused=true; SZ.holding=true; document.documentElement.classList.add('sz-holding'); }
 function release(sess){ if(!sess.held) return; sess.held=false; if(heldAt!=null){ heldTotal+=realNow()-heldAt; heldAt=null; } SZ.paused=false; SZ.holding=false; document.documentElement.classList.remove('sz-holding'); const q=sess.heldQ||[]; sess.heldQ=[]; q.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); emit('go'); }
@@ -785,7 +785,7 @@ SZ.shapes = {
             const bMarks=B.filter((q,i)=>!RB.missed.includes(i+1)).reduce((s,q)=>s+marks(q),0); const got=aMarks+bMarks; const share=got/totalMarks;
             const RM=F.resultMessages||{}; const band = share>=(F.passShare||.6) ? 'pass' : share>=(F.borderShare||.5) ? 'borderline' : 'fail';
             const msg=(RM[band]&&RM[band].text)||''; const passed=band==='pass';
-            api.finish({ score:got, max:totalMarks, passed, passMark:passMarks/totalMarks, badge:passed, delay:400, title: passed?(C.passTitle||'Course complete'):band==='borderline'?(C.borderTitle||'Nearly there'):(C.failTitle||'Not yet'), text:msg,
+            api.finish({ score:got, max:totalMarks, passed, passMark:passMarks/totalMarks, badge:passed, delay:400, title: passed?(C.passTitle||'All done'):band==='borderline'?(C.borderTitle||'Nearly there'):(C.failTitle||'Not yet'), text:msg,
               stats:[[C.statA||'Part A',`${aMarks}/${items.reduce((s,it)=>s+it.marks,0)}`],[C.statB||'Part B',`${bMarks}/${B.reduce((s,q)=>s+marks(q),0)}`],[C.statTotal||'Total',`${got}/${totalMarks}`]],
               details:{ final:{ partA:aMarks, partB:bMarks, total:got, max:totalMarks, passMarks, band } } });
           }); } }] });
