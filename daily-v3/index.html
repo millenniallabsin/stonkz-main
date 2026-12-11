@@ -383,6 +383,10 @@ body{margin:0;background:#070708}
 /* the left page of the spread waits, drawn and transparent, for the leaf to land on it */
 .hx-desk .hx-side-l{will-change:opacity}
 
+/* phones: the recorded paper (see seqStart in hero.js) */
+.hx-seq .hx-book{display:none}
+.hx-seq-cv{position:absolute;left:0;top:0;pointer-events:none}
+
 
 /* ============================================================
    STONKZZ DAILY · everything below the hero
@@ -1829,15 +1833,100 @@ body{margin:0;background:#070708}
   }
 
   /* build once: after the brand fonts and the paper textures are ready (or 2.5 s, whichever is first) */
+  /* ---------------- phones: the same paper, played from recorded frames ----------------
+     The live 3D paper is heavy for a phone, so on screens under 1000px the page plays frames
+     recorded from this very animation (parts/capture, desktop paper at phone width) against the
+     scroll. Table, glow, pattern and grain stay live behind it; only the paper is a picture. */
+  var SEQ = !BAKE && !window.__HX_LIVE && innerWidth < 1000 && typeof createImageBitmap === 'function' && typeof fetch === 'function';
+  function seqStart(){
+    var base = 'shared/seq/', M = null, cv = null, cx = null, blobs = [], bmp = {}, order = [], want = -1, shownF = -1, lastY = -1;
+    var CAP_PW = Math.round(390 * .47);
+    function place(){
+      vw = innerWidth; vh = innerHeight;
+      var ch = vh - BAR, ph = Math.round(ch * .9), pw = Math.round(ph * DESIGN.desk.w / DESIGN.desk.h);
+      if(2 * pw > vw * .94) pw = Math.round(vw * .47);
+      var k = pw / CAP_PW, capCh = M.capH - M.camTop;
+      cv.style.width = (M.w / M.dpr * k).toFixed(2) + 'px'; cv.style.height = (M.h / M.dpr * k).toFixed(2) + 'px';
+      cv.style.left = (vw / 2 + (M.x - M.capW / 2) * k).toFixed(2) + 'px';
+      cv.style.top = (ch / 2 + (M.y - capCh / 2) * k).toFixed(2) + 'px';
+    }
+    function draw(i){ var b = bmp[M.frames[i]]; if(!b) return false; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(b, 0, 0); shownF = i; return true; }
+    /* a few decoded frames are kept (the ones near the scroll position); the rest stay compressed */
+    function decode(i){
+      var name = M.frames[i];
+      if(bmp[name] || !blobs[i] || bmp[name] === 0) return;
+      bmp[name] = 0;
+      createImageBitmap(blobs[i]).then(function(b){
+        bmp[name] = b; order.push(name);
+        while(order.length > 14){ var old = order.shift(); if(bmp[old] && M.frames[want] !== old){ bmp[old].close && bmp[old].close(); delete bmp[old]; } }
+        if(want === i || (shownF < 0 && i === 0) || (want >= 0 && !bmp[M.frames[want]] && Math.abs(i - want) < Math.abs(shownF - want))) draw(i);
+      }, function(){ delete bmp[name]; });
+    }
+    /* frames per part of the timeline (M.plan): the still cover, the turn, the landing */
+    function frameAt(y){
+      var st = locate(y - sceneTop), k = 0, base = 0;
+      for(k = 0; k < segs.length; k++){ if(segs[k].type === st.type && segs[k].i === st.i) break; base += M.plan[k]; }
+      if(k >= segs.length) return M.frames.length - 1;
+      return base + Math.round(clamp(st.r, 0, 1) * (M.plan[k] - 1));
+    }
+    function seqRender(){
+      if(!M) return;
+      var y = scrollY;
+      if(y - sceneTop > total + vh * 1.2 && shownF >= 0) return;
+      var i = REDUCE ? M.frames.length - 1 : frameAt(y), dir = y >= lastY ? 1 : -1; lastY = y;
+      want = i;
+      if(!draw(i)){ decode(i); }
+      for(var d = 1; d <= 3; d++) decode(clamp(i + d * dir, 0, M.frames.length - 1));
+      /* the glow and the hint follow the same timeline as the live paper */
+      var st = REDUCE ? {type:'rest', i:1, r:1} : locate(y - sceneTop);
+      var open = st.type === 'turn' ? sm(clamp(st.r * 1.05, 0, 1)) : (st.i === 1 ? 1 : 0);
+      set(glow, 'opacity', (.7 + .3 * open).toFixed(3));
+      if(hint) set(hint, 'opacity', (!REDUCE && y - sceneTop < vh * .08) ? '1' : '0');
+    }
+    return fetch(base + 'seq.json').then(function(r){ return r.json(); }).then(function(m){
+      M = m; MODE = 'desk';
+      cv = document.createElement('canvas'); cv.className = 'hx-seq-cv'; cv.width = M.w; cv.height = M.h; cv.setAttribute('aria-hidden', 'true');
+      cx = cv.getContext('2d'); cam.appendChild(cv);
+      root.classList.add('hx-seq', 'hx-built');
+      measurePin(); place();
+      /* first the frame on screen, then the rest in scroll order */
+      var first = frameAt(scrollY), q = [first];
+      for(var k = 0; k < M.frames.length; k++) if(k !== first) q.push(k);
+      var seen = {};
+      (function next(){
+        var i = q.shift(); if(i === undefined) return;
+        var name = M.frames[i];
+        if(seen[name] !== undefined){ blobs[i] = blobs[seen[name]]; next(); return; }
+        seen[name] = i;
+        fetch(base + name).then(function(r){ return r.blob(); }).then(function(b){
+          blobs[i] = b; for(var j = 0; j < M.frames.length; j++) if(M.frames[j] === name) blobs[j] = b;
+          if(i === want || shownF < 0) seqRender();
+          next();
+        }, next);
+      })();
+      want = first; seqRender();
+      window.__hx = {segs:function(){ return segs.map(function(s){ return {type:s.type, i:s.i, a:s.a + sceneTop, len:s.len}; }); }, mode:function(){ return 'seq'; }, frame:function(){ return shownF; }};
+      var t = false;
+      addEventListener('scroll', function(){ if(!t){ t = true; requestAnimationFrame(function(){ t = false; seqRender(); }); } }, {passive:true});
+      var rz = null;
+      addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ place(); measurePin(); shownF = -1; seqRender(); }, 150); }, {passive:true});
+    });
+  }
+
   var started = false;
   function go(ok){ if(started) return; started = true; T.ok = ok; start(); if(!REDUCE) addEventListener('scroll', request, {passive:true}); }
-  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  var mode0 = pick();
-  Promise.all([fontsReady, decodeTextures(mode0)]).then(function(r){
-    if(!started) go(r[1]);
-    else if(r[1] && !texOK && pick() === MODE){ texOK = true; buildTurner(); render(); }   /* textures arrived after the fallback */
-  }, function(){ go(false); });
-  setTimeout(function(){ go(false); }, 2500);
+  function liveBoot(){
+    var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var mode0 = pick();
+    Promise.all([fontsReady, decodeTextures(mode0)]).then(function(r){
+      if(!started) go(r[1]);
+      else if(r[1] && !texOK && pick() === MODE){ texOK = true; buildTurner(); render(); }   /* textures arrived after the fallback */
+    }, function(){ go(false); });
+    setTimeout(function(){ go(false); }, 2500);
+  }
+  /* phones play the recorded frames; if they cannot load, the live paper is built instead */
+  if(SEQ) seqStart().then(null, function(){ root.classList.remove('hx-seq'); liveBoot(); });
+  else liveBoot();
 
   /* resize: debounced; the same mode keeps its pages and only re-lays the geometry */
   var rzT = null;
