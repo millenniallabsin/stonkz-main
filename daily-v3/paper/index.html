@@ -172,7 +172,6 @@ body{margin:0;background:#070708}
 .hx-hero{position:relative;background:#070708}
 /* the pin is reserved in CSS so nothing moves when the paper is built: stage + 1.62 screens (desk) / 1.39 (phone) */
 .hx-scene{position:relative;height:262vh;height:262lvh}
-@media (max-width:999px),(max-height:559px){.hx-scene{height:239vh;height:239lvh}}
 @media (prefers-reduced-motion:reduce){.hx-scene{height:auto}}
 .hx-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#070708}
 .hx-table{position:absolute;inset:0;background:
@@ -240,7 +239,6 @@ body{margin:0;background:#070708}
 
 /* phones: the data boxes and the front page lie flat on the table under the paper */
 .hx-after{display:none;padding:6px 12px 36px;background:transparent;position:relative}
-@media (max-width:999px),(max-height:559px){.hx-after{display:block}}
 .hx-fail .hx-after{display:block}
 .hx-after-sheet{background:var(--paper) var(--grain);color:var(--ink);font-size:15px;line-height:1.6;padding:1.3em 1.15em 1.2em;box-shadow:0 2px 3px rgba(0,0,0,.55),0 30px 60px -24px rgba(0,0,0,.9),1px 1px 0 #EDEDE6,2px 2px 0 rgba(7,7,8,.25);transform:rotate(-.6deg);display:flex;flex-direction:column;gap:1.4em}
 .hx-after .fr-top{grid-template-columns:1fr}
@@ -381,6 +379,9 @@ body{margin:0;background:#070708}
 /* 10 Dec: no gutter shadow on the open spread (it used to switch on as the page landed) */
 .hx-spine{display:none}
 .hx-pg-gut{display:none}
+
+/* the left page of the spread waits, drawn and transparent, for the leaf to land on it */
+.hx-desk .hx-side-l{will-change:opacity}
 
 
 /* ============================================================
@@ -1452,7 +1453,7 @@ body{margin:0;background:#070708}
   var T = {strips:[], shF:[], shB:[], N:0};
   var shown = {};
 
-  function pick(){ return (innerWidth >= 1000 && innerHeight >= 560) ? 'desk' : 'phone'; }
+  function pick(){ return 'desk'; }   /* phones too: the same cover and two-page spread, only smaller (user, 11 Dec) */
 
   /* ---------------- pages ---------------- */
   /* banknote stock (as in paper/): line print, grain, tint, rosette watermarks, and the framed edge of the note
@@ -1552,7 +1553,7 @@ body{margin:0;background:#070708}
     if(desk){
       PH = Math.round((vh - BAR) * .9); PW = Math.round(PH * DW / DH);
       if(2 * PW > vw * .94){ PW = Math.round(vw * .47); PH = Math.round(PW * DH / DW); }
-      S = PW / DW; N = 40;
+      S = PW / DW; N = PW < 300 ? 24 : 40;   /* a small spread (phones) needs fewer strips for the same smooth bend: about 8px each */
       var R = 'left:0;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:' + PH + 'px', Lb = 'left:' + (-PW) + 'px;top:' + (-PH / 2) + 'px;width:' + PW + 'px;height:' + PH + 'px';
       slotR.style.cssText = R; stackR.style.cssText = R; slotL.style.cssText = Lb; stackL.style.cssText = Lb; castL.style.cssText = Lb;
       turner.style.cssText = 'left:0;top:' + (-PH / 2) + 'px;width:0;height:' + PH + 'px;transform:translateZ(1px)';
@@ -1698,6 +1699,7 @@ body{margin:0;background:#070708}
     }
     el.style.boxShadow = out.join(',');
   }
+  function leftOn(on){ var P = pages[1]; if(P && P.on !== on){ P.el.style.opacity = on ? '1' : '0'; P.on = on; } }
   /* write a style only when it changes */
   function set(el, prop, v){ var k = (el.id || el.className) + prop; if(last[k] !== v){ el.style[prop] = v; last[k] = v; } }
 
@@ -1718,7 +1720,7 @@ body{margin:0;background:#070708}
       set(turner, 'display', '');
       var res = renderTurn(tt); xe = res.xe; lift = res.lift;
       if(desk){
-        setShown(tt > .9 ? [0, 1, 2] : [0, 2]);
+        setShown([0, 1, 2]); leftOn(tt > .9);
         set(cover.el, 'visibility', (tt > 0 || !texOK) ? 'hidden' : 'visible');
         if(turning) shadeUnder(pages[2], xe, lift, tt, true);
         var over = clamp(-xe, 0, 1);
@@ -1736,9 +1738,9 @@ body{margin:0;background:#070708}
     } else {
       set(turner, 'display', 'none');
       castL.style.opacity = 0;
-      if(st.i === 0){ setShown(desk ? [0, 2] : [0, 1]); set(cover.el, 'visibility', 'visible'); open = 0; }
+      if(st.i === 0){ setShown(desk ? [0, 1, 2] : [0, 1]); if(desk) leftOn(false); set(cover.el, 'visibility', 'visible'); open = 0; }
       else {
-        setShown(desk ? [1, 2] : [1]); open = 1;
+        setShown(desk ? [1, 2] : [1]); if(desk) leftOn(true); open = 1;
         settle = REDUCE ? 0 : Math.sin(st.r * Math.PI * 2.6) * Math.exp(-st.r * 7) * .9;
       }
       pages.forEach(function(P){ if(P.sh.style.opacity !== '0') P.sh.style.opacity = 0; });
@@ -1846,7 +1848,7 @@ body{margin:0;background:#070708}
       if(Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 2) return;
       /* phones: the browser bar sliding away changes only the height, by a little. Keep the paper as it is
          (rebuilding the leaf mid-scroll was a visible hitch) and only re-measure where the turn sits. */
-      if(MODE === 'phone' && Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 160){ measurePin(); render(); return; }
+      if(innerWidth < 1000 && Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 160){ measurePin(); render(); return; }
       if(pick() === MODE){ layout(); buildTurner(); measurePin(); render(); return; }
       var inHero = scrollY < sceneTop + total + vh;
       decodeTextures(pick()).then(function(ok){ texOK = ok; build(); if(inHero) window.scrollTo({top:0, behavior:'instant'}); render(); });
