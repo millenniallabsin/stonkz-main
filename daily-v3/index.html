@@ -1837,7 +1837,7 @@ body{margin:0;background:#070708}
      The live 3D paper is heavy for a phone, so on screens under 1000px the page plays frames
      recorded from this very animation (parts/capture, desktop paper at phone width) against the
      scroll. Table, glow, pattern and grain stay live behind it; only the paper is a picture. */
-  var SEQ = !BAKE && !window.__HX_LIVE && innerWidth < 1000 && typeof createImageBitmap === 'function' && typeof fetch === 'function';
+  var SEQ = false && !BAKE && !window.__HX_LIVE && innerWidth < 1000 && typeof createImageBitmap === 'function' && typeof fetch === 'function';
   function seqStart(){
     var base = 'shared/seq/', M = null, cv = null, cx = null, blobs = [], bmp = {}, order = [], want = -1, shownF = -1, lastY = -1;
     var CAP_PW = Math.round(390 * .47);
@@ -2132,6 +2132,40 @@ body{margin:0;background:#070708}
       }
       /* live flow goes here: fetch(CREATE_ORDER_URL) → new Razorpay({...}).open() */
     });
+  });
+})();
+
+/* In-page links glide down through the page (the paper turns on the way) instead of jumping. */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = 0;
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+  function stop(){ anim = 0; }
+  ['wheel','touchstart','keydown'].forEach(function(e){ addEventListener(e, stop, {passive:true}); });
+  function glide(to){
+    var from = scrollY, d = to - from; if(Math.abs(d) < 2) return;
+    var dur = Math.min(2600, Math.max(700, Math.abs(d) * .45)), t0 = 0, id = ++anim;
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(function f(t){
+      if(id !== anim) return;
+      if(!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      window.scrollTo(0, from + d * ease(p));
+      if(p < 1) requestAnimationFrame(f); else anim = 0;
+    });
+  }
+  document.addEventListener('click', function(ev){
+    if(ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id && id !== 'top' ? document.getElementById(id) : null;
+    if(id && id !== 'top' && !el) return;
+    ev.preventDefault();
+    var to = 0;
+    if(el){ var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; to = el.getBoundingClientRect().top + scrollY - m; }
+    to = Math.max(0, Math.min(to, document.documentElement.scrollHeight - innerHeight));
+    if(history.replaceState) history.replaceState(null, '', id ? '#' + id : location.pathname);
+    if(reduce) window.scrollTo(0, to); else glide(to);
   });
 })();
 
