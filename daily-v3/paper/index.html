@@ -1454,6 +1454,7 @@ body{margin:0;background:#070708}
     phone: [['cover', 'cover', .2], ['lead', 'lead', .34]]
   };
   var TURNLEN = {desk:1, phone:.85};
+  var COMPACT = 0, POY = null;
   var MODE = null, S = 1, PW = 0, PH = 0, DW = 0, DH = 0, N = 40, vh = innerHeight, vw = innerWidth;
   var pages = [], segs = [], total = 0, sceneTop = 0, texOK = false;
   var T = {strips:[], shF:[], shB:[], N:0};
@@ -1581,11 +1582,21 @@ body{margin:0;background:#070708}
     /* every live page: design size, scaled as one; the cover sits a hair above the page under it */
     pages.forEach(function(P){ P.el.style.transform = (P.kind === 'cover' ? 'translateZ(.4px) ' : '') + 'scale(' + S.toFixed(5) + ')'; });
     cam.style.setProperty('--persp', (desk ? 2600 * S * (DH / 820) : 1200 + PH * .6) + 'px');
+    /* phones: the stage is only as tall as the paper needs, so the page below shows right under it and
+       rises to meet it as the leaf turns (user, 12 Dec: too much empty space above and below the paper).
+       The camera keeps the same view: the perspective origin stays as far above the paper as before. */
+    COMPACT = 0;
+    if(desk && vw < 1000 && !REDUCE){ var need = BAR + Math.round(PH * 1.2) + 40; if(need < vh - 160) COMPACT = need; }
+    stage.style.height = COMPACT ? COMPACT + 'px' : '';
+    POY = COMPACT ? Math.round((COMPACT - BAR) / 2 - .2 * (vh - BAR)) : null;
+    cam.style.perspectiveOrigin = COMPACT ? '50% ' + POY + 'px' : '';
   }
   function measurePin(){
+    /* compact phone stage: a short pin, so the tape and the page below already peek in under the paper */
+    if(COMPACT){ scene.style.height = (COMPACT + Math.max(280, vh - COMPACT - 160)) + 'px'; } else scene.style.height = '';
     var stageH = stage.offsetHeight, pin = scene.offsetHeight - stageH;
     var M = MAPS[MODE], desk = MODE === 'desk';
-    var hold0 = M[0][2], turn = TURNLEN[MODE], hold1 = desk ? Math.max(M[1][2], M[2][2]) : M[1][2], sum = hold0 + turn + hold1;
+    var hold0 = COMPACT ? .1 : M[0][2], turn = TURNLEN[MODE], hold1 = COMPACT ? .22 : (desk ? Math.max(M[1][2], M[2][2]) : M[1][2]), sum = hold0 + turn + hold1;
     if(REDUCE || pin < 10){ pin = sum * vh; }
     segs = []; total = 0;
     function seg(type, i, f){ segs.push({type:type, i:i, a:total, len:f / sum * pin}); total += f / sum * pin; }
@@ -1926,7 +1937,7 @@ body{margin:0;background:#070708}
     var leafOn = !!(T.N && texOK && turner.style.display !== 'none');
     var leafA = leafOn ? num(turner.style.opacity, /([-\d.e]+)/, 1) : 0;
     var st = {
-      bt:bt, p:p, pw:PW, cw:G.cw, ch:G.ch, t:leafOn ? T.t : -1, la:leafA,
+      bt:bt, p:p, pw:PW, poy:POY, cw:G.cw, ch:G.ch, t:leafOn ? T.t : -1, la:leafA,
       cov:!!shown[0] && cover.el.style.visibility !== 'hidden', lft:!!shown[1] && left.el.style.opacity !== '0', rgt:!!shown[2],
       sa:num(shadow.style.transform, RX, 1), sb:num(shadowB.style.transform, RX, 1), sbo:num(shadowB.style.opacity, /([-\d.e]+)/, 0),
       ca:num(castL.style.opacity, /([-\d.e]+)/, 0), cs:num(castL.style.transform, RX, .01),
@@ -1936,7 +1947,7 @@ body{margin:0;background:#070708}
     var key = JSON.stringify(st);
     if(key === G.key) return;            /* nothing moved: keep the last frame */
     G.key = key;
-    var cw = G.cw, ch = G.ch, ox = cw * .5, oy = ch * .3;
+    var cw = G.cw, ch = G.ch, ox = cw * .5, oy = POY != null ? POY : ch * .3;
     /* cam space, exactly as CSS composes it: perspective about the perspective-origin, then the book at the cam's centre */
     var M = new DOMMatrix([2 / cw, 0, 0, 0, 0, -2 / ch, 0, 0, 0, 0, -.0005, 0, -1, 1, 0, 1])
       .translate(ox, oy).multiply(new DOMMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1 / p, 0, 0, 0, 1])).translate(-ox, -oy)
