@@ -1397,7 +1397,7 @@ body{margin:0;background:#070708}
   var TEXV = /*TEXV*/'mxhkvtqs'/*TEXV*/;
   var TEX = '../shared/paper/';
   var DESIGN = {desk:{w:550, h:752}, phone:{w:360, h:740}};
-  var TEXFILE = {desk:{front:'cover-desk.webp', back:'back-desk.webp'}, phone:{front:'cover-phone.webp', back:'back-phone.webp'}};
+  var TEXFILE = {desk:{front:'cover-desk.webp', back:'back-desk.webp', page3:'page3-desk.webp'}, phone:{front:'cover-phone.webp', back:'back-phone.webp'}};
   function tex(mode, face){ return TEX + TEXFILE[mode][face] + '?v=' + TEXV; }
 
   /* today's date (IST), on the live folios only */
@@ -1787,13 +1787,15 @@ body{margin:0;background:#070708}
     if(hint) set(hint, 'opacity', (!REDUCE && y < vh * .08) ? '1' : '0');
   }
 
-  /* ---------------- phones: the turning leaf drawn with WebGL ----------------
-     The same fold, the same baked textures and the same light as the DOM strips, but one canvas over the
-     book instead of dozens of 3D layers for the phone to composite every frame. The pages, stack, shadows
-     and camera stay exactly as they are (the leaf always lies above them). Desktop keeps the DOM strips.
-     If WebGL2 is missing or the context is lost, the DOM strips are built instead. */
+  /* ---------------- phones: the whole paper drawn with WebGL ----------------
+     The same pages (baked at 2.4x, like the leaf), the same stack edges, table shadows, cast shadows,
+     the same fold, light and camera, all read from the very state render() computes for the DOM book.
+     One canvas instead of dozens of 3D layers for the phone to move every frame. The DOM book stays in
+     place at opacity 0, so its links still take taps. Desktop keeps the DOM book.
+     If WebGL2 is missing or the context is lost, the DOM book comes back. */
   var G = null;
   var GLWANT = !BAKE && !REDUCE && !window.__HX_DOM && innerWidth < 1000;
+  var GLTEX = ['front', 'back', 'page3'];     /* cover, A1 left page (also the leaf's back), A1 right page */
   function glInit(){
     if(G) return true;
     if(!GLWANT) return false;
@@ -1805,8 +1807,13 @@ body{margin:0;background:#070708}
     if(!gl) return false;
     var vs = '#version 300 es\nin vec3 aP; in vec2 aU; in vec2 aS; uniform mat4 uM; out vec2 vU; out vec2 vS;\n' +
       'void main(){ vU = aU; vS = aS; gl_Position = uM * vec4(aP, 1.0); }';
-    var fs = '#version 300 es\nprecision mediump float; in vec2 vU; in vec2 vS; uniform sampler2D tF; uniform sampler2D tB; uniform float uA; uniform bool uFlip; out vec4 o;\n' +
-      'void main(){ bool f = gl_FrontFacing != uFlip; vec3 c = f ? texture(tF, vU).rgb : texture(tB, vec2(1.0 - vU.x, vU.y)).rgb; float s = f ? vS.x : vS.y;\n' +
+    /* modes: 0 leaf (front/back faces + light), 1 opaque page texture, 2 premultiplied shadow texture, 3 flat colour */
+    var fs = '#version 300 es\nprecision mediump float; in vec2 vU; in vec2 vS; uniform sampler2D tF; uniform sampler2D tB; uniform float uA; uniform int uMode; uniform vec3 uC; out vec4 o;\n' +
+      'void main(){\n' +
+      ' if(uMode == 1){ o = vec4(texture(tF, vU).rgb * uA, uA); return; }\n' +
+      ' if(uMode == 2){ o = texture(tF, vU) * uA; return; }\n' +
+      ' if(uMode == 3){ o = vec4(uC * uA, uA); return; }\n' +
+      ' bool f = gl_FrontFacing; vec3 c = f ? texture(tF, vU).rgb : texture(tB, vec2(1.0 - vU.x, vU.y)).rgb; float s = f ? vS.x : vS.y;\n' +
       ' c = s > 0.0 ? mix(c, vec3(0.0706, 0.0588, 0.0314), s) : mix(c, vec3(1.0, 1.0, 0.98), -s); o = vec4(c * uA, uA); }';
     function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     var pr;
@@ -1821,42 +1828,80 @@ body{margin:0;background:#070708}
     gl.enableVertexAttribArray(aU); gl.vertexAttribPointer(aU, 2, gl.FLOAT, false, 28, 12);
     gl.enableVertexAttribArray(aS); gl.vertexAttribPointer(aS, 2, gl.FLOAT, false, 28, 20);
     gl.uniform1i(gl.getUniformLocation(pr, 'tF'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'tB'), 1);
-    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthFunc(gl.LEQUAL);
     gl.clearColor(0, 0, 0, 0);
-    var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-    G = {cv:cv, gl:gl, uM:gl.getUniformLocation(pr, 'uM'), uA:gl.getUniformLocation(pr, 'uA'), uFlip:gl.getUniformLocation(pr, 'uFlip'),
-         aniso:aniso, tex:[null, null], ready:false, data:null, cw:0, ch:0, dpr:0, drawn:false, key:''};
+    G = {cv:cv, gl:gl, uM:gl.getUniformLocation(pr, 'uM'), uA:gl.getUniformLocation(pr, 'uA'), uMode:gl.getUniformLocation(pr, 'uMode'), uC:gl.getUniformLocation(pr, 'uC'),
+         aniso:gl.getExtension('EXT_texture_filter_anisotropic'), tex:{}, n:0, ready:false, data:new Float32Array(4096), cw:0, ch:0, dpr:0, drawn:false, key:'', shKey:''};
     cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); glDrop(); }, false);
     cam.parentNode.insertBefore(cv, cam.nextSibling);   /* outside the cam: inside it, Chrome depth-sorts the canvas into the book */
     if(window.ResizeObserver){ new ResizeObserver(function(){ glSize(); request(); }).observe(cam); }
     glSize();
-    /* textures: the same files the strips use (already decoded by decodeTextures) */
-    var n = 0;
-    ['front', 'back'].forEach(function(face, k){
+    GLTEX.forEach(function(face){
       var im = new Image(); im.decoding = 'async';
       im.onload = function(){
         if(!G) return;
-        var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        if(aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-        G.tex[k] = t;
-        if(++n === 2){ G.ready = true; G.key = ''; request(); }
+        G.tex[face] = glTexture(im, true);
+        if(++G.n === GLTEX.length){ G.ready = true; G.key = ''; request(); }
       };
       im.onerror = function(){ glDrop(); };
       im.src = tex(MODE || pick(), face);
     });
     return true;
   }
-  /* WebGL gone: go back to the DOM strips */
+  function glTexture(src, mip, old){
+    var gl = G.gl, t = old || gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !mip);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    if(mip) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if(mip && G.aniso) gl.texParameterf(gl.TEXTURE_2D, G.aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(G.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return t;
+  }
+  /* the CSS box-shadows of the table shadows, painted once into textures (outside the box only, as CSS does) */
+  var SH_A = [[1, 1, 0, .65], [3, 6, 0, .55], [10, 26, 0, .6], [30, 68, -10, .55]], SH_B = [[24, 52, 0, .55], [60, 120, -20, .5]];
+  function shadowCanvas(L, W, H){
+    var m = 0; L.forEach(function(l){ m = Math.max(m, Math.abs(l[0]) + l[1] * 1.6 + Math.max(0, l[2])); }); m = Math.ceil(m);
+    var k = .5, c = document.createElement('canvas'); c.width = Math.ceil((W + 2 * m) * k); c.height = Math.ceil((H + 2 * m) * k);
+    var x = c.getContext('2d'); x.scale(k, k);
+    L.forEach(function(l){
+      x.save(); x.shadowColor = 'rgba(0,0,0,' + l[3] + ')'; x.shadowBlur = l[1] * k; x.shadowOffsetX = 20000 * k; x.shadowOffsetY = l[0] * k;
+      x.fillStyle = '#000'; x.fillRect(m - l[2] - 20000, m - l[2], W + 2 * l[2], H + 2 * l[2]); x.restore();
+    });
+    x.globalCompositeOperation = 'destination-out'; x.fillRect(m, m, W, H);
+    return {c:c, m:m};
+  }
+  function gradCanvas(stops, rgb){
+    var c = document.createElement('canvas'); c.width = 256; c.height = 1;
+    var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0);
+    stops.forEach(function(s){ g.addColorStop(s[0], 'rgba(' + rgb + ',' + s[1] + ')'); });
+    x.fillStyle = g; x.fillRect(0, 0, 256, 1);
+    return c;
+  }
+  function glShadows(){
+    var key = PW + 'x' + PH;
+    if(G.shKey === key) return;
+    G.shKey = key;
+    var a = shadowCanvas(SH_A, 2 * PW, PH), b = shadowCanvas(SH_B, 2 * PW, PH);
+    G.tex.shA = glTexture(a.c, false, G.tex.shA); G.shA = a.m;
+    G.tex.shB = glTexture(b.c, false, G.tex.shB); G.shB = b.m;
+    if(!G.tex.pgsh){
+      /* .hx-pg-sh: dark at the spine, fading out across the page (u = 0 at the spine) */
+      G.tex.pgsh = glTexture(gradCanvas([[0, 1], [.45, .62], [.78, .3], [1, 0]], '10,10,6'), false);
+      /* .hx-cast: 270deg, dark at the spine (u = 1), clear at the outer edge */
+      G.tex.cast = glTexture(gradCanvas([[0, 0], [.2, .08], [.55, .3], [1, .6]], '0,0,0'), false);
+    }
+  }
+  /* WebGL gone: the DOM book comes back */
   function glDrop(){
     if(!G) return;
     if(G.cv.parentNode) G.cv.parentNode.removeChild(G.cv);
     G = null; GLWANT = false;
+    book.style.opacity = '';
     if(started){ buildTurner(); render(); }
   }
   function glSize(){
@@ -1869,38 +1914,92 @@ body{margin:0;background:#070708}
     G.gl.viewport(0, 0, G.cv.width, G.cv.height);
     G.key = '';
   }
+  var num = function(s, re, d){ var m = re.exec(s || ''); return m ? parseFloat(m[1]) : d; };
+  var RX = /scaleX\(([-\d.e]+)\)/;
   function glDraw(){
-    if(!G) return;
+    if(!G || !G.ready || MODE !== 'desk' || !pages.length) return;
     var gl = G.gl;
-    var on = G.ready && T.N && texOK && turner.style.display !== 'none';
-    var op = on ? parseFloat(turner.style.opacity) : 0; if(isNaN(op)) op = 1;
-    if(!on || op <= .001){ if(G.drawn){ gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); G.drawn = false; G.key = ''; } return; }
+    glShadows();
+    if(book.style.opacity !== '0') book.style.opacity = '0';
     var bt = book.style.transform || 'none', p = parseFloat(cam.style.getPropertyValue('--persp')) || 1200;
-    var key = bt + '|' + op + '|' + T.t + '|' + p + '|' + G.cw + 'x' + G.ch;
+    var cover = pages[0], left = pages[1], right = pages[2];
+    var leafOn = !!(T.N && texOK && turner.style.display !== 'none');
+    var leafA = leafOn ? num(turner.style.opacity, /([-\d.e]+)/, 1) : 0;
+    var st = {
+      bt:bt, p:p, pw:PW, cw:G.cw, ch:G.ch, t:leafOn ? T.t : -1, la:leafA,
+      cov:!!shown[0] && cover.el.style.visibility !== 'hidden', lft:!!shown[1] && left.el.style.opacity !== '0', rgt:!!shown[2],
+      sa:num(shadow.style.transform, RX, 1), sb:num(shadowB.style.transform, RX, 1), sbo:num(shadowB.style.opacity, /([-\d.e]+)/, 0),
+      ca:num(castL.style.opacity, /([-\d.e]+)/, 0), cs:num(castL.style.transform, RX, .01),
+      po:num(right.sh.style.opacity, /([-\d.e]+)/, 0), ps:num(right.sh.style.transform, RX, .01),
+      sl:stackL.style.visibility !== 'hidden'
+    };
+    var key = JSON.stringify(st);
     if(key === G.key) return;            /* nothing moved: keep the last frame */
     G.key = key;
     var cw = G.cw, ch = G.ch, ox = cw * .5, oy = ch * .3;
-    /* cam space, exactly as CSS composes it: perspective about the perspective-origin, the book at the cam's
-       centre with its transform, the turner at (0, -PH/2) lifted 1px */
+    /* cam space, exactly as CSS composes it: perspective about the perspective-origin, then the book at the cam's centre */
     var M = new DOMMatrix([2 / cw, 0, 0, 0, 0, -2 / ch, 0, 0, 0, 0, -.0005, 0, -1, 1, 0, 1])
       .translate(ox, oy).multiply(new DOMMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1 / p, 0, 0, 0, 1])).translate(-ox, -oy)
-      .translate(cw / 2, ch / 2).multiply(new DOMMatrix(bt)).translate(0, -PH / 2, 1);
-    gl.uniformMatrix4fv(G.uM, false, M.toFloat32Array()); if(window.__HX_DBG) window.__HX_DBG = {M:M, PW:PW, PH:PH, X:T.X.slice(), cw:cw, ch:ch, p:p};
-    gl.uniform1f(G.uA, op);
-    gl.uniform1i(G.uFlip, 0);
-    /* the leaf: one quad per strip, hinged edge to edge, flat-shaded per strip like the DOM faces */
-    var n = T.N, len = n * 6 * 7;
-    if(!G.data || G.data.length !== len) G.data = new Float32Array(len);
-    var d = G.data, o = 0;
-    for(var i = 0; i < n; i++){
-      var x0 = T.X[i], z0 = T.Z[i], x1 = T.X[i + 1], z1 = T.Z[i + 1], u0 = i / n, u1 = (i + 1) / n;
-      var sF = T.shF[i].s || 0, sB = T.shB[i].s || 0;
-      var V = [[x0, 0, z0, u0, 0], [x0, PH, z0, u0, 1], [x1, 0, z1, u1, 0], [x1, 0, z1, u1, 0], [x0, PH, z0, u0, 1], [x1, PH, z1, u1, 1]];
-      for(var k = 0; k < 6; k++){ var v = V[k]; d[o++] = v[0]; d[o++] = v[1]; d[o++] = v[2]; d[o++] = v[3]; d[o++] = v[4]; d[o++] = sF; d[o++] = sB; }
+      .translate(cw / 2, ch / 2).multiply(new DOMMatrix(bt));
+    gl.uniformMatrix4fv(G.uM, false, M.toFloat32Array());
+
+    /* every quad of the frame goes into one buffer, in paint order (far to near) */
+    var d = G.data, o = 0, draws = [], h = PH / 2;
+    function need(n){ if(o + n > d.length){ var nd = new Float32Array(Math.max(d.length * 2, o + n)); nd.set(d); d = G.data = nd; } }
+    function quad(x0, y0, x1, y1, z, u0, v0, u1, v1, sF, sB){
+      need(42);
+      var V = [x0, y0, u0, v0, x0, y1, u0, v1, x1, y0, u1, v0, x1, y0, u1, v0, x0, y1, u0, v1, x1, y1, u1, v1];
+      for(var k = 0; k < 24; k += 4){ d[o++] = V[k]; d[o++] = V[k + 1]; d[o++] = z; d[o++] = V[k + 2]; d[o++] = V[k + 3]; d[o++] = sF || 0; d[o++] = sB || 0; }
     }
-    gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
+    function draw(mode, a, texF, texB, color, fn, depth){
+      if(a <= .001) return;
+      var s = o / 7; fn(); draws.push({mode:mode, a:a, f:texF, b:texB, c:color, s:s, n:o / 7 - s, depth:depth});
+    }
+    /* table shadows (CSS: scaleX about the right edge of a 2PW-wide box, at z -4.5 / -4) */
+    function shadowQuad(m, sx, z){ var X = function(x){ return PW + (x - PW) * sx; }; quad(X(-PW - m), -h - m, X(PW + m), h + m, z, 0, 0, 1, 1); }
+    draw(2, st.sbo, G.tex.shB, null, null, function(){ shadowQuad(G.shB, st.sb, -4.5); });
+    draw(2, 1, G.tex.shA, null, null, function(){ shadowQuad(G.shA, st.sa, -4); });
+    /* the shadow the leaf throws on the table to the left */
+    draw(2, st.ca, G.tex.cast, null, null, function(){ quad(-PW * st.cs, -h, 0, h, -2.5, 0, 0, 1, 1); });
+    /* the paper stacks: hard-edged box-shadow copies, then the stack itself */
+    function stack(x0, n, dx){
+      var E = [];
+      for(var i = 1; i <= n; i++) E.push([dx * i * .9, i * .9, i % 2 ? [.878, .859, .816] : [.937, .922, .890], 1]);
+      if(dx >= 0) E.push([dx * (n + .6), n + .6, [.027, .027, .031], .35]);
+      for(var j = E.length - 1; j >= 0; j--){ (function(e){ draw(3, e[3], null, null, e[2], function(){ quad(x0 + e[0], -h + e[1], x0 + PW + e[0], h + e[1], -1.5, 0, 0, 1, 1); }); })(E[j]); }
+      draw(3, 1, null, null, [.988, .988, .976], function(){ quad(x0, -h, x0 + PW, h, -1.5, 0, 0, 1, 1); });
+    }
+    if(st.sl) stack(-PW, 2, -1);
+    stack(0, 5, 1);
+    /* the pages */
+    if(st.lft) draw(1, 1, G.tex.back, null, null, function(){ quad(-PW, -h, 0, h, 0, 0, 0, 1, 1); });
+    if(st.rgt){
+      draw(1, 1, G.tex.page3, null, null, function(){ quad(0, -h, PW, h, 0, 0, 0, 1, 1); });
+      draw(2, st.po, G.tex.pgsh, null, null, function(){ quad(0, -h, PW * st.ps, h, .05, 0, 0, 1, 1); });
+    }
+    if(st.cov) draw(1, 1, G.tex.front, null, null, function(){ quad(0, -h, PW, h, .4, 0, 0, 1, 1); });
+    /* the turning leaf: one quad per strip, hinged edge to edge, flat-shaded per strip like the DOM faces */
+    if(leafOn && leafA > .001){
+      draw(0, leafA, G.tex.front, G.tex.back, null, function(){
+        for(var i = 0; i < T.N; i++){
+          quad(T.X[i], -h, T.X[i + 1], h, 0, i / T.N, 0, (i + 1) / T.N, 1, T.shF[i].s || 0, T.shB[i].s || 0);
+          /* quad() writes z; the leaf's z varies per edge, so patch it in */
+          var b = o - 42, z0 = 1 + T.Z[i], z1 = 1 + T.Z[i + 1];
+          d[b + 2] = z0; d[b + 9] = z0; d[b + 16] = z1; d[b + 23] = z1; d[b + 30] = z0; d[b + 37] = z1;
+        }
+      }, true);
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, d.subarray(0, o), gl.DYNAMIC_DRAW);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, n * 6);
+    var curF = null, curB = null;
+    draws.forEach(function(D){
+      gl.uniform1i(G.uMode, D.mode); gl.uniform1f(G.uA, D.a);
+      if(D.c) gl.uniform3f(G.uC, D.c[0], D.c[1], D.c[2]);
+      if(D.f && D.f !== curF){ gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, D.f); curF = D.f; }
+      if(D.b && D.b !== curB){ gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, D.b); curB = D.b; }
+      if(D.depth) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
+      gl.drawArrays(gl.TRIANGLES, D.s, D.n);
+    });
     G.drawn = true;
   }
   var __render0 = render;
@@ -1921,6 +2020,7 @@ body{margin:0;background:#070708}
     document.body.appendChild(box);
     if(face === 'cover') P = pages[0];
     else if(face === 'back' && desk) P = pages[1];
+    else if(face === 'page3' && desk) P = pages[2];
     else if(face === 'back'){ P = {el:makePage('stock', 'hx-side-l', false), kind:'stock'}; }
     box.appendChild(P.el);
     P.el.style.transform = 'none';
