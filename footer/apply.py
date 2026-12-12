@@ -12,9 +12,9 @@ def footer(r,home,pf,sm,disc,bar=False):
     <div class="sf-chip" aria-hidden="true"></div>
     <div class="sf-cols">
       <nav aria-label="Learn"><h2>Learn</h2><ul><li>{pf}</li><li>{sm}</li><li><span>Mutual Funds Mastery (soon)</span></li><li><span>Options Trading 101 (soon)</span></li></ul></nav>
-      <nav aria-label="Stonkzz"><h2>Stonkzz</h2><ul><li>{a(r+"paper/","The Stonkzz Daily")}</li><li>{a("mailto:thestonkzz@gmail.com","thestonkzz@gmail.com")}</li><li>{a("tel:+919025569271","+91 90255 69271")}</li><li><span>Chennai, India</span></li></ul></nav>
+      <nav aria-label="Stonkzz"><h2>Stonkzz</h2><ul><li>{a(r+"paper/","The Stonkzz Daily")}</li><li>{a("mailto:contact@stonkzzschool.com","contact@<wbr>stonkzzschool.com")}</li><li>{a("tel:+919994569271","+91 99945 69271")}</li><li><span>Chennai, India</span></li></ul></nav>
       <nav aria-label="Follow"><h2>Follow</h2><ul><li>{a("https://www.youtube.com/@stonkzz-bg","YouTube",1)}</li><li>{a("https://www.instagram.com/stonkzz._/","Instagram",1)}</li><li>{a("https://x.com/stonkz_daily","X",1)}</li></ul></nav>
-      <nav aria-label="Legal"><h2>Legal</h2><ul><li>{a(r+"paper/terms-conditions/","Terms &amp; Conditions")}</li><li>{a(r+"paper/privacy-policy/","Privacy Policy")}</li><li>{a(r+"paper/refund-policy/","Refund Policy")}</li><li>{a(r+"paper/disclaimer/","Disclaimer")}</li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul><li>{a(r+"legal/terms-conditions/","Terms &amp; Conditions")}</li><li>{a(r+"legal/privacy-policy/","Privacy Policy")}</li><li>{a(r+"legal/refund-policy/","Refund Policy")}</li><li>{a(r+"legal/terms-conditions/#education-only-not-investment-advice","Disclaimer")}</li></ul></nav>
     </div>
     <div class="sf-bot"><span class="sf-num" aria-hidden="true">•••• •••• •••• 2026</span><img src="{r}footer/logo.svg" alt="" width="44" height="56"></div>
   </div>
