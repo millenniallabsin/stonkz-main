@@ -6,7 +6,7 @@ TAP='<svg class="sf-tap" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke
 def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz School'):
     a=lambda href,t,ext=False:f'<a href="{href}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{t}</a>'
     return f'''<footer class="sfx{" sf-hasbar" if bar else ""}" aria-label="Site footer">
-  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. <em>Time is your biggest asset.</em></p></blockquote><figcaption>Adapted from a Chinese proverb</figcaption></figure></div>
+  <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. <em>Time is your biggest asset.</em></p></blockquote></figure></div>
   <div class="sf-card">
     <div class="sf-top"><a class="sf-logo" href="{home}"><img src="{r}footer/logo.svg" alt="" width="22" height="28">Stonkzz <span>{brand}</span></a>{TAP}</div>
     <div class="sf-chip" aria-hidden="true"></div>
