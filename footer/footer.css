@@ -70,3 +70,8 @@
 .sfx .sf-slip p{font:700 clamp(1.55rem,3.3vw,2.7rem)/1.14 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:#F3F3EF;text-wrap:balance}
 .sfx .sf-slip p em{font-style:normal;color:var(--sf-g1);text-shadow:0 0 30px rgba(37,224,101,.3)}
 .sfx .sf-slip figcaption{margin-top:clamp(18px,2vw,26px);padding:0;border:0;font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8f958c;text-align:center}
+
+/* Dec 14: STONKZZ drawn in candlesticks that move with the pointer (from footer-lab option 3), in place of the coin pile */
+.sfx .sf-candles{position:relative;margin:clamp(40px,6vw,80px) var(--sf-gut) 0;touch-action:pan-y}
+.sfx .sf-candles canvas{display:block;width:100%;height:auto}
+.sfx .sf-candles:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.09)}
