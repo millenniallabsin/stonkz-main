@@ -1,0 +1,57 @@
+/* Stonkzz Daily checkout sheet (Razorpay). Night palette, same fonts and buttons as the page. */
+#sd-co{
+  --ink:#F3F3EF;--soft:#C3C3BC;--mute:#9C9C95;--bg:#0B0C0D;--card:#111213;--line:rgba(255,255,255,.12);
+  --green:#25E065;--red:#FF6B6B;--ease:cubic-bezier(.2,.7,.2,1);
+  position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+#sd-co.open{display:flex}
+#sd-co *{box-sizing:border-box}
+#sd-co .co-dim{position:absolute;inset:0;background:rgba(4,4,5,.72);opacity:0;transition:opacity .3s var(--ease)}
+#sd-co.show .co-dim{opacity:1}
+#sd-co .co-card{
+  position:relative;width:min(440px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(37,224,101,.06);
+  transform:translateY(18px) scale(.98);opacity:0;transition:transform .38s var(--ease),opacity .3s var(--ease);
+}
+#sd-co.show .co-card{transform:none;opacity:1}
+#sd-co .co-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--soft);font-size:24px;line-height:1;cursor:pointer}
+#sd-co .co-x:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+#sd-co h2{margin:0 40px 4px 0;font:700 1.7rem/1.1 "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
+#sd-co .co-price{margin:0 0 18px;color:var(--soft);font-size:.98rem}
+#sd-co .co-price b{color:var(--ink);font-weight:700}
+#sd-co label.co-f{display:block;margin:0 0 12px}
+#sd-co .co-f span{display:block;margin:0 0 6px;font-size:.86rem;color:var(--soft)}
+#sd-co .co-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .2s}
+#sd-co .co-in:focus-within{border-color:var(--green)}
+#sd-co .co-in.bad{border-color:var(--red)}
+#sd-co .co-in i{font-style:normal;padding:0 0 0 14px;color:var(--mute);font-size:1rem}
+#sd-co input[type=text],#sd-co input[type=email],#sd-co input[type=tel]{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:500;line-height:1.2;padding:13px 14px;outline:none;
+}
+#sd-co input::placeholder{color:#6E6E68}
+#sd-co .co-agree{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;font-size:.88rem;line-height:1.45;color:var(--soft);cursor:pointer}
+#sd-co .co-agree input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--green);flex:none}
+#sd-co a{color:var(--ink);text-underline-offset:2px}
+#sd-co .co-btn{
+  display:flex;width:100%;align-items:center;justify-content:center;gap:.55em;padding:1rem 1.4rem;border-radius:999px;
+  border:1.5px solid var(--green);background:var(--green);color:#070708;font-family:inherit;font-size:1.02rem;font-weight:600;line-height:1;cursor:pointer;
+  box-shadow:0 0 28px rgba(37,224,101,.45);text-decoration:none;transition:background .2s,transform .2s var(--ease);
+}
+#sd-co .co-btn:hover{background:#4CEE80}
+#sd-co .co-btn[disabled]{opacity:.6;cursor:progress}
+#sd-co .co-btn .arw{transition:transform .25s var(--ease)}
+#sd-co .co-btn:hover .arw{transform:translateX(4px)}
+#sd-co .co-err{min-height:1.2em;margin:0 0 10px;color:var(--red);font-size:.9rem}
+#sd-co .co-small{margin:12px 0 0;text-align:center;color:var(--mute);font-size:.82rem}
+#sd-co .co-wait{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 0 10px;text-align:center;color:var(--soft)}
+#sd-co .co-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:var(--green);animation:sdspin .8s linear infinite}
+@keyframes sdspin{to{transform:rotate(360deg)}}
+#sd-co .co-tick{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(37,224,101,.12);color:var(--green);margin:0 0 14px;font-size:28px}
+#sd-co .co-done p{margin:0 0 16px;color:var(--soft);line-height:1.5}
+#sd-co .co-done p b{color:var(--ink)}
+#sd-co [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#sd-co .co-card,#sd-co .co-dim{transition:none}}

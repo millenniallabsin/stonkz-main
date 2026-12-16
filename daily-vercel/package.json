@@ -1,0 +1,12 @@
+{
+  "name": "stonkzz-daily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stonkzz Daily website with Razorpay checkout, for Vercel",
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node --test"
+  }
+}
