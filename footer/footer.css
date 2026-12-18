@@ -82,3 +82,6 @@
 .sfx .sf-cols a{display:inline-block;padding:8px 0;min-height:40px;min-width:44px}
 .sfx .sf-cols span{display:inline-block;padding:8px 0;color:#BAC4B7}
 .sfx .sf-fine .sf-reg{flex:1 1 100%;margin:0;font-size:12.5px;line-height:1.55;color:#AFAFA7}
+/* Dec 18: platform icons on the Follow links */
+.sfx .sf-follow a{display:inline-flex;align-items:center;gap:10px}
+.sfx .sf-ic{width:22px;height:22px;flex:none;border-radius:6px}
