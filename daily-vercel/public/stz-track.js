@@ -106,12 +106,16 @@
   if (!get('sessionStorage', 'stz_landed')) { put('sessionStorage', 'stz_landed', '1'); send('landing'); }
 
   /* ---- carry the source across Stonkzz sites ---- */
-  function decorate(a) {
-    if (!touch.utm_source || !a.href) return;
+  /* A visitor with no known source is sent on as coming from this site,
+     e.g. utm_source=stonkzz_daily&utm_medium=website&utm_content=<button>. */
+  var SELF = { daily: 'stonkzz_daily', school: 'stonkzzschool', courses: 'stonkzzschool', waitlist: 'stonkzz_waitlist' }[SITE] || 'stonkzz_' + SITE;
+  function decorate(a, label) {
+    if (!a.href) return;
     var u;
     try { u = new URL(a.href, location.href); } catch (e) { return; }
     if (!/^https?:$/.test(u.protocol) || u.host === location.host || !OWN.test(u.hostname) || u.searchParams.get('utm_source')) return;
-    TAGS.forEach(function (t) { if (touch[t]) u.searchParams.set(t, touch[t]); });
+    var tags = touch.utm_source ? touch : { utm_source: SELF, utm_medium: 'website', utm_campaign: SITE + '_crosslink', utm_content: cut(label, 60) && cut(label, 60).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') };
+    TAGS.forEach(function (t) { if (tags[t]) u.searchParams.set(t, tags[t]); });
     a.href = u.toString();
   }
 
@@ -120,9 +124,9 @@
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest && e.target.closest('[data-track],a[href],button,[role="button"]');
     if (!el) return;
-    if (el.tagName === 'A') decorate(el);
     var label = el.getAttribute('data-track') || el.getAttribute('aria-label') ||
       (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (el.tagName === 'A') decorate(el, label);
     var href = el.tagName === 'A' ? el.getAttribute('href') || '' : '';
     if (!label) label = href || el.tagName.toLowerCase();
     if (href && /^https?:/i.test(href)) { try { label += ' → ' + new URL(href).hostname.replace(/^www\./, ''); } catch (er) {} }
