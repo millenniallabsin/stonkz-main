@@ -881,3 +881,9 @@ body.loading #flow,body.loading .panel.hero{visibility:hidden}
 .cmini .plus:after{transform:translate(-50%,-50%) rotate(90deg)}
 .cmini:hover .plus:before,.cmini:hover .plus:after{background:#07100a}
 @media (max-width:900px){.cmini .plus{position:relative}}
+/* 18 Dec (reviewer): bigger, brighter Scroll cue with a glowing green line */
+#cue{font-size:14px;letter-spacing:.24em;color:#F3F3EF;text-shadow:0 0 14px rgba(37,224,101,.55);gap:12px}
+#cue i{width:2px;height:52px;border-radius:2px;background:linear-gradient(#43F27C,rgba(37,224,101,0));box-shadow:0 0 12px rgba(37,224,101,.8)}
+/* 18 Dec (reviewer): the தமிழ் line under the hero title reads bigger */
+.card .sub{font-size:clamp(1.12rem,1.5vw,1.25rem);color:#E2E2DA}
+.sub .tam{font-size:1.14em;font-weight:600}
