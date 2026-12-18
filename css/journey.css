@@ -875,3 +875,9 @@ body.loading #flow,body.loading .panel.hero{visibility:hidden}
 
 /* Dec 18 feedback: easier to read on phones and outdoors (greys lifted, same look) */
 :root{--muted:#B6B6AE;--muted2:#C9C9C1}
+/* 18 Dec: draw the + with two bars so it sits dead centre (the text glyph sat low and right) */
+.cmini .plus{font-size:0;color:transparent;position:absolute}
+.cmini .plus:before,.cmini .plus:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;border-radius:1px;background:rgb(var(--ac));transform:translate(-50%,-50%);transition:background .3s}
+.cmini .plus:after{transform:translate(-50%,-50%) rotate(90deg)}
+.cmini:hover .plus:before,.cmini:hover .plus:after{background:#07100a}
+@media (max-width:900px){.cmini .plus{position:relative}}
