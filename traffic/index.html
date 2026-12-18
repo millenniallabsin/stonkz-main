@@ -68,6 +68,8 @@ tbody tr.click{cursor:pointer} tbody tr.click:hover{background:var(--surface-2)}
 td .src{display:inline-flex;align-items:center;gap:8px}
 td small{color:var(--text-secondary);display:block;font-size:11px}
 .meter{display:inline-block;height:6px;border-radius:3px;background:var(--accent);opacity:.75;vertical-align:middle;margin-right:6px}
+#tSignups th,#tSignups td{text-align:left}
+#tSignups td:first-child{white-space:nowrap}
 .empty{color:var(--text-secondary);padding:18px 0;text-align:center}
 .learn{margin:0;padding:0;list-style:none}
 .learn li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
@@ -168,6 +170,12 @@ label.f input,label.f select{display:block;width:100%;margin-top:4px;background:
     </div>
   </div>
   <div style="height:16px"></div>
+
+  <div class="card">
+    <h2>Each signup and payment</h2>
+    <p class="sub">Newest first. Where the person came from, what they did first, and on which device. No names or numbers are shown.</p>
+    <div class="tw"><table id="tSignups"></table></div>
+  </div>
 
   <div class="card">
     <h2>Each video, post and QR code</h2>
@@ -358,6 +366,7 @@ label.f input,label.f select{display:block;width:100%;margin-top:4px;background:
     renderChart(cur);
     renderSources(filtered(state.from, state.to, true));
     renderContent(cur);
+    renderSignups(cur);
     renderClicks(cur);
     renderPages(cur);
     renderLearn(cur, prev, T, P);
@@ -500,6 +509,35 @@ label.f input,label.f select{display:block;width:100%;margin-top:4px;background:
       { k: 'signups', t: 'Signups' }, { k: 'paid', t: 'Paid' },
       { k: 'conv', t: 'Joined or paid', f: function (d) { return rate(d.signups + d.paid, d.people); } }
     ], g, { sort: 'visits', limit: 50 });
+  }
+
+  function renderSignups(rows) {
+    var byVis = {};
+    state.rows.forEach(function (r) {
+      if (!r.visitor_id || r.event === 'signup' || r.event === 'paid') return;
+      var v = byVis[r.visitor_id] || (byVis[r.visitor_id] = { first: null, visits: 0, device: null, clicks: [] });
+      if (r.event === 'landing') { v.visits++; if (!v.first || r.ms < v.first.ms) v.first = r; v.device = v.device || r.device; }
+      if (r.event === 'click' && v.clicks.length < 3) v.clicks.push(r.label);
+    });
+    var data = rows.filter(function (r) { return r.event === 'signup' || r.event === 'paid'; }).map(function (r, i) {
+      var v = byVis[r.visitor_id] || {};
+      var src = srcOf(r), f = v.first;
+      return { key: String(i), ms: r.ms, kind: r.event === 'paid' ? 'Paid' + (r.label ? ' · ' + r.label : '') : 'Waitlist signup', src: src,
+        tag: [r.utm_campaign, r.utm_content].filter(Boolean).join(' · '),
+        first: f ? name(srcOf(f)) + ' · ' + cap(f.site) + ' ' + (f.path || '/') : '', firstMs: f ? f.ms : 0,
+        visits: v.visits || 0, device: v.device || '', ref: r.ref_host || (f && f.ref_host) || '' };
+    });
+    table($('#tSignups'), [
+      { k: 'ms', t: 'When (IST)', f: function (d) { return when(d.ms) + '<small>' + esc(d.kind) + '</small>'; } },
+      { k: 'src', t: 'Came from', f: function (d) { return '<span class="src"><i class="sw" style="background:' + color(d.src) + '"></i><span>' + esc(name(d.src)) + (d.tag ? '<small>' + esc(d.tag) + '</small>' : d.src === 'direct' ? '<small>no tags, no referring site</small>' : '') + '</span></span>'; } },
+      { k: 'firstMs', t: 'First visit', hideSm: true, f: function (d) { return d.first ? esc(d.first) + '<small>' + when(d.firstMs) + '</small>' : '<span class="muted">not seen</span>'; } },
+      { k: 'visits', t: 'Visits', hideSm: true },
+      { k: 'device', t: 'Device', f: function (d) { return esc(cap(d.device)) || '<span class="muted">–</span>'; } }
+    ], data, { sort: 'ms', limit: 50 });
+  }
+  function when(ms) {
+    var d = new Date(ms + IST), h = d.getUTCHours(), m = ('0' + d.getUTCMinutes()).slice(-2);
+    return d.getUTCDate() + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getUTCMonth()] + ', ' + (h % 12 || 12) + ':' + m + (h < 12 ? ' am' : ' pm');
   }
 
   function renderClicks(rows) {
