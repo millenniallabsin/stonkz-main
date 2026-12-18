@@ -285,7 +285,7 @@ label.f input,label.f select{display:block;width:100%;margin-top:4px;background:
   function istMidnight(ms) { return Math.floor((ms + IST) / DAY) * DAY - IST; }
   function dayKey(ms) { return new Date(ms + IST).toISOString().slice(0, 10); }
   function setRange() {
-    var now = Date.now(), r = state.range, m = istMidnight(now);
+    var now = Date.now() + 60e3, r = state.range, m = istMidnight(now);
     if (r === 'today') { state.from = m; state.to = now; }
     else if (r === 'yesterday') { state.from = m - DAY; state.to = m; }
     else { state.from = m - (Number(r) - 1) * DAY; state.to = now; }
