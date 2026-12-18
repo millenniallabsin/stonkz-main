@@ -75,3 +75,10 @@
 .sfx .sf-candles{position:relative;margin:clamp(40px,6vw,80px) var(--sf-gut) 0;touch-action:pan-y}
 .sfx .sf-candles canvas{display:block;width:100%;height:auto}
 .sfx .sf-candles:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.09)}
+
+/* Dec 18 feedback: brighter fine print, bigger tap targets for the footer links (X especially), company line */
+.sfx .sf-fine{color:#C2C2BA}
+.sfx .sf-cols li{margin:2px 0}
+.sfx .sf-cols a{display:inline-block;padding:8px 0;min-height:40px;min-width:44px}
+.sfx .sf-cols span{display:inline-block;padding:8px 0;color:#BAC4B7}
+.sfx .sf-fine .sf-reg{flex:1 1 100%;margin:0;font-size:12.5px;line-height:1.55;color:#AFAFA7}
