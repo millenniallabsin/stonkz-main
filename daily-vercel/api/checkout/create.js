@@ -18,6 +18,18 @@ function clean(body) {
   return { name, email, phone };
 }
 
+// Where the buyer came from (UTM tags or referring site, from stz-track.js),
+// saved in the Razorpay notes so payments can be counted per video / post.
+function source(body) {
+  const out = {};
+  const s = body && typeof body.source === "object" && body.source ? body.source : {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+    const v = String(s[k] || "").trim().toLowerCase().replace(/[^\w .:@/-]/g, "").slice(0, 80);
+    if (v) out[k] = v;
+  }
+  return out;
+}
+
 export async function POST(request) {
   const missing = checkoutReady();
   if (missing.length) return fail(503, "Checkout is not set up yet.", { missing });
@@ -30,7 +42,7 @@ export async function POST(request) {
   if (!EMAIL.test(c.email)) return fail(400, "Please enter a valid email.", { field: "email" });
   if (!/^[6-9]\d{9}$/.test(c.phone)) return fail(400, "Please enter a 10-digit Indian mobile number.", { field: "phone" });
 
-  const notes = { plan: plan.id, name: c.name, email: c.email, phone: c.phone, product: config.brandName() };
+  const notes = { plan: plan.id, name: c.name, email: c.email, phone: c.phone, product: config.brandName(), ...source(body) };
 
   try {
     if (config.billingMode() === "subscription") {

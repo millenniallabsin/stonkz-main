@@ -74,7 +74,9 @@
     el.querySelectorAll(".co-in").forEach(function (b) { b.classList.remove("bad"); });
     if (field && fld(field)) { fld(field).closest(".co-in").classList.add("bad"); fld(field).focus(); }
   }
+  function track(ev, label) { try { if (window.stzTrack) window.stzTrack(ev, label); } catch (e) {} }
   function open(planId) {
+    track("checkout_open", planId);
     var p = cfg && cfg.plans && cfg.plans.filter(function (x) { return x.id === planId; })[0];
     if (!p) return;
     plan = p;
@@ -121,7 +123,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (busy) return;
-    var data = { plan: plan.id, name: fld('name').value, email: fld('email').value, phone: fld('phone').value };
+    var data = { plan: plan.id, name: fld('name').value, email: fld('email').value, phone: fld('phone').value, source: (window.stzSource && window.stzSource()) || {} };
     if (data.name.trim().length < 2) return error("Please enter your name.", "name");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) return error("Please enter a valid email.", "email");
     var digits = data.phone.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
@@ -152,6 +154,7 @@
       rzp.on("payment.failed", function (f) {
         error((f && f.error && f.error.description ? f.error.description + " " : "") + "You can try again.");
       });
+      track("pay_start", plan.id);
       view("wait", "Complete the payment in the Razorpay window.");
       rzp.open();
     }).catch(function (err) {
@@ -179,6 +182,7 @@
   }
   function success(d) {
     busy = false;
+    track("paid", d.plan);
     try { localStorage.setItem("sd-access", JSON.stringify({ plan: d.plan, until: d.accessEndsAt, ref: d.paymentId })); } catch (e) {}
     view("done");
     el.querySelector(".co-done h2").textContent = "You're in.";

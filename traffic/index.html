@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stonkzz traffic</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070708; --surface-1:#141416; --surface-2:#1c1c1f; --line:#2a2a2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --accent:#25e065;
+  --up:#25e065; --down:#eb6263;
+  --c-youtube:#eb6263; --c-instagram:#e24d8b; --c-facebook:#338ced; --c-qr:#d28e05;
+  --c-whatsapp:#0aac23; --c-google:#00a888; --c-other:#9887ef; --c-direct:#6e6e73;
+  --r:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-size:14px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.num{font-variant-numeric:tabular-nums}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 4px}
+.sub{color:var(--text-secondary);font-size:13px;margin:0 0 14px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top .grow{flex:1}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#06210f;display:grid;place-items:center;font-weight:800}
+.muted{color:var(--text-secondary)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:7px;cursor:pointer;color:var(--text-secondary);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--line)}
+.btn{border:1px solid var(--line);background:var(--surface-1);border-radius:10px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:#444}
+.btn.pri{background:var(--accent);color:#06210f;border-color:var(--accent);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px}
+.chip button{border:0;background:none;cursor:pointer;color:var(--text-secondary);padding:0 4px;font-size:16px;line-height:1}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>.card{margin-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .l{color:var(--text-secondary);font-size:12px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.kpi .d{font-size:12px;color:var(--text-secondary)}
+.kpi .d b{font-weight:600}
+.up{color:var(--up)} .down{color:var(--down)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 8px;font-size:12px;color:var(--text-secondary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--text-secondary);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;min-width:150px;opacity:0;transition:opacity .1s;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.tip .r span{display:inline-flex;align-items:center;gap:6px}
+.tw{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--text-secondary);font-weight:500;font-size:12px;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th[data-dir="desc"]::after{content:" ↓"} th[data-dir="asc"]::after{content:" ↑"}
+tbody tr.click{cursor:pointer} tbody tr.click:hover{background:var(--surface-2)}
+td .src{display:inline-flex;align-items:center;gap:8px}
+td small{color:var(--text-secondary);display:block;font-size:11px}
+.meter{display:inline-block;height:6px;border-radius:3px;background:var(--accent);opacity:.75;vertical-align:middle;margin-right:6px}
+.empty{color:var(--text-secondary);padding:18px 0;text-align:center}
+.learn{margin:0;padding:0;list-style:none}
+.learn li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
+.learn li:last-child{border:0}
+.learn li::before{content:"";position:absolute;left:6px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.learn li.warn::before{background:var(--c-qr)}
+label.f{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:10px}
+label.f input,label.f select{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12px;margin-bottom:10px}
+.qrbox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.qrbox canvas{background:#fff;border-radius:10px;width:150px;height:150px}
+.lock{max-width:420px;margin:12vh auto;text-align:center}
+.lock .card{text-align:left}
+.lock input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0 12px}
+.err{color:var(--down);font-size:13px;min-height:18px;margin:0 0 8px}
+.banner{background:rgba(210,142,5,.12);border:1px solid rgba(210,142,5,.4);color:#f2c46b;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:13px}
+.hide{display:none!important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+.saved li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.saved{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+.saved code{color:var(--text-secondary);word-break:break-all}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .wrap{padding:12px 10px 40px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:22px}
+  .row{grid-template-columns:1fr}
+  .bar{gap:6px}
+  .seg button{padding:6px 8px;font-size:13px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div class="logo" style="margin:0 auto 12px;width:44px;height:44px;font-size:20px">S</div>
+  <h1>Stonkzz traffic</h1>
+  <p class="sub" style="margin-top:6px">Visits, clicks, signups and payments by source.</p>
+  <form class="card" id="lockForm">
+    <label class="muted" for="pass">Dashboard passphrase</label>
+    <input id="pass" type="password" autocomplete="current-password" required>
+    <p class="err" id="lockErr"></p>
+    <button class="btn pri" type="submit" style="width:100%">Open dashboard</button>
+    <button class="btn" type="button" id="demoBtn" style="width:100%;margin-top:8px">See it with sample data</button>
+  </form>
+</div>
+
+<div class="wrap hide" id="app">
+  <div class="top">
+    <div class="logo">S</div>
+    <div class="grow"><h1>Stonkzz traffic</h1><div class="muted" id="updated" style="font-size:12px"></div></div>
+    <button class="btn" id="refresh">Refresh</button>
+    <button class="btn" id="logout">Lock</button>
+  </div>
+  <div class="banner hide" id="demoBanner">Sample data. Nothing here is real. Lock and enter the passphrase to see live numbers.</div>
+
+  <div class="bar">
+    <div class="seg" id="range" role="group" aria-label="Date range">
+      <button data-r="today" aria-pressed="true">Today</button>
+      <button data-r="yesterday">Yesterday</button>
+      <button data-r="7">7 days</button>
+      <button data-r="30">30 days</button>
+      <button data-r="90">90 days</button>
+    </div>
+    <div class="seg" id="sites" role="group" aria-label="Site">
+      <button data-s="all" aria-pressed="true">All sites</button>
+      <button data-s="daily">Daily</button>
+      <button data-s="school">School</button>
+      <button data-s="waitlist">Waitlist</button>
+      <button data-s="courses" class="hide-sm">Courses</button>
+    </div>
+    <span id="filters"></span>
+    <span id="busy" class="hide"><span class="spin"></span></span>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Visits over time</h2>
+    <p class="sub" id="chartSub">By source. Times are IST.</p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>What we learned</h2>
+      <p class="sub">Worked out from the numbers on this page.</p>
+      <ul class="learn" id="learn"></ul>
+    </div>
+    <div class="card">
+      <h2>Sources</h2>
+      <p class="sub">Tap a source to filter the whole page by it.</p>
+      <div class="tw"><table id="tSources"></table></div>
+    </div>
+  </div>
+  <div style="height:16px"></div>
+
+  <div class="card">
+    <h2>Each video, post and QR code</h2>
+    <p class="sub">Comes from the link's <code>utm_campaign</code> and <code>utm_content</code>. Make those links with the link builder below.</p>
+    <div class="tw"><table id="tContent"></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Most clicked</h2>
+      <p class="sub">Buttons and links people tapped.</p>
+      <div class="tw"><table id="tClicks"></table></div>
+    </div>
+    <div class="card">
+      <h2>Where they landed</h2>
+      <p class="sub">Site, page and device.</p>
+      <div class="tw"><table id="tPages"></table></div>
+    </div>
+  </div>
+  <div style="height:16px"></div>
+
+  <div class="card" id="builder">
+    <h2>Link builder</h2>
+    <p class="sub">Make one link per video, post, story or printed QR. Every visit from it shows up above under its own name.</p>
+    <div class="grid2" style="gap:20px">
+      <div>
+        <div class="row">
+          <label class="f">Goes to
+            <select id="bSite">
+              <option value="https://daily.stonkzz.com/">Stonkzz Daily</option>
+              <option value="https://stonkzzschool.com/">Stonkzz School</option>
+              <option value="https://join.stonkzzschool.com/">Waitlist (join)</option>
+            </select>
+          </label>
+          <label class="f">Where it's posted
+            <select id="bSrc">
+              <option value="youtube|video">YouTube</option>
+              <option value="instagram|social">Instagram</option>
+              <option value="facebook|social">Facebook</option>
+              <option value="whatsapp|message">WhatsApp</option>
+              <option value="telegram|message">Telegram</option>
+              <option value="event|qr">QR code (print or screen)</option>
+              <option value="other|link">Other</option>
+            </select>
+          </label>
+        </div>
+        <label class="f">Campaign <span class="muted">(the push it belongs to, e.g. daily_launch)</span>
+          <input id="bCamp" placeholder="daily_launch" maxlength="60">
+        </label>
+        <label class="f">This video or post <span class="muted">(short name, e.g. nifty_crash_explained)</span>
+          <input id="bCont" placeholder="nifty_crash_explained" maxlength="60">
+        </label>
+        <p class="muted" style="font-size:12px;margin:0">Lowercase, no spaces (they turn into _). Put the link in the description, pinned comment, bio link or story link sticker.</p>
+      </div>
+      <div>
+        <div class="out" id="bOut"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn pri" id="bCopy">Copy link</button>
+          <button class="btn" id="bSave">Save to my list</button>
+          <button class="btn" id="bPng">Download QR</button>
+        </div>
+        <div class="qrbox">
+          <canvas id="bQr" width="600" height="600" aria-label="QR code for this link"></canvas>
+          <div style="flex:1;min-width:160px">
+            <div class="muted" style="font-size:12px;margin-bottom:6px">Saved on this browser</div>
+            <ul class="saved" id="bList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Keep your own visits out</h2>
+    <p class="sub" style="margin:0">Open each link once on every phone and laptop the team uses. That browser stops being counted.
+      <a href="https://daily.stonkzz.com/?stz_off=1" target="_blank" rel="noopener">Daily</a> ·
+      <a href="https://stonkzzschool.com/?stz_off=1" target="_blank" rel="noopener">School</a> ·
+      <a href="https://join.stonkzzschool.com/?stz_off=1" target="_blank" rel="noopener">Waitlist</a></p>
+  </div>
+</div>
+
+<script src="qrcode.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SUPA_URL = 'https://fabjysszprofllcvjtzd.supabase.co';
+  var SUPA_KEY = 'sb_publishable_oK7mdzLzT-tKe7E-wlI-VQ_BxbVkKd7';
+  var IST = 5.5 * 3600e3, DAY = 864e5;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString('en-IN'); };
+  var pct = function (a, b) { return b ? (a / b * 100) : 0; };
+  var p1 = function (x) { return (x >= 10 || x === 0 ? Math.round(x) : x.toFixed(1)) + '%'; };
+
+  var state = { range: 'today', site: 'all', source: null, demo: false, key: null, rows: [], from: 0, to: 0, pFrom: 0 };
+
+  /* ---------- sources ---------- */
+  var ALIAS = { yt: 'youtube', ig: 'instagram', insta: 'instagram', fb: 'facebook', wa: 'whatsapp', qr: 'event', meta: 'facebook' };
+  var NAMES = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', telegram: 'Telegram',
+    google: 'Google', event: 'QR / event', direct: 'Direct or unknown', x: 'X', linkedin: 'LinkedIn', search: 'Other search', ai: 'AI chat', other: 'Other', stonkzzschool: 'School site', stonkzz_daily: 'Daily site' };
+  var COLOR_OF = { youtube: 'youtube', instagram: 'instagram', facebook: 'facebook', event: 'qr', whatsapp: 'whatsapp', google: 'google', direct: 'direct' };
+  var ORDER = ['youtube', 'instagram', 'facebook', 'event', 'whatsapp', 'google', 'other', 'direct'];
+  function srcOf(r) {
+    var s = (r.utm_source || '').toLowerCase();
+    if (!s) return 'direct';
+    s = ALIAS[s] || s;
+    if (r.utm_medium === 'qr') return 'event';
+    return s;
+  }
+  function chartKey(s) { return COLOR_OF[s] ? s : 'other'; }
+  function color(s) { return 'var(--c-' + (COLOR_OF[s] || 'other') + ')'; }
+  function name(s) { return NAMES[s] || s; }
+
+  /* ---------- time ---------- */
+  function istMidnight(ms) { return Math.floor((ms + IST) / DAY) * DAY - IST; }
+  function dayKey(ms) { return new Date(ms + IST).toISOString().slice(0, 10); }
+  function setRange() {
+    var now = Date.now(), r = state.range, m = istMidnight(now);
+    if (r === 'today') { state.from = m; state.to = now; }
+    else if (r === 'yesterday') { state.from = m - DAY; state.to = m; }
+    else { state.from = m - (Number(r) - 1) * DAY; state.to = now; }
+    state.pFrom = state.from - (state.to - state.from);
+  }
+
+  /* ---------- data ---------- */
+  function fetchRows() {
+    if (state.demo) return Promise.resolve(demoRows());
+    return fetch(SUPA_URL + '/rest/v1/rpc/traffic_events', {
+      method: 'POST',
+      headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_key: state.key, p_from: new Date(state.pFrom).toISOString(), p_to: new Date(state.to).toISOString() })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) { var e = new Error(d && d.message || ('Error ' + r.status)); e.status = r.status; throw e; }
+        return d;
+      });
+    }).then(function (d) { d.forEach(function (x) { x.ms = Date.parse(x.t); }); return d; });
+  }
+
+  function load() {
+    setRange();
+    $('#busy').classList.remove('hide');
+    return fetchRows().then(function (rows) {
+      state.rows = rows;
+      $('#updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST';
+      render();
+    }).catch(function (e) {
+      if (e.status === 401 || /passphrase/i.test(e.message)) { lock('Wrong passphrase.'); return; }
+      $('#updated').textContent = 'Could not load: ' + e.message;
+    }).then(function () { $('#busy').classList.add('hide'); });
+  }
+
+  /* ---------- aggregate ---------- */
+  function filtered(from, to, ignoreSource) {
+    return state.rows.filter(function (r) {
+      return r.ms >= from && r.ms < to && (state.site === 'all' || r.site === state.site) &&
+        (ignoreSource || !state.source || srcOf(r) === state.source);
+    });
+  }
+  function totals(rows) {
+    var t = { visits: 0, people: 0, clicks: 0, signups: 0, checkouts: 0, paid: 0, clickers: 0 }, ppl = {}, clk = {};
+    rows.forEach(function (r) {
+      if (r.event === 'landing') { t.visits++; if (r.visitor_id) ppl[r.visitor_id] = 1; }
+      else if (r.event === 'click') { t.clicks++; clk[r.session_id || r.visitor_id] = 1; }
+      else if (r.event === 'signup') t.signups++;
+      else if (r.event === 'checkout_open') t.checkouts++;
+      else if (r.event === 'paid') t.paid++;
+    });
+    t.people = Object.keys(ppl).length; t.clickers = Object.keys(clk).length;
+    return t;
+  }
+  function groupBy(rows, keyFn) {
+    var g = {};
+    rows.forEach(function (r) {
+      var k = keyFn(r); if (k == null) return;
+      var o = g[k] || (g[k] = { key: k, rows: [] });
+      o.rows.push(r);
+    });
+    return Object.keys(g).map(function (k) { var o = g[k]; var t = totals(o.rows); t.key = k; t.sample = o.rows[0]; return t; });
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var cur = filtered(state.from, state.to), prev = filtered(state.pFrom, state.from);
+    var T = totals(cur), P = totals(prev);
+    renderFilters();
+    renderKpis(T, P);
+    renderChart(cur);
+    renderSources(filtered(state.from, state.to, true));
+    renderContent(cur);
+    renderClicks(cur);
+    renderPages(cur);
+    renderLearn(cur, prev, T, P);
+  }
+
+  function renderFilters() {
+    $('#filters').innerHTML = state.source ? '<span class="chip"><span class="sw" style="background:' + color(state.source) + '"></span>' + esc(name(state.source)) + '<button aria-label="Clear source filter" id="clearSrc">×</button></span>' : '';
+    var b = $('#clearSrc'); if (b) b.onclick = function () { state.source = null; render(); };
+  }
+
+  function delta(a, b) {
+    if (!b) return a ? '<span class="muted">new</span>' : '<span class="muted">no change</span>';
+    var d = (a - b) / b * 100;
+    if (Math.abs(d) < 0.5) return '<span class="muted">no change</span>';
+    return '<b class="' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '↑ ' : '↓ ') + p1(Math.abs(d)) + '</b>';
+  }
+  function renderKpis(T, P) {
+    var prevName = state.range === 'today' ? 'yesterday, same hours' : state.range === 'yesterday' ? 'the day before' : 'previous ' + state.range + ' days';
+    var k = [
+      ['Visits', T.visits, P.visits], ['People', T.people, P.people], ['Clicks', T.clicks, P.clicks],
+      ['Waitlist signups', T.signups, P.signups], ['Checkouts opened', T.checkouts, P.checkouts], ['Paid', T.paid, P.paid]
+    ];
+    $('#kpis').innerHTML = k.map(function (x) {
+      return '<div class="kpi"><div class="l">' + x[0] + '</div><div class="v num">' + fmt(x[1]) + '</div><div class="d">' + delta(x[1], x[2]) + ' vs ' + prevName + '</div></div>';
+    }).join('');
+  }
+
+  function renderChart(rows) {
+    var hourly = state.range === 'today' || state.range === 'yesterday';
+    var step = hourly ? 3600e3 : DAY, start = state.from;
+    var n = Math.max(1, Math.ceil((hourly ? (state.range === 'today' ? Math.max(state.to - state.from, 3600e3) : DAY) : (state.to - state.from)) / step));
+    var buckets = [], keys = {};
+    for (var i = 0; i < n; i++) buckets.push({ t: start + i * step, v: {} , sum: 0});
+    rows.forEach(function (r) {
+      if (r.event !== 'landing') return;
+      var i = Math.floor((r.ms - start) / step); if (i < 0 || i >= n) return;
+      var k = chartKey(srcOf(r)); keys[k] = 1;
+      buckets[i].v[k] = (buckets[i].v[k] || 0) + 1; buckets[i].sum++;
+    });
+    var series = ORDER.filter(function (k) { return keys[k]; });
+    $('#legend').innerHTML = series.length > 1 ? series.map(function (k) { return '<span><i class="sw" style="background:' + color(k) + '"></i>' + esc(name(k)) + '</span>'; }).join('') : '';
+    $('#chartSub').textContent = (hourly ? 'Each bar is one hour' : 'Each bar is one day') + ', split by source. Times are IST.';
+    var max = Math.max.apply(null, buckets.map(function (b) { return b.sum; }).concat([1]));
+    var cw = $('#chart').clientWidth || 1000, nice = niceMax(max), W = Math.max(300, cw), H = W < 600 ? 210 : 260, L = 34, R = 6, Tp = 8, B = 24, pw = W - L - R, ph = H - Tp - B;
+    var bw = pw / n, gap = Math.min(6, bw * 0.25), barW = Math.max(1, bw - gap);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visits over time by source">';
+    for (var g = 0; g <= 4; g++) {
+      var y = Tp + ph - ph * g / 4;
+      s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>';
+      s += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(Math.round(nice * g / 4)) + '</text>';
+    }
+    var every = Math.ceil(n / Math.max(3, Math.floor(W / 95)));
+    buckets.forEach(function (b, i) {
+      var x = L + i * bw + gap / 2, y0 = Tp + ph;
+      series.forEach(function (k, j) {
+        var v = b.v[k] || 0; if (!v) return;
+        var h = ph * v / nice, top = y0 - h;
+        var isTop = !series.slice(j + 1).some(function (k2) { return b.v[k2]; });
+        var rr = isTop ? Math.min(4, barW / 2, h) : 0;
+        s += pathBar(x, top, barW, h - (j > 0 && h > 3 ? 2 : 0), rr, color(k));
+        y0 = top;
+      });
+      if (i % every === 0) s += '<text x="' + (L + i * bw + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + label(b.t, hourly) + '</text>';
+      s += '<rect data-i="' + i + '" x="' + (L + i * bw) + '" y="' + Tp + '" width="' + bw + '" height="' + ph + '" fill="transparent"/>';
+    });
+    s += '</svg><div class="tip" id="tip"></div>';
+    var el = $('#chart'); el.innerHTML = s;
+    if (!rows.some(function (r) { return r.event === 'landing'; })) el.insertAdjacentHTML('beforeend', '<div class="empty" style="position:absolute;inset:30% 0 auto">No visits in this range yet.</div>');
+    var tip = $('#tip');
+    el.querySelectorAll('rect[data-i]').forEach(function (rc) {
+      function show(e) {
+        var b = buckets[+rc.getAttribute('data-i')];
+        var h = '<div style="margin-bottom:4px"><b>' + label(b.t, hourly, true) + '</b> · ' + fmt(b.sum) + ' visits</div>';
+        series.slice().reverse().forEach(function (k) { if (b.v[k]) h += '<div class="r"><span><i class="sw" style="background:' + color(k) + '"></i>' + esc(name(k)) + '</span><b class="num">' + fmt(b.v[k]) + '</b></div>'; });
+        tip.innerHTML = h; tip.style.opacity = 1;
+        var box = el.getBoundingClientRect(), rb = rc.getBoundingClientRect();
+        var x = rb.left - box.left + rb.width / 2 + 12; if (x + 170 > box.width) x = rb.left - box.left - 170;
+        tip.style.left = Math.max(0, x) + 'px'; tip.style.top = '10px';
+      }
+      rc.addEventListener('mouseenter', show); rc.addEventListener('click', show);
+      rc.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+    });
+  }
+  function pathBar(x, y, w, h, r, fill) {
+    if (h <= 0) return '';
+    return '<path fill="' + fill + '" d="M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z"/>';
+  }
+  function niceMax(m) { var p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 4 ? 4 : f <= 5 ? 5 : 10) * p; }
+  function label(t, hourly, long) {
+    var d = new Date(t + IST);
+    if (hourly) { var h = d.getUTCHours(); return (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); }
+    var s = d.getUTCDate() + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getUTCMonth()];
+    return long ? 'Sat Sun Mon Tue Wed Thu Fri'.split(' ')[(d.getUTCDay() + 1) % 7] + ' ' + s : s;
+  }
+
+  /* tables */
+  function table(el, cols, data, opts) {
+    opts = opts || {};
+    var sort = el._sort || { k: opts.sort || cols[1].k, dir: 'desc' };
+    el._sort = sort;
+    data = data.slice().sort(function (a, b) { var x = a[sort.k], y = b[sort.k]; return (x < y ? -1 : x > y ? 1 : 0) * (sort.dir === 'desc' ? -1 : 1); });
+    if (opts.limit) data = data.slice(0, opts.limit);
+    var h = '<thead><tr>' + cols.map(function (c) { return '<th data-k="' + c.k + '"' + (c.k === sort.k ? ' data-dir="' + sort.dir + '"' : '') + (c.hideSm ? ' class="hide-sm"' : '') + '>' + c.t + '</th>'; }).join('') + '</tr></thead><tbody>';
+    if (!data.length) h += '<tr><td colspan="' + cols.length + '" class="empty">Nothing in this range yet.</td></tr>';
+    data.forEach(function (d) {
+      h += '<tr' + (opts.onRow ? ' class="click" data-key="' + esc(d.key) + '"' : '') + '>' + cols.map(function (c) { return '<td class="num' + (c.hideSm ? ' hide-sm' : '') + '">' + (c.f ? c.f(d) : fmt(d[c.k])) + '</td>'; }).join('') + '</tr>';
+    });
+    el.innerHTML = h + '</tbody>';
+    el.querySelectorAll('th').forEach(function (th) {
+      th.onclick = function () { var k = th.getAttribute('data-k'); el._sort = { k: k, dir: sort.k === k && sort.dir === 'desc' ? 'asc' : 'desc' }; render(); };
+    });
+    if (opts.onRow) el.querySelectorAll('tr.click').forEach(function (tr) { tr.onclick = function () { opts.onRow(tr.getAttribute('data-key')); }; });
+  }
+  function rate(a, b) { return b ? p1(pct(a, b)) : '<span class="muted">–</span>'; }
+
+  function renderSources(rows) {
+    var g = groupBy(rows, srcOf);
+    g.forEach(function (d) { d.conv = d.people ? (d.signups + d.paid) / d.people : 0; d.cpv = d.visits ? d.clicks / d.visits : 0; });
+    var maxV = Math.max.apply(null, g.map(function (d) { return d.visits; }).concat([1]));
+    table($('#tSources'), [
+      { k: 'key', t: 'Source', f: function (d) { return '<span class="src"><i class="sw" style="background:' + color(d.key) + '"></i>' + esc(name(d.key)) + (state.source === d.key ? ' ✓' : '') + '</span>'; } },
+      { k: 'visits', t: 'Visits', f: function (d) { return '<span class="meter" style="width:' + Math.round(d.visits / maxV * 40) + 'px"></span>' + fmt(d.visits); } },
+      { k: 'people', t: 'People', hideSm: true },
+      { k: 'clicks', t: 'Clicks' },
+      { k: 'signups', t: 'Signups' },
+      { k: 'paid', t: 'Paid' },
+      { k: 'conv', t: 'Joined or paid', f: function (d) { return rate(d.signups + d.paid, d.people); } }
+    ], g, { sort: 'visits', onRow: function (k) { state.source = state.source === k ? null : k; render(); } });
+  }
+
+  function renderContent(rows) {
+    var g = groupBy(rows, function (r) {
+      if (!r.utm_campaign && !r.utm_content) return null;
+      return srcOf(r) + '|' + (r.utm_campaign || '') + '|' + (r.utm_content || '');
+    });
+    g.forEach(function (d) { var p = d.key.split('|'); d.src = p[0]; d.camp = p[1]; d.cont = p[2]; d.conv = d.people ? (d.signups + d.paid) / d.people : 0; });
+    table($('#tContent'), [
+      { k: 'key', t: 'Video / post / QR', f: function (d) { return '<span class="src"><i class="sw" style="background:' + color(d.src) + '"></i><span>' + esc(d.cont || d.camp) + '<small>' + esc(name(d.src)) + (d.cont && d.camp ? ' · ' + esc(d.camp) : '') + '</small></span></span>'; } },
+      { k: 'visits', t: 'Visits' }, { k: 'people', t: 'People', hideSm: true }, { k: 'clicks', t: 'Clicks' },
+      { k: 'signups', t: 'Signups' }, { k: 'paid', t: 'Paid' },
+      { k: 'conv', t: 'Joined or paid', f: function (d) { return rate(d.signups + d.paid, d.people); } }
+    ], g, { sort: 'visits', limit: 50 });
+  }
+
+  function renderClicks(rows) {
+    var c = rows.filter(function (r) { return r.event === 'click'; });
+    var g = {};
+    c.forEach(function (r) { var k = r.site + '|' + (r.label || '(no label)'); var o = g[k] || (g[k] = { key: k, site: r.site, label: r.label || '(no label)', clicks: 0, ppl: {} }); o.clicks++; o.ppl[r.visitor_id] = 1; });
+    var data = Object.keys(g).map(function (k) { var o = g[k]; o.people = Object.keys(o.ppl).length; return o; });
+    table($('#tClicks'), [
+      { k: 'label', t: 'Button or link', f: function (d) { return esc(d.label) + '<small>' + esc(cap(d.site)) + '</small>'; } },
+      { k: 'clicks', t: 'Clicks' }, { k: 'people', t: 'People' }
+    ], data, { sort: 'clicks', limit: 15 });
+  }
+
+  function renderPages(rows) {
+    var land = rows.filter(function (r) { return r.event === 'landing'; });
+    var g = {};
+    land.forEach(function (r) { var k = r.site + '|' + (r.path || '/'); var o = g[k] || (g[k] = { key: k, site: r.site, path: r.path || '/', visits: 0, phone: 0 }); o.visits++; if (r.device === 'phone' || r.device === 'tablet') o.phone++; });
+    var data = Object.keys(g).map(function (k) { var o = g[k]; o.phoneShare = o.visits ? o.phone / o.visits : 0; return o; });
+    table($('#tPages'), [
+      { k: 'path', t: 'Page', f: function (d) { return esc(d.path) + '<small>' + esc(cap(d.site)) + '</small>'; } },
+      { k: 'visits', t: 'Visits' },
+      { k: 'phoneShare', t: 'On phone', f: function (d) { return p1(d.phoneShare * 100); } }
+    ], data, { sort: 'visits', limit: 15 });
+  }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+  /* learnings */
+  function renderLearn(cur, prev, T, P) {
+    var out = [];
+    var land = cur.filter(function (r) { return r.event === 'landing'; });
+    if (!land.length) { $('#learn').innerHTML = '<li class="warn">No visits in this range yet. Try a longer range.</li>'; return; }
+    var S = groupBy(cur, srcOf).filter(function (d) { return d.visits; }).sort(function (a, b) { return b.visits - a.visits; });
+    var Sp = {}; groupBy(prev, srcOf).forEach(function (d) { Sp[d.key] = d; });
+    var top = S[0];
+    out.push(['', '<b>' + esc(name(top.key)) + '</b> brought the most visits: ' + fmt(top.visits) + ', or ' + p1(pct(top.visits, T.visits)) + ' of all.']);
+    var minP = Math.max(5, Math.round(T.people * 0.03));
+    var conv = S.filter(function (d) { return d.people >= minP; }).map(function (d) { d.cr = (d.signups + d.paid) / d.people; return d; }).sort(function (a, b) { return b.cr - a.cr; });
+    if (conv.length > 1 && conv[0].cr > 0) {
+      var low = conv[conv.length - 1];
+      out.push(['', '<b>' + esc(name(conv[0].key)) + '</b> turns visitors into signups or payments best: ' + p1(conv[0].cr * 100) + ' of its people, against ' + p1(low.cr * 100) + ' for ' + esc(name(low.key)) + '.']);
+    }
+    var C = groupBy(cur, function (r) { return r.utm_content ? srcOf(r) + '|' + r.utm_content : null; }).filter(function (d) { return d.visits; }).sort(function (a, b) { return b.visits - a.visits; });
+    if (C.length) {
+      var c0 = C[0], nm = c0.key.split('|');
+      out.push(['', 'Best single link: <b>' + esc(nm[1]) + '</b> on ' + esc(name(nm[0])) + ', with ' + fmt(c0.visits) + ' visits' + (c0.signups + c0.paid ? ' and ' + fmt(c0.signups + c0.paid) + ' signups or payments.' : '.') + (C.length > 1 ? ' ' + C.length + ' tagged links had visits.' : '')]);
+    }
+    var ch = S.map(function (d) { var p = Sp[d.key] ? Sp[d.key].visits : 0; return { k: d.key, d: d.visits - p, p: p, v: d.visits }; }).sort(function (a, b) { return b.d - a.d; });
+    if (prev.length && ch[0] && ch[0].d > 2) out.push(['', '<b>' + esc(name(ch[0].k)) + '</b> grew the most: ' + fmt(ch[0].v) + ' visits, up from ' + fmt(ch[0].p) + ' in the period before.']);
+    var drop = ch[ch.length - 1];
+    if (prev.length && drop && drop.d < -2) out.push(['warn', '<b>' + esc(name(drop.k)) + '</b> fell to ' + fmt(drop.v) + ' visits from ' + fmt(drop.p) + '.']);
+    var untagged = land.filter(function (r) { return !r.utm_medium || r.utm_medium === 'referral'; }).length;
+    if (pct(untagged, land.length) > 25) out.push(['warn', p1(pct(untagged, land.length)) + ' of visits came without tags (typed in, or links shared without UTM). Use the link builder for every video and post so they get credited.']);
+    var phone = land.filter(function (r) { return r.device === 'phone' || r.device === 'tablet'; }).length;
+    out.push(['', p1(pct(phone, land.length)) + ' of visits were on a phone.']);
+    if (T.visits) out.push(['', p1(pct(T.clickers, T.visits)) + ' of visits clicked something.' + (T.checkouts ? ' ' + fmt(T.checkouts) + ' opened checkout and ' + fmt(T.paid) + ' paid (' + rate(T.paid, T.checkouts) + ').' : '')]);
+    if (state.range !== 'today' && state.range !== 'yesterday') {
+      var hrs = new Array(24).fill(0); land.forEach(function (r) { hrs[new Date(r.ms + IST).getUTCHours()]++; });
+      var bh = hrs.indexOf(Math.max.apply(null, hrs));
+      out.push(['', 'Busiest hour: <b>' + (bh % 12 || 12) + ' to ' + ((bh + 1) % 12 || 12) + (bh + 1 < 12 || bh + 1 === 24 ? ' am' : ' pm') + '</b> IST. Posting a little before that should catch more people.']);
+    }
+    $('#learn').innerHTML = out.map(function (o) { return '<li class="' + o[0] + '">' + o[1] + '</li>'; }).join('');
+  }
+
+  /* ---------- link builder ---------- */
+  function slug(s) { return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60); }
+  function buildUrl() {
+    var sm = $('#bSrc').value.split('|'), u = new URL($('#bSite').value);
+    u.searchParams.set('utm_source', sm[0]); u.searchParams.set('utm_medium', sm[1]);
+    var c = slug($('#bCamp').value), t = slug($('#bCont').value);
+    if (c) u.searchParams.set('utm_campaign', c);
+    if (t) u.searchParams.set('utm_content', t);
+    return u.toString();
+  }
+  function drawQr(url) {
+    var cv = $('#bQr'), ctx = cv.getContext('2d');
+    var q = qrcode(0, 'M'); q.addData(url); q.make();
+    var n = q.getModuleCount(), quiet = 4, size = cv.width, cell = size / (n + quiet * 2);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size); ctx.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+  }
+  function updateBuilder() { var u = buildUrl(); $('#bOut').textContent = u; drawQr(u); }
+  function savedList() { try { return JSON.parse(localStorage.getItem('stz_links') || '[]'); } catch (e) { return []; } }
+  function renderSaved() {
+    var l = savedList();
+    $('#bList').innerHTML = l.length ? l.map(function (x, i) { return '<li><code>' + esc(x) + '</code><button class="btn" data-i="' + i + '" style="padding:2px 8px">Copy</button></li>'; }).join('') : '<li class="muted">None yet.</li>';
+    $('#bList').querySelectorAll('button').forEach(function (b) { b.onclick = function () { copy(l[+b.getAttribute('data-i')], b); }; });
+  }
+  function copy(t, btn) {
+    var done = function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { prompt('Copy this link', t); });
+    else prompt('Copy this link', t);
+  }
+  ['#bSite', '#bSrc', '#bCamp', '#bCont'].forEach(function (s) { $(s).addEventListener('input', updateBuilder); });
+  $('#bCopy').onclick = function () { copy(buildUrl(), this); };
+  $('#bSave').onclick = function () { var l = savedList(), u = buildUrl(); if (l.indexOf(u) < 0) l.unshift(u); localStorage.setItem('stz_links', JSON.stringify(l.slice(0, 100))); renderSaved(); };
+  $('#bPng').onclick = function () {
+    var a = document.createElement('a'), u = new URL(buildUrl());
+    a.download = 'qr-' + [u.searchParams.get('utm_source'), u.searchParams.get('utm_campaign'), u.searchParams.get('utm_content')].filter(Boolean).join('-') + '.png';
+    a.href = $('#bQr').toDataURL('image/png'); a.click();
+  };
+
+  /* ---------- controls ---------- */
+  function seg(id, attr, key) {
+    $(id).querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        $(id).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        state[key] = b.getAttribute(attr);
+        if (key === 'range') load(); else render();
+      };
+    });
+  }
+  seg('#range', 'data-r', 'range'); seg('#sites', 'data-s', 'site');
+  $('#refresh').onclick = load;
+  $('#logout').onclick = function () { lock(''); };
+  var resizeT; window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (state.rows.length || state.demo) render(); }, 200); });
+
+  function lock(msg) {
+    sessionStorage.removeItem('stz_dash'); state.key = null; state.demo = false; state.rows = [];
+    $('#app').classList.add('hide'); $('#lock').classList.remove('hide'); $('#lockErr').textContent = msg || '';
+    $('#pass').value = '';
+  }
+  function open(key, demo) {
+    state.key = key; state.demo = !!demo;
+    $('#lock').classList.add('hide'); $('#app').classList.remove('hide');
+    $('#demoBanner').classList.toggle('hide', !demo);
+    updateBuilder(); renderSaved();
+    return load();
+  }
+  $('#lockForm').onsubmit = function (e) {
+    e.preventDefault();
+    var k = $('#pass').value; if (!k) return;
+    try { sessionStorage.setItem('stz_dash', k); } catch (er) {}
+    open(k, false);
+  };
+  $('#demoBtn').onclick = function () { open(null, true); };
+  var savedKey = null; try { savedKey = sessionStorage.getItem('stz_dash'); } catch (e) {}
+  if (/[?&]demo\b/.test(location.search)) open(null, true);
+  else if (savedKey) open(savedKey, false);
+
+  /* ---------- sample data ---------- */
+  var demoCache = null;
+  function demoRows() {
+    if (demoCache) return demoCache;
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
+    var links = [
+      { s: 'youtube', m: 'video', c: 'daily_launch', t: 'nifty_crash_explained', w: 9, cv: .05 },
+      { s: 'youtube', m: 'video', c: 'daily_launch', t: 'how_i_read_the_market', w: 6, cv: .07 },
+      { s: 'youtube', m: 'video', c: 'school_teaser', t: 'money_basics_ep1', w: 4, cv: .09 },
+      { s: 'instagram', m: 'social', c: 'daily_launch', t: 'reel_budget_day', w: 7, cv: .03 },
+      { s: 'instagram', m: 'social', c: 'daily_launch', t: 'bio_link', w: 3, cv: .04 },
+      { s: 'facebook', m: 'social', c: 'daily_launch', t: 'page_post_1', w: 2, cv: .02 },
+      { s: 'event', m: 'qr', c: 'seminar_12dec2026', t: null, w: 2, cv: .18 },
+      { s: 'whatsapp', m: 'message', c: 'daily_launch', t: 'community_broadcast', w: 2, cv: .1 },
+      { s: 'google', m: 'referral', c: null, t: null, w: 2, cv: .04 },
+      { s: 'youtube', m: 'referral', c: null, t: null, w: 2, cv: .03 },
+      { s: null, m: null, c: null, t: null, w: 4, cv: .03 }
+    ];
+    var bag = []; links.forEach(function (l, i) { for (var k = 0; k < l.w; k++) bag.push(i); });
+    var rows = [], now = Date.now(), start = istMidnight(now) - 120 * DAY;
+    var labels = { daily: ['Subscribe', 'Monthly ₹199', 'Yearly ₹999', 'Sample report', 'Instagram → instagram.com'], school: ['Join the waitlist → join.stonkzzschool.com', 'Personal Finance', 'Stock Market', 'YouTube → youtube.com'], waitlist: ['Join the waitlist', 'Next', 'FAQ'] };
+    for (var t = start; t < now; t += DAY) {
+      var dayIdx = (t - start) / DAY, base = 25 + dayIdx * 0.9 + (rnd() * 20);
+      for (var v = 0; v < base; v++) {
+        var l = links[pick(bag)];
+        var hour = Math.min(23, Math.max(0, Math.round(7 + rnd() * 6 + (rnd() < .5 ? 0 : 7 + rnd() * 5))));
+        var ms = t + hour * 3600e3 + rnd() * 3600e3; if (ms > now) continue;
+        var site = l.c === 'school_teaser' || l.s === 'event' ? (rnd() < .6 ? 'school' : 'waitlist') : (rnd() < .75 ? 'daily' : 'school');
+        var vid = 'v' + Math.floor(rnd() * 1e9), sid = 's' + Math.floor(rnd() * 1e9);
+        var base_ = { site: site, utm_source: l.s, utm_medium: l.m, utm_campaign: l.c, utm_content: l.t, visitor_id: vid, session_id: sid, device: rnd() < .78 ? 'phone' : 'desktop', path: '/' };
+        rows.push(Object.assign({ event: 'landing', ms: ms }, base_));
+        var nc = rnd() < .45 ? Math.ceil(rnd() * 3) : 0;
+        for (var c = 0; c < nc; c++) rows.push(Object.assign({ event: 'click', ms: ms + 20e3 * (c + 1), label: pick(labels[site]) }, base_));
+        if (site === 'daily' && rnd() < l.cv * 2) {
+          rows.push(Object.assign({ event: 'checkout_open', ms: ms + 90e3, label: 'monthly' }, base_));
+          if (rnd() < .45) rows.push(Object.assign({ event: 'paid', ms: ms + 200e3, label: 'Monthly' }, base_));
+        } else if (site !== 'daily' && rnd() < l.cv * 1.5) rows.push(Object.assign({ event: 'signup', ms: ms + 120e3 }, base_, { site: 'waitlist' }));
+      }
+    }
+    rows.sort(function (a, b) { return a.ms - b.ms; });
+    demoCache = rows; return rows;
+  }
+})();
+</script>
+</body>
+</html>
