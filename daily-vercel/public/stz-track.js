@@ -101,6 +101,28 @@
     } catch (e) {}
   }
   window.stzTrack = send;
+
+  /* ---- Google Analytics 4 (optional) ----
+     Add data-ga="G-XXXXXXX" to the script tag to also send the same visits,
+     clicks and checkout events to GA4. GA reads the UTM tags on its own. */
+  var GA = me && me.getAttribute('data-ga');
+  if (GA && /^G-[A-Z0-9]{4,}$/.test(GA) && !off) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA, { site_name: SITE });
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(g);
+    var GA_NAMES = { checkout_open: 'begin_checkout', pay_start: 'add_payment_info', paid: 'purchase', signup: 'generate_lead' };
+    var plain = send;
+    send = function (event, label, extra) {
+      plain(event, label, extra);
+      if (event === 'landing') return; // GA counts page views itself
+      try { window.gtag('event', GA_NAMES[event] || 'stz_' + event, { label: label || undefined, site_name: SITE }); } catch (e) {}
+    };
+    window.stzTrack = send;
+  }
   window.stzSource = function () { var o = {}; TAGS.forEach(function (t) { if (touch[t]) o[t] = touch[t]; }); return o; };
 
   if (!get('sessionStorage', 'stz_landed')) { put('sessionStorage', 'stz_landed', '1'); send('landing'); }
