@@ -28,7 +28,7 @@ def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz S
 # Dec 18 (client feedback): company name and registered office from the Terms
 REG='<p class="sf-reg">Stonkzz School Private Limited · Registered office: 106/120, Varnapuram, 5th Street, Bhavani, Erode, Tamil Nadu 638301 · CIN U85499TZ2026PTC040325 · GSTIN 33ABUCS6671F1ZU</p>'
 # Dec 18 (launch): School pages are back on STONKZZ with the money pile in front; Daily keeps the candles (apply_daily passes mark='candles')
-MARK=lambda r:f'<div class="sf-mark" aria-hidden="true"><div class="sf-wm">STONKZZ</div><picture class="sf-pile"><source media="(max-width:760px)" srcset="{r}footer/pile-phone.webp"><img src="{r}footer/pile-desk.webp" alt="" width="3200" height="740" loading="lazy" decoding="async"></picture></div>'
+MARK=lambda r:f'<div class="sf-mark sf-art" aria-hidden="true"><img src="{r}footer/pile-desk.webp" alt="" width="2172" height="651" loading="lazy" decoding="async"></div>'  # Dec 18: user's final art, STONKZZ baked into the image (same file on phone for now)
 def disc_of(s):
     m=re.search(r'<p class="disc">(.*?)©',s,re.S)
     if m: return m.group(1).strip()

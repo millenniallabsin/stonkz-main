@@ -85,3 +85,6 @@
 /* Dec 18: platform icons on the Follow links */
 .sfx .sf-follow a{display:inline-flex;align-items:center;gap:10px}
 .sfx .sf-ic{width:22px;height:22px;flex:none;border-radius:6px}
+/* Dec 18: final footer art has STONKZZ in the image; show it whole at full width */
+.sfx .sf-mark.sf-art{height:auto}
+.sfx .sf-art img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
