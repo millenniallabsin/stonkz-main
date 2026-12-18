@@ -32,7 +32,7 @@ def disc_of(s):
     if m: return m.group(1).strip()
     return "Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes."
 pages={
- 'index.html':dict(r='',home='./',pf='<a href="https://join.stonkzzschool.com/" data-waitlist="footer_pf">Personal Finance Mastery</a>',sm='<a href="https://join.stonkzzschool.com/" data-waitlist="footer_stock">A to Z of the Stock Market</a>'),  # Dec 18: course pages not launched yet, these go to the waitlist
+ 'index.html':dict(r='',home='./',pf='<a href="#join" data-waitlist="footer_pf">Personal Finance Mastery</a>',sm='<a href="#join" data-waitlist="footer_stock">A to Z of the Stock Market</a>'),  # Dec 18: course pages not launched yet, these go to the waitlist
  'personal-finance/index.html':dict(r='../',home='../',pf='<a href="#top">Personal Finance Mastery</a>',sm='<a href="../stock-market/">A to Z of the Stock Market</a>',bar=True),
  'stock-market/index.html':dict(r='../',home='../',pf='<a href="../personal-finance/">Personal Finance Mastery</a>',sm='<a href="#top">A to Z of the Stock Market</a>',bar=True),
 }
