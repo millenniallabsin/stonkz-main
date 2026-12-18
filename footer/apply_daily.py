@@ -12,7 +12,7 @@ for f,r in pages.items():
     m=re.search(r'<span class="disc">(.*?)</span>\s*<span class="legal">',blk,re.S)
     disc=m.group(1).strip() if m else re.search(r'<div class="sf-fine"><p>(.*?)</p>',blk,re.S).group(1).strip()
     new=footer(r,'#',f'<a href="{r}personal-finance/">Personal Finance Mastery</a>',f'<a href="{r}stock-market/">A to Z of the Stock Market</a>',
-               disc,bar=True,brand='Daily',daily='#top',copy='Stonkzz')
+               disc,bar=True,brand='Daily',daily='#top',copy='Stonkzz',mark='candles')
     new=new.replace(f'href="{r}footer/','href="'+r+'footer/')
     s=s[:i]+new+s[j:]
     if 'footer/footer.css' not in s: s=s.replace('</head>',f'<link rel="stylesheet" href="{r}footer/footer.css">\n</head>',1)

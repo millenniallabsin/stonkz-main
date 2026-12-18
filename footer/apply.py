@@ -3,7 +3,7 @@ Run from the repo root: python3 footer/apply.py
 It replaces each page's <footer>...</footer> block only, and adds footer/footer.css once."""
 import re,html
 TAP='<svg class="sf-tap" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg>'
-def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz School'):
+def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz School',mark='pile'):
     a=lambda href,t,ext=False:f'<a href="{href}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{t}</a>'
     return f'''<footer class="sfx{" sf-hasbar" if bar else ""}" aria-label="Site footer">
   <div class="sf-note"><figure class="sf-slip"><blockquote><p>The best time to start investing was years ago. The second best time is today. <em>Time is your biggest asset.</em></p></blockquote></figure></div>
@@ -18,9 +18,11 @@ def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz S
     </div>
     <div class="sf-bot"><span class="sf-num" aria-hidden="true">•••• •••• •••• 2026</span><img src="{r}footer/logo.svg" alt="" width="44" height="56"></div>
   </div>
-  <div class="sf-candles"></div>
+  {MARK(r) if mark=='pile' else '<div class="sf-candles"></div>'}
   <div class="sf-fine"><p>{disc}</p><p class="sf-c">© 2026 {copy}</p></div>
 </footer>'''
+# Dec 18 (launch): School pages are back on STONKZZ with the money pile in front; Daily keeps the candles (apply_daily passes mark='candles')
+MARK=lambda r:f'<div class="sf-mark" aria-hidden="true"><div class="sf-wm">STONKZZ</div><picture class="sf-pile"><source media="(max-width:760px)" srcset="{r}footer/pile-phone.webp"><img src="{r}footer/pile-desk.webp" alt="" width="3200" height="740" loading="lazy" decoding="async"></picture></div>'
 def disc_of(s):
     m=re.search(r'<p class="disc">(.*?)©',s,re.S)
     if m: return m.group(1).strip()
@@ -28,7 +30,7 @@ def disc_of(s):
     if m: return m.group(1).strip()
     return "Educational content only. Nothing on this site is investment advice. No claims of guaranteed financial outcomes."
 pages={
- 'index.html':dict(r='',home='#',pf='<a href="#" data-pending="The Personal Finance page">Personal Finance Mastery</a>',sm='<a href="#" data-pending="The Stock Market page">A to Z of the Stock Market</a>'),
+ 'index.html':dict(r='',home='#',pf='<a href="personal-finance/">Personal Finance Mastery</a>',sm='<a href="stock-market/">A to Z of the Stock Market</a>'),
  'personal-finance/index.html':dict(r='../',home='../',pf='<a href="#top">Personal Finance Mastery</a>',sm='<a href="../stock-market/">A to Z of the Stock Market</a>',bar=True),
  'stock-market/index.html':dict(r='../',home='../',pf='<a href="../personal-finance/">Personal Finance Mastery</a>',sm='<a href="#top">A to Z of the Stock Market</a>',bar=True),
 }
@@ -40,8 +42,7 @@ def run():
       s=s[:i]+footer(c['r'],c['home'],c['pf'],c['sm'],disc,c.get('bar',False))+s[j:]
       link=f'<link rel="stylesheet" href="{c["r"]}footer/footer.css">'
       if 'footer/footer.css' not in s: s=s.replace('</head>',link+'\n</head>',1)
-      js=f'<script src="{c["r"]}footer/candles.js" defer></script>'
-      if 'footer/candles.js' not in s: s=s.replace('</body>',js+'\n</body>',1)
+      s=s.replace(f'<script src="{c["r"]}footer/candles.js" defer></script>\n','')  # pile, not candles, on the School pages
       open(f,'w').write(s);print(f,'ok',disc[:60])
 
 if __name__=='__main__': run()
