@@ -21,8 +21,8 @@ def footer(r,home,pf,sm,disc,bar=False,brand='School',daily=None,copy='Stonkzz S
   {MARK(r) if mark=='pile' else '<div class="sf-candles"></div>'}
   <div class="sf-fine"><p>{disc}</p><p class="sf-c">© 2026 {copy}</p>{REG if copy=='Stonkzz School' else ''}</div>
 </footer>'''
-# Dec 18 (client feedback): company name and registered office from the Terms (CIN to add when the client sends it)
-REG='<p class="sf-reg">Stonkzz School Private Limited · Registered office: 106/120, Varnapuram, 5th Street, Bhavani, Erode, Tamil Nadu 638301 · GSTIN 33ABUCS6671F1ZU</p>'
+# Dec 18 (client feedback): company name and registered office from the Terms
+REG='<p class="sf-reg">Stonkzz School Private Limited · Registered office: 106/120, Varnapuram, 5th Street, Bhavani, Erode, Tamil Nadu 638301 · CIN U85499TZ2026PTC040325 · GSTIN 33ABUCS6671F1ZU</p>'
 # Dec 18 (launch): School pages are back on STONKZZ with the money pile in front; Daily keeps the candles (apply_daily passes mark='candles')
 MARK=lambda r:f'<div class="sf-mark" aria-hidden="true"><div class="sf-wm">STONKZZ</div><picture class="sf-pile"><source media="(max-width:760px)" srcset="{r}footer/pile-phone.webp"><img src="{r}footer/pile-desk.webp" alt="" width="3200" height="740" loading="lazy" decoding="async"></picture></div>'
 def disc_of(s):
