@@ -11,6 +11,11 @@ PAGES = [  # (slug, h1 id in source, nav label, <title>)
   ('privacy-policy', 'privacy-policy', 'Privacy Policy', 'Privacy Policy'),
   ('refund-policy', 'refund-and-cancellation-policy', 'Refund Policy', 'Refund and Cancellation Policy'),
 ]
+# app pages (19 Dec 2026, for Google Play): our own text in app-src/<slug>.html, not from the client's doc
+APP_PAGES = [  # (slug, nav label, <title>, h1)
+  ('app-privacy', 'App Privacy', 'Stonkzz School App Privacy Policy', 'App Privacy Policy'),
+  ('delete-account', 'Delete account', 'Delete your Stonkzz School account', 'Delete your account'),
+]
 
 # split the doc at its real <h1>s (the doc has a few empty ones between sections)
 parts = {}
@@ -93,6 +98,9 @@ th,td{{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px so
 th{{font:700 .82rem 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;color:var(--ink2);background:var(--paper2)}}
 tr:last-child td{{border-bottom:0}}
 td:first-child{{font-weight:600;width:34%}}
+mark.todo{{background:#FFE58A;color:var(--ink);padding:2px 6px;border-radius:6px;font-weight:600}}
+a.btn{{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font:700 1rem/1 'Bricolage Grotesque',sans-serif;padding:15px 22px;border-radius:999px;margin:6px 0 4px}}
+a.btn:hover{{background:var(--g);color:#fff}}
 .end{{max-width:880px;margin:22px auto 0;color:#9c9c95;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}}
 .end a{{color:#cfd2cb;text-decoration:none}}
 .end a:hover{{color:var(--g2)}}
@@ -124,10 +132,12 @@ td:first-child{{font-weight:600;width:34%}}
 </html>
 '''
 
-for slug, hid, label, title in PAGES:
-    h1, body = parts[hid]
-    tabs = ''.join(f'<a href="../{s}/"' + (' aria-current="page"' if s == slug else '') + f'>{l}</a>' for s, _, l, _ in PAGES)
-    out = TPL.format(title=title, tabs=tabs, h1=h1, body=linkify(body).strip())
+NAV = [(s, l) for s, _, l, _ in PAGES] + [(s, l) for s, l, _, _ in APP_PAGES]
+JOBS = [(slug, title, h1, linkify(body)) for slug, hid, label, title in PAGES for h1, body in [parts[hid]]]
+JOBS += [(slug, title, h1, (ROOT/'app-src'/f'{slug}.html').read_text(encoding='utf8')) for slug, label, title, h1 in APP_PAGES]
+for slug, title, h1, body in JOBS:
+    tabs = ''.join(f'<a href="../{s}/"' + (' aria-current="page"' if s == slug else '') + f'>{l}</a>' for s, l in NAV)
+    out = TPL.format(title=title, tabs=tabs, h1=h1, body=body.strip())
     d = ROOT/slug; d.mkdir(exist_ok=True)
     (d/'index.html').write_text(out, encoding='utf8')
     print(slug, len(out))
