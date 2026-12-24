@@ -1845,6 +1845,13 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .hero-v .hero-ctas{order:4;width:100%;justify-content:center}
   .hero-v .hx-facts{order:5;text-wrap:balance}
 }
+/* 24 Dec (user): better text alignment. Each half of the heading is one full line, as wide as the video; the paragraph fills the same width in even lines */
+@media (max-width:760px){
+  .stock-market .hero-v h1{font-size:clamp(20px,7vw,46px)!important;line-height:1.16;letter-spacing:-.03em}
+  .stock-market .hero-v h1 span{white-space:nowrap;width:auto;padding-right:0}
+  .stock-market .hero-v .lead{max-width:none;width:100%;font-size:clamp(14.5px,4.1vw,18px)!important;line-height:1.6;text-wrap:balance}
+  .hx-facts .fx-br{display:block;height:0;overflow:hidden}
+}
 </style>
 <style>
 /* Dec 18 feedback: easier to read on phones and outdoors (greys lifted, same look) */
@@ -1890,7 +1897,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
           <a class="btn btn-green" href="#enroll" data-buy="hero">Buy now for ₹5,000 <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
         </div>
-        <p class="hx-facts" data-r>15 market skills · 81 lessons · Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
+        <p class="hx-facts" data-r>15 market skills · 81 lessons<span class="fx-br"> · </span>Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
       </div>
       <div class="hx-vid" data-shape="wide" data-r>
         <video data-trailer data-seg="14,16.8" src="assets/mentor.mp4#t=14" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="A to Z of the Stock Market trailer"></video>

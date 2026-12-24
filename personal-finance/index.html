@@ -1798,6 +1798,13 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .hero-v .hero-ctas{order:4;width:100%;justify-content:center}
   .hero-v .hx-facts{order:5;text-wrap:balance}
 }
+/* 24 Dec (user): better text alignment. Each half of the heading is one full line, as wide as the video; the paragraph fills the same width in even lines */
+@media (max-width:760px){
+  .personal-finance .hero-v h1{font-size:clamp(20px,7.3vw,46px)!important;line-height:1.16;letter-spacing:-.03em}
+  .personal-finance .hero-v h1 span{white-space:nowrap;width:auto;padding-right:0}
+  .personal-finance .hero-v .lead{max-width:none;width:100%;font-size:clamp(14.5px,4.5vw,19px)!important;line-height:1.6;text-wrap:balance}
+  .hx-facts .fx-br{display:block;height:0;overflow:hidden}
+}
 /* 24 Dec (user): close the empty gap between "Every one of these has an answer" and the answers wheel */
 /* 24 Dec (user, confirmed): less empty space here */
 .aw-sec{margin-top:-46vh;margin-top:-46svh}
@@ -1849,7 +1856,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <a class="btn btn-green" href="#enroll" data-buy="hero">Buy now for ₹3,000 <span class="arw">→</span></a>
         <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
       </div>
-      <p class="hx-facts" data-r>14 money skills · 76 lessons · Simple <span class="ta" lang="ta">தமிழ்</span> · Lifetime access</p>
+      <p class="hx-facts" data-r>14 money skills · 76 lessons<span class="fx-br"> · </span>Simple <span class="ta" lang="ta">தமிழ்</span> · Lifetime access</p>
     </div>
     <div class="hx-vid" data-shape="wide" data-r>
       <img class="hx-still" src="assets/mentor.webp" alt="Prasanna Priyan with a laptop, on the green Stonkzz set" width="1100" height="894" fetchpriority="high">
