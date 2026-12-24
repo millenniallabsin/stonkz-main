@@ -1779,7 +1779,7 @@ window.SZ = {
     "mentor": "assets/mentor.webp"
   },
   "course": "A to Z of the Stock Market",
-  "price": "",
+  "price": "₹5,000",
   "final": "",
   "buyNow": true,
   "includes": [
@@ -1793,15 +1793,37 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 </script>
 <link rel="stylesheet" href="../footer/footer.css">
 <style>
-/* Dec 18 launch: no price yet, the card says when it opens and every buy button goes to the waitlist */
-#enroll .dcard .price small{display:block;font:600 12px/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;color:#cfd6cc;-webkit-text-fill-color:#cfd6cc;margin-bottom:10px}
-</style>
-<style>
 /* 24 Dec go-live check: தமிழ் stays on its line in the stat tile, the full stop after "stock" isn't clipped, card labels are readable on phones */
 .dstats span .ta{display:inline!important;font-size:inherit;color:inherit}
 h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 @media (max-width:900px){h1 .silver{width:auto}}
 @media (max-width:700px){.dfoot small{font-size:10.5px}}
+/* 24 Dec (user): buying page. The app's programme card (border, art) carries the name and the price */
+.dcard.pgcard{aspect-ratio:332/393;width:100%;max-width:420px;margin:0 auto;border-radius:24px;background:#07140c url(assets/program-base.webp) center/100% 100% no-repeat}
+.pgcard .gl{display:none}
+.modal-box.sm{display:block!important} /* phones were hiding this pop-up */
+.pgcard .pg-art{position:absolute;left:50%;top:7.5%;transform:translateX(-50%);width:87%;height:auto}
+.pgcard .pg-txt{position:absolute;left:7.5%;right:7.5%;bottom:7%}
+.pgcard h3{font:800 clamp(22px,2.1vw,28px)/1.05 var(--title);letter-spacing:-.01em;margin:0 0 7px;color:#f4f2e6}
+.pgcard p{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:#b9c6bc}
+.pg-price{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(47,211,107,.28);padding-top:13px}
+.pg-price b{font:800 clamp(34px,3.2vw,44px)/1 var(--title);letter-spacing:-.035em;color:#fff}
+.pg-price span{font-size:13px;line-height:1.35;color:#b9c6bc}
+.dcard-col{text-align:center}.dcard-col .pgcard{text-align:left}
+/* 24 Dec: the same empty gap closed between "Same market" and "Every stage" */
+.ch-sec{margin-top:-34vh;margin-top:-34svh}
+@media (max-width:900px){.ch-sec{margin-top:-38vh;margin-top:-38svh}}
+@media (prefers-reduced-motion:reduce){.ch-sec{margin-top:0}}
+/* 24 Dec (user): on phones the video sits right below the heading, and the whole first screen is centred */
+@media (max-width:900px){
+  .hero-v .hx-grid{display:flex!important;flex-direction:column;align-items:center;gap:0;text-align:center}
+  .hero-v .hx-copy{display:contents}
+  .hero-v h1{order:1;width:100%;margin:0 0 22px;text-wrap:balance}
+  .hero-v .hx-vid{order:2;margin:0 0 24px}
+  .hero-v .lead{order:3;margin:0 auto 24px;text-wrap:balance}
+  .hero-v .hero-ctas{order:4;width:100%;justify-content:center}
+  .hero-v .hx-facts{order:5;text-wrap:balance}
+}
 </style>
 <style>
 /* Dec 18 feedback: easier to read on phones and outdoors (greys lifted, same look) */
@@ -1817,7 +1839,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 </style>
 </head>
 <body class="stock-market">
-<a class="skip" href="#enroll">Skip to the waitlist</a>
+<a class="skip" href="#enroll">Skip to the price</a>
 <div class="atmos" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
@@ -1827,7 +1849,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       <a class="hide-md" href="#syllabus">What you learn</a>
       <a class="hide-md" href="#play">Try a lesson</a>
       <a href="#faq">FAQs</a>
-      <a class="btn btn-green btn-sm" href="#join" data-waitlist="nav">Join the waitlist</a>
+      <a class="btn btn-green btn-sm" href="#enroll" data-buy="nav">Buy now</a>
     </nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -1844,7 +1866,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <h1 data-r><span class="silver">Go beyond buying a stock.</span> <span class="pay">Learn how to evaluate one.</span></h1>
         <p class="lead" data-r>How the market works, how to study a business, how to read a chart and how to manage risk. Taught in simple <span class="ta">தமிழ்</span>, step by step.</p>
         <div class="hero-ctas" data-r>
-          <a class="btn btn-green" href="#join" data-waitlist="hero">Join the waitlist <span class="arw">→</span></a>
+          <a class="btn btn-green" href="#enroll" data-buy="hero">Buy now for ₹5,000 <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
         </div>
         <p class="hx-facts" data-r>15 market skills · 81 lessons · Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
@@ -1907,7 +1929,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       </div>
       <div class="sx-end">
         <h2><span class="silver">Same market. Now you have a process.</span> <span class="pay">That&rsquo;s what you build here.</span></h2>
-        <a class="btn btn-green" href="#join" data-waitlist="process">Build your process <span class="arw">→</span></a>
+        <a class="btn btn-green" href="#enroll" data-buy="process">Build your process <span class="arw">→</span></a>
       </div>
     </div>
   </div>
@@ -1958,7 +1980,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       <div class="fit-y"><h3>A good fit if you…</h3><ul><li>have your money basics sorted and want to learn the market properly</li><li>opened a demat account but can't explain your own trades</li><li>want both business analysis and chart reading, not just one</li><li>are ready to study risk and psychology, not only patterns</li></ul></div>
       <div class="fit-n"><h3>Probably not if you…</h3><ul><li>want stock calls, tips or trading signals</li><li>expect a fixed income or guaranteed returns</li><li>are starting from zero with money; begin with budgeting and savings first</li></ul></div>
     </div>
-    <div class="c-cta" data-r><a class="btn btn-green" href="#join" data-waitlist="evaluate">Start evaluating <span class="arw">→</span></a></div>
+    <div class="c-cta" data-r><a class="btn btn-green" href="#enroll" data-buy="evaluate">Start evaluating <span class="arw">→</span></a></div>
   </div>
 </section>
 
@@ -1975,10 +1997,10 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <li><b>02</b>Unlimited attempts, with the reason behind every answer</li>
         <li><b>03</b>Score 60 out of 100 to earn your certificate of completion</li>
       </ul>
-      <a class="btn btn-green" href="#join" data-waitlist="unlock" data-r style="margin-top:26px">Unlock all 15 skills <span class="arw">→</span></a>
+      <a class="btn btn-green" href="#enroll" data-buy="unlock" data-r style="margin-top:26px">Unlock all 15 skills <span class="arw">→</span></a>
       <div class="after-play" role="status">
         <p>That's one skill of fifteen. The rest are waiting.</p>
-        <a class="btn btn-green btn-sm" href="#join" data-waitlist="play">Keep learning <span class="arw">→</span></a>
+        <a class="btn btn-green btn-sm" href="#enroll" data-buy="play">Keep learning <span class="arw">→</span></a>
       </div>
     </div>
     <div class="phone" data-r>
@@ -2002,7 +2024,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <p class="role">Founder, Stonkzz and Stonkzz School · Holds the NISM Series XV (Research Analyst) certification. Not a SEBI-registered Research Analyst.</p>
         <p class="lead">Prasanna explains markets in plain <span class="ta">தமிழ்</span>, with Indian examples and the trade-offs left in. He doesn't give tips or calls, and he doesn't promise returns. He teaches the reasoning, in the right order, so the decision stays yours.</p>
         <div class="m-ctas">
-          <a class="btn btn-green" href="#join" data-waitlist="mentor">Learn with Prasanna <span class="arw">→</span></a>
+          <a class="btn btn-green" href="#enroll" data-buy="mentor">Learn with Prasanna <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch Stonkzz on YouTube ↗</a>
         </div>
       </div>
@@ -2023,26 +2045,26 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 <section class="sec intro" id="enroll">
   <div class="wrap">
     <div class="c-head">
-      <h2 data-r><span class="silver">Opens January 2027.</span> <span class="pay">Be the first in.</span></h2>
-      <p class="lead" data-r>Join the waitlist and you&rsquo;ll hear from us the day it opens. Everything you learn here stays yours for a lifetime, with every update.</p>
+      <h2 data-r><span class="silver">One price.</span> <span class="pay">Everything included.</span></h2>
+      <p class="lead" data-r>Pay once. Everything you learn here stays yours for a lifetime, with every update.</p>
     </div>
     <div class="buy3">
       <div class="dcard-col" data-r>
         <div class="dstage">
-          <div class="dcard" data-dcard>
+          <div class="dcard pgcard" data-dcard>
             <svg class="gl" aria-hidden="true"></svg>
             <div class="holo" aria-hidden="true"></div><div class="glare" aria-hidden="true"></div>
-            <div class="din">
-              <div class="drow"><span class="dlogo"><img src="assets/logo.svg" alt="" width="27" height="34">Stonkzz <span>School</span></span><svg class="ctless" viewBox="0 0 24 24" fill="none" stroke="#dfe6dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5c2.5 4 2.5 10 0 14"/><path d="M12 3c3.5 5.5 3.5 12.5 0 18"/><path d="M4 8c1.2 2.5 1.2 5.5 0 8"/></svg></div>
-              <div class="dchips" aria-hidden="true"><i class="chip"></i></div>
-              <div class="price"><small>Opens</small>Jan 2027</div>
-              <div class="dfoot"><div><small>Access</small><b>A to Z of the Stock Market</b></div><div class="dvalid"><small>Valid</small><b>Lifetime</b></div></div>
+            <img class="pg-art" src="assets/program-art.webp" alt="" loading="lazy">
+            <div class="pg-txt">
+              <h3>A to Z of the Stock Market</h3>
+              <p>15 market skills · 81 lessons · with Prasanna</p>
+              <div class="pg-price"><b>₹5,000</b><span>Total price, GST included.<br>Lifetime access.</span></div>
             </div>
           </div>
         </div>
-        <p class="dday">Free to join. <b>No payment now.</b></p>
-        <a class="btn btn-green dbtn" href="#join" data-waitlist="card">Join the waitlist <span class="arw">→</span></a>
-        <div class="secure"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Takes a minute · your details stay with Stonkzz School</div>
+        <p class="dday">That's about <b>₹14 a day</b> for one year. After that, it's still yours.</p>
+        <a class="btn btn-green dbtn" href="#enroll" data-enroll data-buy="card">Buy now <span class="arw">→</span></a>
+        <div class="secure"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure payment · one-time · 7-day refund policy</div>
       </div>
       <div class="dside" data-r>
         <h3>Everything you get</h3>
@@ -2059,10 +2081,16 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
           <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><a href="../legal/refund-policy/" style="color:var(--green);font-weight:600">7-day refund policy</a> · support inside the app</span></li>
         </ul>
         <details class="after-pay">
-          <summary>What happens after you join?<i class="pl" aria-hidden="true"></i></summary>
-          <p>You’ll hear from us the day Stonkzz School opens in January 2027, with the price and how to start. Once you’re in, all 81 lessons open the same day.</p>
+          <summary>What happens after you pay?<i class="pl" aria-hidden="true"></i></summary>
+          <p>Open the Stonkzz School app or the website and log in with the phone number you paid with. All 81 lessons open the same day.</p>
         </details>
       </div>
+    </div>
+    <div class="dcmp" data-r>
+      <p class="dcmp-h">Costs less than a year of weekend food orders.</p>
+      <div class="dbar tea" style="--w:100%"><span>One ₹250 food order a week <em>₹250 × 52 weeks</em></span><b>₹13,000</b><i></i></div>
+      <div class="dbar" style="--w:38.5%"><span>A to Z of the Stock Market <em>once, and it's yours for a lifetime</em></span><b>₹5,000</b><i></i></div>
+      <p class="fine">Keep the Sunday biryani. This is about what you do with the rest.</p>
     </div>
   </div>
 </section>
@@ -2077,8 +2105,8 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <details id="faq-tips"><summary>Do you give stock tips?</summary><div class="a">No. It teaches you how to study a company, read a chart and manage risk. No buy or sell calls, no personal investment advice, and nobody honest can promise returns.</div></details>
         <details id="faq-demat"><summary>Do I need a demat account?</summary><div class="a">No. Nothing here needs a live account or real money; the practice exercises and paper-trading lessons work without one. Part 2 walks you through opening an account when you're ready.<br><br><span style="font-size:13px;color:var(--muted2)">Disclosure: Stonkzz School is associated with Zerodha as an Authorised Person. You learn how to compare brokers objectively; you're free to use any broker you choose.</span></div></details>
         <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 14 practice games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
-        <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Stonkzz School opens in January 2027, and the waitlist hears first. Once you’re in, all your lessons open the same day. Access is lifetime, and updates are included.</div></details>
-        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">The price comes out when Stonkzz School opens in January 2027. <a href="#join" data-waitlist="faq" style="color:var(--green);font-weight:600">Join the waitlist</a> and you&rsquo;ll hear it first. Refunds follow our <a href="../legal/refund-policy/">7-day refund policy</a>.</div></details>
+        <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Straight after you pay. Log in to the app with the same phone number and start. Access is lifetime, and updates are included.</div></details>
+        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">It’s ₹5,000 once, with GST included. There’s nothing more to pay later. Refunds follow our <a href="../legal/refund-policy/">7-day refund policy</a>.</div></details>
       </div>
       <p class="faq-more" data-r>Still have a question? Write to <a href="mailto:contact@stonkzzschool.com?subject=Question%20about%20A%20to%20Z%20of%20the%20Stock%20Market">contact@stonkzzschool.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
     </div>
@@ -2106,7 +2134,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 
 <div class="pill" aria-hidden="true">
   <div><small>Stonkzz School</small><strong>A to Z of the Stock Market</strong></div>
-  <a class="btn btn-green" href="#join" data-waitlist="bar" tabindex="-1">Join the waitlist <span class="arw">→</span></a>
+  <a class="btn btn-green" href="#enroll" data-buy="bar" tabindex="-1">Buy now <span class="arw">→</span></a>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Dialog"><div class="modal-box" id="modal-box"></div></div>
@@ -2562,7 +2590,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       if(C.checkoutUrl && !C.final){ location.href = C.checkoutUrl; return; }
       var items = (C.includes || []).map(function(t){ return '<li>' + (C.check || '') + '<span>' + t + '</span></li>'; }).join('');
       if(!C.checkoutUrl){
-        open('<span class="tag gold">Checkout being set up</span><h3>' + C.course + ' · ' + C.price + '</h3><ul class="sum">' + items + '</ul><p>The payment link goes live soon. For anything now, write to ' + mail + '.</p><button type="button" class="btn btn-white" data-close>Okay</button>', true);
+        open('<span class="tag gold">Checkout opens soon</span><h3>' + C.course + ' · ' + C.price + '</h3><ul class="sum">' + items + '</ul><p>The payment link goes live soon. For anything now, write to ' + mail + '.</p><button type="button" class="btn btn-white" data-close>Okay</button>', true);
         return;
       }
       open('<span class="tag green">Step 1 of 2 · Review</span><h3>' + C.course + '</h3><ul class="sum">' + items + '</ul>' +
@@ -2643,6 +2671,5 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 })();
 </script>
 <script src="../js/stz-track.js" data-site="courses" defer></script>
-<script src="../js/waitlist.js" defer></script>
 </body>
 </html>
