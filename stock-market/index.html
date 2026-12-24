@@ -1856,8 +1856,21 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 /* 24 Dec evening (user): tighter gaps between sections, brighter hero line, trailer placeholder, fuller phone background */
 .stock-market{--sec:clamp(36px,4vw,56px)}
 #faq-sec{padding-top:var(--sec)}
+/* 24 Dec (user): the phone's wave pattern and rupee ring on desktop too, in landscape */
+@media (min-width:901px){
+  .hx-bg{--rc:9.6vh;--rs:min(150px,15.5vh);--rx:76px;background:url(assets/hero-waves-wide.webp) top center/cover no-repeat}
+  .hb-ring{width:calc(var(--rs)*1.34);right:calc(var(--rx) - var(--rs)*.67);top:calc(var(--rc) - var(--rs)*.67);margin-top:0;border:2px dashed rgba(67,242,124,.42)}
+  .hb-ring.r2{width:var(--rs);right:calc(var(--rx) - var(--rs)*.5);top:calc(var(--rc) - var(--rs)*.5);margin-top:0;border:1px solid rgba(124,245,162,.5);box-shadow:inset 0 0 0 8px rgba(37,224,101,.07),inset 0 0 0 9px rgba(124,245,162,.26),0 0 60px rgba(37,224,101,.18)}
+  .hb-rs{display:block!important;width:var(--rs);height:var(--rs);right:calc(var(--rx) - var(--rs)*.5);top:calc(var(--rc) - var(--rs)*.5);background:url(assets/hero-rupee.webp) center/auto 50% no-repeat}
+}
+@media (min-width:901px) and (max-width:1400px){.hx-bg{--rs:min(92px,12vh);--rx:54px}}
+@media (min-width:901px) and (max-width:1260px){.hx-bg{--rc:17vh;--rs:min(106px,12vh);--rx:70px}}
+@media (min-width:901px) and (max-width:1260px) and (max-height:720px){.hb-ring,.hb-rs{display:none!important}}
 @media (max-width:350px){.nav .btn-sm{padding-left:11px;padding-right:11px;font-size:13px}.nav .wrap{gap:8px;padding-left:14px;padding-right:14px}}
 .sfx.sf-hasbar .sf-note{padding-top:clamp(32px,4.4vw,60px)}
+.hx-sound{display:inline-flex;align-items:center;gap:7px;right:auto;left:12px}
+.hx-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hx-sound .s-on,.hx-sound.on .s-off{display:none}.hx-sound.on .s-on{display:inline}
 .hero-v .lead{color:#E2E5DD;text-wrap:balance}
 @media (min-width:901px){.stock-market .hero-v{min-height:78vh;min-height:78svh;padding-bottom:20px}}
 @media (max-width:900px){.stock-market .hero-v{min-height:0;padding-top:146px;padding-bottom:12px}}
@@ -1870,9 +1883,9 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .hx-bg{background:url(assets/hero-waves.webp) top center/100% auto no-repeat}
   .hero-v .lead,.hero-v .hero-ctas,.hero-v .hx-facts{position:relative;z-index:2} /* the video shadow was dimming this text */
   /* rings in the top right with the rupee inside, clear of the button above and the heading below */
-  .hb-ring{width:148px;right:-24px;top:16px;margin-top:0;border:2px dashed rgba(67,242,124,.42)}
-  .hb-ring.r2{width:112px;right:-6px;top:34px;margin-top:0;border:1px solid rgba(124,245,162,.5);box-shadow:inset 0 0 0 7px rgba(37,224,101,.07),inset 0 0 0 8px rgba(124,245,162,.26),0 0 44px rgba(37,224,101,.16)}
-  .hb-rs{display:block!important;width:112px;height:112px;right:-6px;top:34px;background:url(assets/hero-rupee.webp) 50% 74%/auto 52px no-repeat}
+  .hb-ring{width:134px;right:0;top:26px;margin-top:0;border:2px dashed rgba(67,242,124,.42)}
+  .hb-ring.r2{width:106px;right:14px;top:40px;margin-top:0;border:1px solid rgba(124,245,162,.5);box-shadow:inset 0 0 0 7px rgba(37,224,101,.07),inset 0 0 0 8px rgba(124,245,162,.26),0 0 44px rgba(37,224,101,.16)}
+  .hb-rs{display:block!important;width:106px;height:106px;right:14px;top:40px;background:url(assets/hero-rupee.webp) center/auto 48px no-repeat}
 }
 @media (max-width:760px){.stock-market .hero-v .lead{font-size:clamp(14px,4vw,17px)!important;line-height:1.55}}
 </style>
@@ -1924,7 +1937,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       </div>
       <div class="hx-vid" data-shape="wide" data-r>
         <video data-trailer data-seg="14,16.8" src="assets/mentor.mp4#t=14" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="A to Z of the Stock Market trailer"></video>
-        <button type="button" class="hx-sound" data-unmute aria-label="Turn sound on">Tap for sound</button>
+        <button type="button" class="hx-sound" data-unmute aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="s-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="s-off" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Tap for sound</span></button>
       </div>
     </div>
   </div>
@@ -2400,7 +2413,16 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   /* hero trailer: sound on demand */
   var tv0 = $('[data-trailer]'), seg = tv0 && tv0.dataset.seg ? tv0.dataset.seg.split(',').map(Number) : null;
   if(tv0 && seg){ var toStart = function(){ if(tv0.muted && (tv0.currentTime < seg[0] || tv0.currentTime > seg[1])) tv0.currentTime = seg[0]; }; tv0.addEventListener('loadedmetadata', toStart); tv0.addEventListener('play', toStart); if(tv0.readyState >= 1) toStart(); tv0.addEventListener('timeupdate', function(){ if(tv0.muted && tv0.currentTime >= seg[1]) { tv0.currentTime = seg[0]; tv0.play(); } }); tv0.addEventListener('ended', function(){ if(tv0.muted){ tv0.currentTime = seg[0]; tv0.play(); } }); }
-  $$('[data-unmute]').forEach(function(b){ b.addEventListener('click', function(){ var v = $('[data-trailer]'); if(!v) return; v.muted = false; v.controls = true; v.currentTime = seg ? seg[0] : 0; v.play(); b.classList.add('off'); }); });
+  /* plays by itself, muted; the only control is the sound button. If a phone blocks autoplay, it starts on the first touch or scroll */
+  if(tv0){
+    var sb = $('[data-unmute]');
+    var snd = function(on){ tv0.muted = !on; if(sb){ sb.classList.toggle('on', on); sb.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); $('span', sb).textContent = on ? 'Mute' : 'Tap for sound'; } };
+    var go = function(){ if(reduce && tv0.muted) return; var pr = tv0.play(); if(pr && pr.catch) pr.catch(function(){}); };
+    if(sb) sb.addEventListener('click', function(){ var on = tv0.muted; if(on) tv0.currentTime = seg ? seg[0] : 0; snd(on); go(); });
+    tv0.addEventListener('ended', function(){ snd(false); tv0.currentTime = seg ? seg[0] : 0; go(); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) go(); else tv0.pause(); }); }, { threshold: .15 }).observe(tv0);
+    ['touchstart', 'pointerdown', 'scroll'].forEach(function(n){ addEventListener(n, function(){ if(tv0.paused && tv0.getBoundingClientRect().bottom > 0) go(); }, { passive: true, once: true }); });
+  }
   if(reduce){ var tv = $('[data-trailer]'); if(tv){ tv.removeAttribute('autoplay'); tv.pause(); tv.controls = true; } }
 
   /* ---------- syllabus sphere: dots on a sphere, the 6 stages orbit it; drag to spin ---------- */
