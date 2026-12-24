@@ -1805,6 +1805,25 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .personal-finance .hero-v .lead{max-width:none;width:100%;font-size:clamp(14.5px,4.5vw,19px)!important;line-height:1.6;text-wrap:balance}
   .hx-facts .fx-br{display:block;height:0;overflow:hidden}
 }
+/* 24 Dec evening (user): tighter gaps between sections, brighter hero line, trailer placeholder, fuller phone background */
+.personal-finance{--sec:clamp(36px,4vw,56px)}
+#faq-sec{padding-top:var(--sec)}
+.sfx.sf-hasbar .sf-note{padding-top:clamp(32px,4.4vw,60px)}
+.hero-v .lead{color:#E2E5DD;text-wrap:balance}
+@media (min-width:901px){.personal-finance .hero-v{min-height:78vh;min-height:78svh;padding-bottom:20px}}
+@media (max-width:900px){.personal-finance .hero-v{min-height:0;padding-top:104px;padding-bottom:12px}}
+.hx-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:#fff}
+.hx-play i{width:clamp(56px,5.4vw,76px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(7,12,9,.62);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 8px rgba(37,224,101,.14),0 10px 30px rgba(0,0,0,.5);transition:transform .3s,background .3s}
+.hx-play i:before{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.hx-play:hover i{transform:scale(1.06);background:rgba(18,168,69,.85)}
+.hx-play span{position:absolute;left:14px;bottom:12px;font:600 13px/1 var(--body);padding:9px 13px;border-radius:99px;background:rgba(7,7,8,.7);border:1px solid rgba(255,255,255,.22)}
+@media (max-width:900px){
+  .hx-bg{background:url(assets/hero-waves.webp) top center/100% auto no-repeat}
+  .hero-v .lead,.hero-v .hero-ctas,.hero-v .hx-facts{position:relative;z-index:2} /* the video shadow was dimming this text */
+  .hb-ring{width:206px;right:-74px;top:-42px;margin-top:0;border:2px dashed rgba(67,242,124,.5)}
+  .hb-ring.r2{width:146px;right:-44px;top:-12px;margin-top:0;border:1px solid rgba(124,245,162,.42);box-shadow:inset 0 0 0 9px rgba(37,224,101,.05),inset 0 0 0 10px rgba(124,245,162,.22),0 0 44px rgba(37,224,101,.14)}
+}
+@media (max-width:760px){.personal-finance .hero-v .lead{font-size:clamp(14px,4vw,17px)!important;line-height:1.55}}
 /* 24 Dec (user): close the empty gap between "Every one of these has an answer" and the answers wheel */
 /* 24 Dec (user, confirmed): less empty space here */
 .aw-sec{margin-top:-46vh;margin-top:-46svh}
@@ -1836,7 +1855,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       <a class="hide-md" href="#syllabus">What you learn</a>
       <a class="hide-md" href="#play">Try a lesson</a>
       <a href="#faq">FAQs</a>
-      <a class="btn btn-green btn-sm" href="#enroll" data-buy="nav">Buy now</a>
+      <a class="btn btn-green btn-sm" href="#enroll" data-buy="nav">Start today</a>
     </nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -1851,15 +1870,16 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
     <div class="hx-grid">
     <div class="hx-copy">
         <h1 data-r><span class="silver">From your first salary</span> <span class="pay">to your first financial plan.</span></h1>
-      <p class="lead" data-r>Budgeting, insurance, tax, credit and investing, taught in simple <span class="ta" lang="ta">தமிழ்</span> and in the order your life needs them.</p>
+      <p class="lead" data-r>Budgeting, insurance, tax, credit and investing, in simple <span class="ta" lang="ta">தமிழ்</span>.</p>
       <div class="hero-ctas" data-r>
-        <a class="btn btn-green" href="#enroll" data-buy="hero">Buy now for ₹3,000 <span class="arw">→</span></a>
+        <a class="btn btn-green" href="#enroll" data-buy="hero">Start growing <span class="arw">→</span></a>
         <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
       </div>
       <p class="hx-facts" data-r>14 money skills · 76 lessons<span class="fx-br"> · </span>Simple <span class="ta" lang="ta">தமிழ்</span> · Lifetime access</p>
     </div>
     <div class="hx-vid" data-shape="wide" data-r>
       <img class="hx-still" src="assets/mentor.webp" alt="Prasanna Priyan with a laptop, on the green Stonkzz set" width="1100" height="894" fetchpriority="high">
+      <button type="button" class="hx-play" data-video="trailer" data-label="Personal Finance Mastery trailer" aria-label="Play the trailer"><i aria-hidden="true"></i><span>Trailer coming soon</span></button>
     </div>
     </div>
   </div>
@@ -2190,7 +2210,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 
 <div class="pill" aria-hidden="true">
   <div><small>Stonkzz School</small><strong>Personal Finance Mastery</strong></div>
-  <a class="btn btn-green" href="#enroll" data-buy="bar" tabindex="-1">Buy now <span class="arw">→</span></a>
+  <a class="btn btn-green" href="#enroll" data-buy="bar" tabindex="-1">Start today <span class="arw">→</span></a>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Dialog"><div class="modal-box" id="modal-box"></div></div>
