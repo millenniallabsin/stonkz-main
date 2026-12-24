@@ -1811,9 +1811,8 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 .pg-price span{font-size:13px;line-height:1.35;color:#b9c6bc}
 .dcard-col{text-align:center}.dcard-col .pgcard{text-align:left}
 /* 24 Dec: the same empty gap closed between "Same market" and "Every stage" */
-.ch-sec{margin-top:-34vh;margin-top:-34svh}
-@media (max-width:900px){.ch-sec{margin-top:-38vh;margin-top:-38svh}}
-@media (prefers-reduced-motion:reduce){.ch-sec{margin-top:0}}
+/* wider gap, 24 Dec. To close it: -34svh, and -40svh (PF) / -38svh (Stock) at max-width 900px */
+.ch-sec{margin-top:16vh;margin-top:16svh}
 /* 24 Dec (user): on phones the video sits right below the heading, and the whole first screen is centred */
 @media (max-width:900px){
   .hero-v .hx-grid{display:flex!important;flex-direction:column;align-items:center;gap:0;text-align:center}
