@@ -1778,6 +1778,8 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .dside .incl{margin:24px 0}
 }
 @media (max-width:900px){.buy3{max-width:420px}}
+.dcard-col .dday,.dstats span,.dside .incl span{text-wrap:balance}
+@media (max-width:420px){.pgcard h3{font-size:clamp(20px,5.9vw,24px);white-space:nowrap}.dcard-col .secure{gap:6px}}
 @media (min-width:901px) and (max-width:1100px){.dstats b{font-size:38px;margin-bottom:4px}.dstats span{font-size:14px}.dstats>div{padding:10px 16px}.dside .incl{margin:18px 0}}
 /* the 50-30-20 boxes always stay inside the card */
 .split{max-width:min(440px,100%)}.split span{flex:0 1 calc(var(--w) - 3px)}
@@ -1797,8 +1799,10 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .hero-v .hx-facts{order:5;text-wrap:balance}
 }
 /* 24 Dec (user): close the empty gap between "Every one of these has an answer" and the answers wheel */
-/* wider gap, 24 Dec. To close it: -34svh, and -40svh (PF) / -38svh (Stock) at max-width 900px */
-.aw-sec{margin-top:16vh;margin-top:16svh}
+/* 24 Dec (user, confirmed): less empty space here */
+.aw-sec{margin-top:-46vh;margin-top:-46svh}
+@media (max-width:900px){.aw-sec{margin-top:-40vh;margin-top:-40svh}}
+@media (prefers-reduced-motion:reduce){.aw-sec{margin-top:0}}
 </style>
 <style>/* Dec 18: mentor photo in the trailer frame until the Personal Finance trailer is ready */.hx-vid .hx-still{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}</style>
 <style>

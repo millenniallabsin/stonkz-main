@@ -1827,10 +1827,14 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   .dside .incl{margin:24px 0}
 }
 @media (max-width:900px){.buy3{max-width:420px}}
+.dcard-col .dday,.dstats span,.dside .incl span{text-wrap:balance}
+@media (max-width:420px){.pgcard h3{font-size:clamp(20px,5.9vw,24px);white-space:nowrap}.dcard-col .secure{gap:6px}}
 @media (min-width:901px) and (max-width:1100px){.dstats b{font-size:38px;margin-bottom:4px}.dstats span{font-size:14px}.dstats>div{padding:10px 16px}.dside .incl{margin:18px 0}}
 /* 24 Dec: the same empty gap closed between "Same market" and "Every stage" */
-/* wider gap, 24 Dec. To close it: -34svh, and -40svh (PF) / -38svh (Stock) at max-width 900px */
-.ch-sec{margin-top:16vh;margin-top:16svh}
+/* 24 Dec (user, confirmed): less empty space here */
+.ch-sec{margin-top:-34vh;margin-top:-34svh}
+@media (max-width:900px){.ch-sec{margin-top:-38vh;margin-top:-38svh}}
+@media (prefers-reduced-motion:reduce){.ch-sec{margin-top:0}}
 /* 24 Dec (user): on phones the video sits right below the heading, and the whole first screen is centred */
 @media (max-width:900px){
   .hero-v .hx-grid{display:flex!important;flex-direction:column;align-items:center;gap:0;text-align:center}
