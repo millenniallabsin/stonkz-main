@@ -30,7 +30,7 @@ function injectCSS(){ if(document.getElementById('css-g-ps')) return; const s=do
    Construction lines: [kind, ...] in original point indices. */
 const ROUNDS = [
   { pts:[100,118,133,112,130,153,130,112,122,131,110,90],
-    ctx:'Three peaks. Middle one higher. Then a break below the two troughs. Pivots from the course: 100→133→112→153→112→131→90.',
+    ctx:'Three peaks. Middle one higher. Then a break below the two troughs. Price points: 100→133→112→153→112→131→90.',
     opts:['Double Top','Head & Shoulders','Cup and Handle','Ascending Triangle'], ans:1,
     why:'Head and Shoulders. Two similar shoulders around a higher head, and the neckline break at the end confirms the reversal.',
     build:[ ['line',3,112,7,112,'ext','Neckline'], ['label',2,133,'Left shoulder'], ['label',5,153,'Head'], ['label',9,131,'Right shoulder'], ['dot',9.9,112] ] },
@@ -40,7 +40,7 @@ const ROUNDS = [
     why:'Double Top. The M shape, then a break below the middle trough turns an uptrend into a downtrend.',
     build:[ ['line',2,140,4,138,'seg','Two similar peaks'], ['line',3,112,6,112,'seg','Neckline'], ['dot',5.3,112] ] },
   { pts:[140,120,100,94,91,90,92,98,108,120,131,138,133,128,131,140,152],
-    ctx:'A decline, a long rounded recovery, a small pullback, a breakout. From the course: 140→100, rounded bottom to 90 and back to 138, handle to 128, breakout to 152.',
+    ctx:'A decline, a long rounded recovery, a small pullback, a breakout. Price points: 140→100, rounded bottom to 90 and back to 138, handle to 128, breakout to 152.',
     opts:['Double Bottom','Head & Shoulders','Cup and Handle','Rising Wedge'], ans:2,
     why:'Cup and Handle. The rounded U is the cup, the short dip before the breakout is the handle. A continuation pattern, ideally on rising volume.',
     build:[ ['curve',[2,3,4,5,6,7,8,9,10,11],-5,'Cup'], ['line',11,138,16,138,'seg','Rim'], ['bracket',11,14,'Handle'], ['dot',14.78,138] ] },
@@ -65,7 +65,7 @@ function densify(p){ const out=[]; for(let i=0;i<p.length-1;i++){ for(let k=0;k<
 
 SZ.register({
   id:'pattern-spotter', course:'sm', module:9, title:'Pattern Spotter', kind:'Spotter', badge:'wedge', order:10,
-  blurb:'Weeks of price draw live from the course pivots. Name the shape, then see the lines that prove it.',
+  blurb:'Weeks of price draw live, week by week. Name the shape, then see the lines that prove it.',
   mount(root, api){
     injectCSS();
     const {h}=api, inr=api.fmt.inr;
@@ -81,7 +81,7 @@ SZ.register({
     const legend=h('div',{class:'ps-legend',hidden:true}, h('i'), 'Gold dashes show how the pattern is built');
     const next=h('button',{class:'sz-btn ps-next',hidden:true},'Next chart');
     el.append(
-      h('p',{class:'sz-lede'},'Weeks of price draw live from the module’s pivot data. Name the shape inside twelve seconds. After each answer the construction lines appear, so you see why it is that pattern.'),
+      h('p',{class:'sz-lede'},'Weeks of price draw live on the chart. Name the shape inside twelve seconds. After each answer the construction lines appear, so you see why it is that pattern.'),
       h('div',{class:'sz-hud'}, h('div',{class:'sz-stat'},h('small',{},'Chart'),stRound), h('div',{class:'sz-stat'},h('small',{},'Streak'),stStreak), h('div',{class:'sz-stat'},h('small',{},'Score'),stEarn)),
       box, ctx, legend, opts, msg, why, h('div',{class:'sz-row'},next));
     root.append(el);
@@ -173,13 +173,13 @@ SZ.register({
       if(S.i+1<ROUNDS.length){ S.i++; startRound(); el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); return; }
       const n=ROUNDS.length, all=S.correct===n;
       api.done({ score:S.correct, max:n, badge:all, title: all?'Every pattern named':`${S.correct} of ${n} patterns named`,
-        text:'The last two are placed back to back on purpose. Both rise. One has a flat ceiling and reads bullish, the other converges and reads bearish. Telling them apart is the whole module.',
+        text:'The last two are placed back to back on purpose. Both rise. One has a flat ceiling and reads bullish, the other converges and reads bearish. Telling them apart is the whole skill.',
         stats:[['Named',`${S.correct} / ${n}`],['Best streak',S.best],['Score',inr(S.earn)]] });
     });
     const onKey=e=>{ if(api.session.dead||document.querySelector('.result')) return; if(/^[1-4]$/.test(e.key)&&!S.answered){ const b=opts.querySelector(`.sz-opt[data-i="${+e.key-1}"]`); if(b) b.click(); } };
     window.addEventListener('keydown',onKey);
     SZ._test=SZ._test||{}; SZ._test.patterns={ answer:(right=true)=>{ const r=ROUNDS[S.i]; const b=opts.querySelector(`.sz-opt[data-i="${right?r.ans:(r.ans+1)%4}"]`); b&&b.click(); }, next:()=>next.click(), skipTo:i=>{ S.i=i; startRound(); }, state:()=>({i:S.i,answered:S.answered,correct:S.correct}) };
-    api.guide({ eyebrow:"Module 9 \u00b7 TA: Chart Patterns", title:"Name the chart pattern", text:"Watch the price draw a shape, then pick the pattern\u2019s name.", onStart:startRound });
+    api.guide({ eyebrow:"Part 9 \u00b7 Chart patterns", title:"Name the chart pattern", text:"Watch the price draw a shape, then pick the pattern\u2019s name.", onStart:startRound });
     return { unmount(){ window.removeEventListener('resize',onResize); window.removeEventListener('keydown',onKey); } };
   }
 });

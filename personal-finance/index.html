@@ -1747,6 +1747,13 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
 /* Dec 18 launch: no price yet, the card says when it opens and every buy button goes to the waitlist */
 #enroll .dcard .price small{display:block;font:600 12px/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;color:#cfd6cc;-webkit-text-fill-color:#cfd6cc;margin-bottom:10px}
 </style>
+<style>
+/* 24 Dec go-live check: தமிழ் stays on its line in the stat tile, the full stop after "stock" isn't clipped, card labels are readable on phones */
+.dstats span .ta{display:inline!important;font-size:inherit;color:inherit}
+h1 .silver{width:max-content;max-width:none;padding-right:.08em}
+@media (max-width:900px){h1 .silver{width:auto}}
+@media (max-width:700px){.dfoot small{font-size:10.5px}}
+</style>
 <style>/* Dec 18: mentor photo in the trailer frame until the Personal Finance trailer is ready */.hx-vid .hx-still{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}</style>
 <style>
 /* Dec 18 feedback: easier to read on phones and outdoors (greys lifted, same look) */
@@ -2073,8 +2080,8 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
           <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><a href="../legal/refund-policy/" style="color:var(--green);font-weight:600">7-day refund policy</a> · support inside the app</span></li>
         </ul>
         <details class="after-pay">
-          <summary>What happens after you pay?<i class="pl" aria-hidden="true"></i></summary>
-          <p>Open the Stonkzz School app or the website and log in with the phone number you paid with. All 76 lessons open the same day.</p>
+          <summary>What happens after you join?<i class="pl" aria-hidden="true"></i></summary>
+          <p>You’ll hear from us the day Stonkzz School opens in January 2027, with the price and how to start. Once you’re in, all 76 lessons open the same day.</p>
         </details>
       </div>
     </div>
@@ -2091,7 +2098,7 @@ if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList
         <details id="faq-tips"><summary>Do you give stock tips?</summary><div class="a">No. Stonkzz School teaches you to manage money. No tips, no trading calls and no personal investment advice.</div></details>
         <details id="faq-phone"><summary>Can I learn on my phone?</summary><div class="a">Yes. Use the Stonkzz School app on Android or iPhone, or learn on the web, on up to 2 devices.</div></details>
         <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 13 practice games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
-        <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Straight after you pay. Log in to the app with the same phone number and start. Access is lifetime, and updates are included.</div></details>
+        <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Stonkzz School opens in January 2027, and the waitlist hears first. Once you’re in, all your lessons open the same day. Access is lifetime, and updates are included.</div></details>
         <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">The price comes out when Stonkzz School opens in January 2027. <a href="#join" data-waitlist="faq" style="color:var(--green);font-weight:600">Join the waitlist</a> and you&rsquo;ll hear it first. Refunds follow our <a href="../legal/refund-policy/">7-day refund policy</a>.</div></details>
       </div>
       <p class="faq-more" data-r>Still have a question? Write to <a href="mailto:contact@stonkzzschool.com?subject=Question%20about%20Personal%20Finance%20Mastery">contact@stonkzzschool.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
