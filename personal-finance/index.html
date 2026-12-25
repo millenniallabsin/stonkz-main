@@ -1811,20 +1811,21 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 #faq-sec{padding-top:var(--sec)}
 /* 24 Dec (user): the phone's wave pattern and rupee ring on desktop too, in landscape */
 @media (min-width:901px){
-  .hx-bg{--rc:10.5vh;--rs:min(176px,18.5vh);--rx:30px;background:url(assets/hero-waves-wide.webp) top center/cover no-repeat}
-  .hb-ring{width:calc(var(--rs)*1.34);right:calc(var(--rx) - var(--rs)*.67);top:calc(var(--rc) - var(--rs)*.67);margin-top:0;border:2px dashed rgba(67,242,124,.42)}
+  .hx-bg{--rc:calc(30px + 8vh);--rs:min(150px,17vh,8.4vw);--rx:calc(var(--rs)*.2);background:url(assets/hero-waves-wide.webp) top center/cover no-repeat}
+  .hb-ring{width:calc(var(--rs)*1.3);right:calc(var(--rx) - var(--rs)*.65);top:calc(var(--rc) - var(--rs)*.65);margin-top:0;border:2px dashed rgba(67,242,124,.42)}
   .hb-ring.r2{width:var(--rs);right:calc(var(--rx) - var(--rs)*.5);top:calc(var(--rc) - var(--rs)*.5);margin-top:0;border:1px solid rgba(124,245,162,.5);box-shadow:inset 0 0 0 8px rgba(37,224,101,.07),inset 0 0 0 9px rgba(124,245,162,.26),0 0 60px rgba(37,224,101,.18)}
   .hb-rs{display:block!important;width:var(--rs);height:var(--rs);right:calc(var(--rx) - var(--rs)*.5);top:calc(var(--rc) - var(--rs)*.5);background:url(assets/hero-rupee.webp) center/auto 50% no-repeat}
 }
-@media (min-width:901px) and (max-width:1400px){.hx-bg{--rs:min(136px,17vh);--rx:24px}}
-@media (min-width:901px) and (max-width:1200px){.hx-bg{--rc:17vh;--rs:min(130px,15vh);--rx:22px}}
+@media (min-width:901px) and (max-width:1230px){.hx-bg{--rc:calc(66px + 7vh)}}
+/* 25 Dec (user): no "skills / lessons" line in the first section on phones */
+@media (max-width:900px){.hero-v .hx-facts{display:none}}
 @media (max-width:350px){.nav .btn-sm{padding-left:11px;padding-right:11px;font-size:13px}.nav .wrap{gap:8px;padding-left:14px;padding-right:14px}}
 .sfx.sf-hasbar .sf-note{padding-top:clamp(32px,4.4vw,60px)}
 .hx-sound{display:inline-flex;align-items:center;gap:7px;right:auto;left:12px}
 .hx-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hx-sound .s-on,.hx-sound.on .s-off{display:none}.hx-sound.on .s-on{display:inline}
 .hero-v .lead{color:#E2E5DD;text-wrap:balance}
-@media (min-width:901px){.personal-finance .hero-v{min-height:71vh;min-height:71svh;padding-top:84px;padding-bottom:16px}}
+@media (min-width:901px){.personal-finance .hero-v{min-height:100vh;min-height:100svh;padding-top:72px;padding-bottom:32px}}
 @media (max-width:900px){.personal-finance .hero-v{min-height:0;padding-top:114px;padding-bottom:12px}}
 .hx-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:#fff}
 .hx-play i{width:clamp(56px,5.4vw,76px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(7,12,9,.62);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 8px rgba(37,224,101,.14),0 10px 30px rgba(0,0,0,.5);transition:transform .3s,background .3s}
