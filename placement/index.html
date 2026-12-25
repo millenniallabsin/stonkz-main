@@ -26,8 +26,10 @@ button:focus-visible,input:focus-visible,.h:focus-visible{outline:2px solid #43f
 .off #hc,.off #hr{border-color:transparent}
 .g{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #12a845;cursor:nesw-resize;touch-action:none}
 #hr .g{border-color:#a8781a;left:-12px;bottom:-12px}
+#hr .t{left:50%;top:-34px;bottom:auto;margin-left:-10px;cursor:grab}
+#hr .t:after{content:"";position:absolute;left:6px;top:17px;width:2px;height:15px;background:#f6d57e}
 .off .g{opacity:0}
-aside{border-left:1px solid #2a302c;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+aside{border-left:1px solid #2a302c;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
 h1{font-size:18px;margin:0}
 p{margin:0;color:#b7beb8}
 label{display:block}
@@ -36,7 +38,7 @@ output{color:#aab1ab;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:#25e065}
 .chk{display:flex;gap:9px;align-items:center}
 .chk input{accent-color:#25e065;width:17px;height:17px}
-.go{background:#25e065;color:#04140a;font-weight:650;border-radius:10px;padding:12px}
+.go{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 10px #101311;background:#25e065;color:#04140a;font-weight:650;border-radius:10px;padding:12px}
 .alt{border:1px solid #39413c;border-radius:10px;padding:10px}
 textarea{width:100%;height:104px;background:#1b201d;color:#dfe4df;border:1px solid #39413c;border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 @media (max-width:800px){body{height:auto;grid-template-columns:1fr}#stage{height:70vh;flex:none}aside{border-left:0;border-top:1px solid #2a302c}}
@@ -52,18 +54,20 @@ textarea{width:100%;height:104px;background:#1b201d;color:#dfe4df;border:1px sol
     <iframe id="pg" title="Page preview" tabindex="-1"></iframe>
     <div id="pad">
       <div class="h" id="hc" tabindex="0" role="group" aria-label="Circle. Drag, or use the arrow keys"><i class="g" data-size="d"></i></div>
-      <div class="h" id="hr" tabindex="0" role="group" aria-label="Rupee symbol. Drag, or use the arrow keys"><i class="g" data-size="s"></i></div>
+      <div class="h" id="hr" tabindex="0" role="group" aria-label="Rupee symbol. Drag, or use the arrow keys"><i class="g" data-size="s"></i><i class="g t" title="Turn the ₹"></i></div>
     </div>
   </div></div></div>
 </main>
 <aside>
   <h1>Place the ₹ circle</h1>
-  <p>Drag the circle where you want it. Drag the ₹ to move it inside the circle. Pull a round dot to resize. Arrow keys nudge.</p>
+  <p>Drag the circle where you want it. Drag the ₹ to move it inside the circle. Pull a round dot to resize. Pull the dot above the ₹ to turn it. Arrow keys nudge.</p>
   <label><span>Circle size <output id="od"></output></span><input type="range" id="d" min="50" max="420"></label>
   <label><span>₹ size <output id="os"></output></span><input type="range" id="s" min="16" max="240"></label>
+  <label><span>Turn the ₹ <output id="or"></output></span><input type="range" id="r" min="-180" max="180"></label>
   <label><span>Brightness <output id="oo"></output></span><input type="range" id="o" min="15" max="100"></label>
   <label class="chk"><input type="checkbox" id="guides" checked> Show the drag outlines</label>
   <button class="alt" id="mid">Centre the ₹ in the circle</button>
+  <button class="alt" id="up">Set the ₹ upright</button>
   <button class="alt" id="reset">Start again on this screen</button>
   <p>Phone and desktop are saved separately. Set both, then copy and paste this in the chat.</p>
   <button class="go" id="copy">Copy my placement</button>
@@ -74,20 +78,20 @@ textarea{width:100%;height:104px;background:#1b201d;color:#dfe4df;border:1px sol
   var $ = function(q){ return document.querySelector(q); }, KEY = 'stz-rupee-placement-1';
   var SIZE = { phone: [390, 540], desktop: [1280, 660] };
   /* x = circle centre from the right edge, y = centre from the top, d = circle, s = rupee height, rx/ry = rupee offset, o = brightness */
-  var START = { phone: { x: 18, y: 84, d: 132, s: 50, rx: 0, ry: 0, o: 100 }, desktop: { x: 21, y: 83, d: 108, s: 54, rx: 0, ry: 0, o: 100 } };
+  var START = { phone: { x: 18, y: 84, d: 132, s: 50, rx: 0, ry: 0, r: 0, o: 100 }, desktop: { x: 21, y: 83, d: 108, s: 54, rx: 0, ry: 0, r: 0, o: 100 } };
   var copyOf = function(v){ return JSON.parse(JSON.stringify(v)); };
   var S = copyOf(START), dev = 'phone', page = 'personal-finance', scale = 1;
-  try{ var old = JSON.parse(localStorage.getItem(KEY)); if(old && old.phone && old.desktop) S = old; }catch(e){}
+  try{ var old = JSON.parse(localStorage.getItem(KEY)); if(old && old.phone && old.desktop){ S = old; S.phone.r = S.phone.r || 0; S.desktop.r = S.desktop.r || 0; } }catch(e){}
   var frame = $('#frame'), pg = $('#pg'), hc = $('#hc'), hr = $('#hr'), R = 185 / 216;
 
   function css(v){
     return '.hx-bg .hb-ring,.hx-bg .hb-rs{display:block!important;margin:0!important;opacity:' + v.o / 100 + '}' +
       '.hx-bg .hb-ring{width:' + v.d * 1.3 + 'px!important;right:' + (v.x - v.d * .65) + 'px!important;top:' + (v.y - v.d * .65) + 'px!important}' +
       '.hx-bg .hb-ring.r2{width:' + v.d + 'px!important;right:' + (v.x - v.d / 2) + 'px!important;top:' + (v.y - v.d / 2) + 'px!important}' +
-      '.hx-bg .hb-rs{width:' + v.s * R + 'px!important;height:' + v.s + 'px!important;right:' + (v.x - v.rx - v.s * R / 2) + 'px!important;top:' + (v.y + v.ry - v.s / 2) + 'px!important;background-size:100% 100%!important;background-position:0 0!important}';
+      '.hx-bg .hb-rs{width:' + v.s * R + 'px!important;height:' + v.s + 'px!important;right:' + (v.x - v.rx - v.s * R / 2) + 'px!important;top:' + (v.y + v.ry - v.s / 2) + 'px!important;animation:none!important;transform:rotate(' + v.r + 'deg)!important;background-size:100% 100%!important;background-position:0 0!important}';
   }
   function text(){
-    var one = function(n, v){ var r = Math.round; return n + ': circle ' + r(v.d) + ', from right ' + r(v.x) + ', from top ' + r(v.y) + ', ₹ size ' + r(v.s) + ', ₹ shift ' + r(v.rx) + '/' + r(v.ry) + ', brightness ' + r(v.o); };
+    var one = function(n, v){ var r = Math.round; return n + ': circle ' + r(v.d) + ', from right ' + r(v.x) + ', from top ' + r(v.y) + ', ₹ size ' + r(v.s) + ', ₹ shift ' + r(v.rx) + '/' + r(v.ry) + ', ₹ turn ' + r(v.r) + '°, brightness ' + r(v.o); };
     return '₹ placement\n' + one('Phone', S.phone) + '\n' + one('Desktop', S.desktop);
   }
   function draw(){
@@ -95,9 +99,9 @@ textarea{width:100%;height:104px;background:#1b201d;color:#dfe4df;border:1px sol
     try{ doc = pg.contentDocument; }catch(e){}
     if(doc && doc.head){ var st = doc.getElementById('plc'); if(!st){ st = doc.createElement('style'); st.id = 'plc'; doc.head.appendChild(st); } st.textContent = css(v); }
     var box = function(el, cx, cy, bw, bh){ el.style.width = bw + 'px'; el.style.height = bh + 'px'; el.style.left = cx - bw / 2 + 'px'; el.style.top = cy - bh / 2 + 'px'; };
-    box(hc, w - v.x, v.y, v.d, v.d); box(hr, w - v.x + v.rx, v.y + v.ry, v.s * R + 8, v.s + 8);
+    box(hc, w - v.x, v.y, v.d, v.d); box(hr, w - v.x + v.rx, v.y + v.ry, v.s * R + 8, v.s + 8); hr.style.transform = 'rotate(' + v.r + 'deg)';
     var g = hc.querySelector('.g'), k = v.d / 2 * (1 - Math.SQRT1_2); g.style.left = k - 12 + 'px'; g.style.bottom = k - 12 + 'px';
-    ['d', 's', 'o'].forEach(function(n){ $('#' + n).value = v[n]; $('#o' + n).textContent = Math.round(v[n]) + (n === 'o' ? '%' : ''); });
+    ['d', 's', 'r', 'o'].forEach(function(n){ $('#' + n).value = v[n]; $('#o' + n).textContent = Math.round(v[n]) + (n === 'o' ? '%' : n === 'r' ? '°' : ''); });
     $('#out').value = text();
     try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
   }
@@ -128,16 +132,27 @@ textarea{width:100%;height:104px;background:#1b201d;color:#dfe4df;border:1px sol
   function moveRupee(dx, dy, a){ var v = S[dev], m = a.d; v.rx = clamp(a.rx + dx, -m, m); v.ry = clamp(a.ry + dy, -m, m); }
   drag(hc, moveCircle); drag(hr, moveRupee);
   drag(hc.querySelector('.g'), function(dx, dy, a){ S[dev].d = clamp(a.d + (dy - dx) * Math.SQRT2 / 1.0, 50, 420); });
-  drag(hr.querySelector('.g'), function(dx, dy, a){ S[dev].s = clamp(a.s + (dy - dx), 16, 240); });
+  drag(hr.querySelector('.g'), function(dx, dy, a){ var t = a.r * Math.PI / 180, ux = dx * Math.cos(t) + dy * Math.sin(t), uy = dy * Math.cos(t) - dx * Math.sin(t); S[dev].s = clamp(a.s + (uy - ux), 16, 240); });
+  /* turn: the angle from the middle of the rupee to the pointer; sticks to upright when close */
+  hr.querySelector('.t').addEventListener('pointerdown', function(e){
+    e.preventDefault(); e.stopPropagation(); var el = this; el.setPointerCapture(e.pointerId);
+    var b = hr.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, v = S[dev];
+    var q = hr.offsetHeight / 2 + 24, t0 = v.r * Math.PI / 180;
+    if(el.offsetParent === hr){ var k = el.getBoundingClientRect(), hx = k.left + k.width / 2, hy = k.top + k.height / 2; cx = hx - Math.sin(t0) * q * scale; cy = hy + Math.cos(t0) * q * scale; }
+    var mv = function(ev){ var g = Math.atan2(ev.clientX - cx, cy - ev.clientY) * 180 / Math.PI; v.r = Math.abs(g) < 3 ? 0 : Math.round(g); draw(); };
+    var up = function(){ el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
   [[hc, moveCircle], [hr, moveRupee]].forEach(function(p){
     p[0].addEventListener('keydown', function(e){
       var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if(!k) return;
       e.preventDefault(); var n = e.shiftKey ? 10 : 1; p[1](k[0] * n, k[1] * n, copyOf(S[dev])); draw();
     });
   });
-  ['d', 's', 'o'].forEach(function(n){ $('#' + n).addEventListener('input', function(){ S[dev][n] = +this.value; draw(); }); });
+  ['d', 's', 'r', 'o'].forEach(function(n){ $('#' + n).addEventListener('input', function(){ S[dev][n] = +this.value; draw(); }); });
   $('#guides').addEventListener('change', function(){ $('#pad').classList.toggle('off', !this.checked); });
   $('#mid').addEventListener('click', function(){ S[dev].rx = S[dev].ry = 0; draw(); });
+  $('#up').addEventListener('click', function(){ S[dev].r = 0; draw(); });
   $('#reset').addEventListener('click', function(){ S[dev] = copyOf(START[dev]); draw(); });
   $('#copy').addEventListener('click', function(){
     var b = this, done = function(ok){ b.textContent = ok ? 'Copied. Paste it in the chat' : 'Select the text below and copy it'; setTimeout(function(){ b.textContent = 'Copy my placement'; }, 2600); };
