@@ -1826,6 +1826,8 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 /* 25 Dec (user): no floating bar. It covered the text, and "Start today" is always in the top bar */
 .pill{display:none!important}
 .sfx.sf-hasbar .sf-fine{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+/* 25 Dec (user): mentor section on, before "Try a lesson"; both buttons share one line on desktop */
+@media (min-width:1101px){#mentor .m-ctas{flex-wrap:nowrap}#mentor .m-ctas .btn{padding-left:20px;padding-right:20px;font-size:15px;white-space:nowrap}}
 @media (max-width:350px){.nav .btn-sm{padding-left:11px;padding-right:11px;font-size:13px}.nav .wrap{gap:8px;padding-left:14px;padding-right:14px}}
 .sfx.sf-hasbar .sf-note{padding-top:clamp(32px,4.4vw,60px)}
 .hx-sound{display:inline-flex;align-items:center;gap:7px;right:auto;left:12px}
@@ -2085,6 +2087,32 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   </div>
 </section>
 
+<!-- YOUR MENTOR (learner quotes stay hidden until there are real ones) -->
+<section class="sec teacher" id="mentor" aria-labelledby="h-teacher">
+  <div class="wrap">
+    <div class="mentor">
+      <div class="mtext" data-r>
+        <h2 class="mh" id="h-teacher"><span class="hand" lang="ta-Latn">Vanakkam</span><span class="mhl">Meet your mentor,</span><b>Prasanna Priyan.</b></h2>
+        <p class="role">Founder, Stonkzz and Stonkzz School · Holds the NISM Series XV (Research Analyst) certification. Not a SEBI-registered Research Analyst.</p>
+        <p class="lead">Prasanna explains money in plain <span class="ta" lang="ta">தமிழ்</span>, with Indian examples and the trade-offs left in. He doesn't give tips or calls, and he doesn't promise returns. He teaches the reasoning, in the right order, so the decision stays yours.</p>
+        <div class="m-ctas">
+          <a class="btn btn-green" href="#enroll" data-buy="mentor">Learn with Prasanna <span class="arw">→</span></a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch Stonkzz on YouTube ↗</a>
+        </div>
+      </div>
+      <figure class="mpic" data-r><img src="assets/mentor.webp" alt="Prasanna Priyan with a laptop, on the green Stonkzz set" width="1100" height="894" loading="lazy"></figure>
+    </div>
+    <div class="tst" hidden>
+      <h2 class="tst-h" data-r><span class="silver">What learners say.</span></h2>
+      <div class="tst-grid" data-r>
+        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
+        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
+        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 5 · TRY A LESSON: a real module game -->
 <section class="sec" id="play">
   <div class="wrap play">
@@ -2112,32 +2140,6 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         </button>
       </div>
       <span class="loading">Loading the game…</span>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · YOUR MENTOR + WHAT LEARNERS SAY -->
-<section class="sec teacher" id="mentor" aria-labelledby="h-teacher" hidden>
-  <div class="wrap">
-    <div class="mentor">
-      <div class="mtext" data-r>
-        <h2 class="mh" id="h-teacher"><span class="hand" lang="ta-Latn">Vanakkam</span><span class="mhl">Meet your mentor,</span><b>Prasanna Priyan.</b></h2>
-        <p class="role">Founder, Stonkzz and Stonkzz School · Holds the NISM Series XV (Research Analyst) certification. Not a SEBI-registered Research Analyst.</p>
-        <p class="lead">Prasanna explains money in plain <span class="ta" lang="ta">தமிழ்</span>, with Indian examples and the trade-offs left in. He doesn't give tips or calls, and he doesn't promise returns. He teaches the reasoning, in the right order, so the decision stays yours.</p>
-        <div class="m-ctas">
-          <a class="btn btn-green" href="#enroll" data-buy="mentor">Learn with Prasanna <span class="arw">→</span></a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/@stonkzz-bg" target="_blank" rel="noopener">Watch Stonkzz on YouTube ↗</a>
-        </div>
-      </div>
-      <figure class="mpic" data-r><img src="assets/mentor.webp" alt="Prasanna Priyan with a laptop, on the green Stonkzz set" width="1100" height="894" loading="lazy"></figure>
-    </div>
-    <div class="tst">
-      <h2 class="tst-h" data-r><span class="silver">What learners say.</span></h2>
-      <div class="tst-grid" data-r>
-        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
-        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
-        <figure class="tq"><span class="tbd">TESTIMONIAL PLACEHOLDER</span><blockquote>Learner quote goes here, in their own words, once approved.</blockquote><figcaption>Name, city · role</figcaption></figure>
-      </div>
     </div>
   </div>
 </section>
