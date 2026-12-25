@@ -1870,6 +1870,11 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
 /* 25 Dec (user): the rupee turns gently too, a few degrees either side of the angle they set */
 @media (prefers-reduced-motion:no-preference){.hb-rs{animation:rsway 4.5s ease-in-out infinite alternate}}
 @keyframes rsway{from{rotate:-9deg}to{rotate:9deg}}
+/* 25 Dec (user): no floating bar. It covered the text, and "Start today" is always in the top bar */
+.pill{display:none!important}
+.sfx.sf-hasbar .sf-fine{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+/* 25 Dec: the plan phone keeps up with the scroll, so it is gone before the closing line comes in */
+.sx-phone{transition:opacity .15s,filter .3s ease}
 @media (max-width:350px){.nav .btn-sm{padding-left:11px;padding-right:11px;font-size:13px}.nav .wrap{gap:8px;padding-left:14px;padding-right:14px}}
 .sfx.sf-hasbar .sf-note{padding-top:clamp(32px,4.4vw,60px)}
 .hx-sound{display:inline-flex;align-items:center;gap:7px;right:auto;left:12px}
@@ -2360,16 +2365,18 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
     sxUpdate = function(){
       var p = pgOf(sx), mob = innerWidth <= 900;
       if(Math.abs(p - slast) < .0015 && p > 0 && p < 1) return; slast = p;
-      panels.forEach(function(el, i){ el.classList.toggle('in', p >= .02 + i * .045); el.classList.toggle('shake', p > .02 && p < .3); });
+      /* the dashboard builds while the heading rises, so the first full screen is never empty */
+      var top = sx.getBoundingClientRect().top / innerHeight, near = reduce ? 1 : clamp((.5 - top) / .35);
+      panels.forEach(function(el, i){ el.classList.toggle('in', i < 2 ? near >= .6 + i * .35 : p >= .015 + (i - 2) * .04); el.classList.toggle('shake', p > .02 && p < .3); });
       /* the dashboard slowly blurs out and sinks back */
       var back = clamp((p - .26) / .2), be = back * back * (3 - 2 * back);
       ssv(sdash, '--dz', (-700 * be).toFixed(0) + 'px');
-      ssv(sdash, '--dop', ((1 - .82 * be) * clamp((p - .002) / .03)).toFixed(3));
       sdash.classList.toggle('soft', be > .45);
       ssv(sdash, '--dtx', (6 * (1 - be) + 4).toFixed(2) + 'deg');
       ssv(sdash, '--dty', ((mob ? 0 : -8) * (1 - be)).toFixed(2) + 'deg');
       /* the phone comes in from the camera side: big and close, then settles in front of the blurred dashboard */
-      var arr = clamp((p - .4) / .12), ae = 1 - Math.pow(1 - arr, 3), leave = clamp((p - .8) / .08), le = leave * leave * (3 - 2 * leave);
+      var arr = clamp((p - .4) / .12), ae = 1 - Math.pow(1 - arr, 3), leave = clamp((p - .79) / .06), le = leave * leave * (3 - 2 * leave);
+      ssv(sdash, '--dop', ((1 - .82 * be) * near * (1 - le)).toFixed(3));
       ssv(sphone, '--pop', (clamp(arr * 2.2) * (1 - le)).toFixed(3));  /* Dec 10: fades out fully, so no ghost phone sits behind the closing line */
       ssv(sphone, '--pz', (1250 * (1 - ae) - 900 * le).toFixed(0) + 'px');
       ssv(sphone, '--ps', '1');
@@ -2378,7 +2385,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
       ORDER.forEach(function(pi, k){ var on = p >= .53 + k * .045; panels[pi].classList.toggle('gone', on); rows[k].classList.toggle('on', on); });
       verdict.classList.toggle('on', p >= .76);
       /* the course line arrives in front */
-      var ein = clamp((p - .82) / .08), ee = 1 - Math.pow(1 - ein, 3);
+      var ein = clamp((p - .84) / .06), ee = 1 - Math.pow(1 - ein, 3);
       ssv(send, '--ez', (-1600 + 1600 * ee).toFixed(0) + 'px');
       ssv(send, '--eo', ee.toFixed(3));
       send.classList.toggle('on', ee > .6 && p < .985);
