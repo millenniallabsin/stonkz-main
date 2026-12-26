@@ -1,0 +1,87 @@
+/* Pre-launch offer for the Personal Finance and Stock Market pages (26 Dec, user).
+   Edit prices, dates and payment links here; both pages read this file.
+   - Until `ends` the pages show the offer price, the countdown, the four extras and the "one or both" pop-up.
+   - After `ends` the page switches itself to the regular price, and the offer payment links are no longer used.
+     Put the regular payment link in `regularUrl` before then; while it is empty, Buy now says checkout opens soon. */
+(function(){
+  'use strict';
+  var OFFER = {
+    ends: '2027-01-15T00:00:00+05:30', // midnight at the end of Jan 14, India time
+    both: {now: 5000, was: 6000, url: ''}, // url: Razorpay link for both together. Empty = the button says the link opens shortly
+    pages: {
+      'personal-finance': {
+        name: 'Personal Finance Mastery', short: 'Personal Finance', lessons: 62, now: 2500, was: 3000, compare: 5475,
+        url: 'https://rzp.io/rzp/personalfinancemasteryoffer', regularUrl: '', href: '../personal-finance/'
+      },
+      'stock-market': {
+        name: 'A to Z of the Stock Market', short: 'Stock Market', lessons: 79, now: 7000, was: 8000, compare: 13000,
+        url: 'https://rzp.io/rzp/atozofstockmarketoffer', regularUrl: '', href: '../stock-market/'
+      }
+    }
+  };
+  var key = document.body.classList.contains('stock-market') ? 'stock-market' : 'personal-finance';
+  var me = OFFER.pages[key], other = OFFER.pages[key === 'stock-market' ? 'personal-finance' : 'stock-market'];
+  var end = Date.parse(OFFER.ends), timer = 0;
+  function rs(n){ return '\u20b9' + n.toLocaleString('en-IN'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function live(){ return Date.now() < end; }
+
+  function clock(cls){
+    return '<div class="of-clock ' + (cls || '') + '"><p>Offer ends <span>Jan 14,</span> midnight!</p><div class="of-t" aria-hidden="true">' +
+      ['days', 'hours', 'mins', 'secs'].map(function(u){ return '<span><b data-of-t="' + u + '">00</b>' + u + '</span>'; }).join('') + '</div></div>';
+  }
+  function tick(){
+    var s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    var v = {days: Math.floor(s / 86400), hours: Math.floor(s / 3600) % 24, mins: Math.floor(s / 60) % 60, secs: s % 60};
+    each('[data-of-t]', function(el){ var t = ('0' + v[el.getAttribute('data-of-t')]).slice(-2); if(el.textContent !== t) el.textContent = t; });
+    if(!live()) finish();
+  }
+  function finish(){
+    clearInterval(timer);
+    each('[data-of-only]', function(el){ el.parentNode.removeChild(el); });
+    each('[data-of="now"]', function(el){ el.textContent = rs(me.was); });
+    each('[data-of="day"]', function(el){ el.textContent = rs(Math.round(me.was / 365)) + ' a day'; });
+    each('[data-of="bar"]', function(el){ el.style.setProperty('--w', (me.was / me.compare * 100).toFixed(1) + '%'); });
+    each('[data-of="faq"]', function(el){ el.textContent = 'It\u2019s ' + rs(me.was) + ' once, with GST included.'; });
+    window.SZ.price = rs(me.was); window.SZ.checkoutUrl = me.regularUrl;
+    var x = document.querySelector('.modal-box.offer .modal-x'); if(x) x.click();
+  }
+
+  function html(){
+    var apart = me.now + other.now;
+    return '<h3>Buy ' + me.short + ' alone, or pair it with ' + other.short + '?</h3>' + clock('sm') +
+      '<div class="of-two">' +
+        '<div class="of-opt"><h4>' + me.name + '</h4>' +
+          '<p class="of-p"><s>' + rs(me.was) + '</s> <b>' + rs(me.now) + '</b></p>' +
+          '<p class="of-d">' + me.lessons + ' lessons, yours for a lifetime.</p>' +
+          '<a class="btn btn-white" href="' + me.url + '" data-pay="alone" data-track="buy_alone_' + key + '">Buy this alone</a></div>' +
+        '<div class="of-opt best"><span class="of-tag">Great deal</span><h4>' + me.short + ' + ' + other.short + '</h4>' +
+          '<p class="of-p"><s>' + rs(OFFER.both.was) + '</s> <b>' + rs(OFFER.both.now) + '</b></p>' +
+          '<p class="of-d">All ' + (me.lessons + other.lessons) + ' lessons. One by one, they cost ' + rs(apart) + '.</p>' +
+          (OFFER.both.url ? '<a class="btn btn-green" href="' + OFFER.both.url + '"' : '<button type="button" class="btn btn-green"') +
+          ' data-pay="both" data-track="buy_both_from_' + key + '">Get both' + (OFFER.both.url ? '</a>' : '</button>') + '</div>' +
+      '</div>' +
+      '<p class="of-msg" role="status"></p>' +
+      '<a class="of-view" href="' + other.href + '" data-track="view_other_from_' + key + '">View ' + other.name + ' first <span aria-hidden="true">\u2192</span></a>';
+  }
+  /* wires the pop-up once the page has put html() in its dialog */
+  function bind(box, track){
+    box.classList.add('offer'); tick();
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pay]'), function(b){
+      b.addEventListener('click', function(){
+        var both = b.getAttribute('data-pay') === 'both';
+        if(both && !OFFER.both.url){
+          box.querySelector('.of-msg').innerHTML = 'The payment link for both opens shortly. To get it first, write to <a href="mailto:' + window.SZ.supportEmail + '">' + window.SZ.supportEmail + '</a>.';
+          box.querySelector('.of-msg').scrollIntoView({block: 'nearest'});
+          return;
+        }
+        track('InitiateCheckout', {content_name: both ? 'Both together' : me.name, currency: 'INR', value: both ? OFFER.both.now : me.now});
+      });
+    });
+  }
+
+  window.szOffer = {live: live, html: html, bind: bind};
+  each('[data-of-clock]', function(el){ el.innerHTML = clock(); });
+  tick();
+  if(live()) timer = setInterval(tick, 1000);
+})();

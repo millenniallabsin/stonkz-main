@@ -6,14 +6,14 @@
 <script>document.documentElement.classList.add('js');</script>
 <script>/* local preview only: file:// blocks self-hosted fonts, so borrow Google Fonts */if(location.protocol==='file:'){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Anek+Tamil:wght@500;700&display=swap';document.head.appendChild(l);}</script>
 <title>A to Z of the Stock Market · Stonkzz School</title>
-<meta name="description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple தமிழ். 15 market skills, 81 lessons, lifetime access.">
+<meta name="description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple தமிழ். 15 market skills, 79 lessons, lifetime access.">
 <meta name="theme-color" content="#070708">
 <link rel="canonical" href="https://stonkzzschool.com/stock-market/">
 <link rel="alternate icon" href="../favicon.ico" sizes="32x32">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stonkzz School">
 <meta property="og:title" content="A to Z of the Stock Market · Stonkzz School">
-<meta property="og:description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple தமிழ். 15 market skills, 81 lessons, lifetime access.">
+<meta property="og:description" content="How the Indian stock market works: fundamental analysis, technical analysis, risk and psychology, taught in simple தமிழ். 15 market skills, 79 lessons, lifetime access.">
 <meta property="og:url" content="https://stonkzzschool.com/stock-market/">
 <meta property="og:image" content="https://stonkzzschool.com/stock-market/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -1767,7 +1767,7 @@ html:not(.js) .pcard{opacity:1;transform:none}
    notifyUrl   : endpoint that receives Notify-me sign-ups (JSON POST). Empty = opens an email to supportEmail.
    videos      : trailer / mentor clip. Empty = "Coming soon".                                   */
 window.SZ = {
-  "checkoutUrl": "",
+  "checkoutUrl": "https://rzp.io/rzp/atozofstockmarketoffer",
   "opensOn": "January 2027",
   "notifyUrl": "",
   "refundUrl": "../legal/refund-policy/",
@@ -1780,11 +1780,11 @@ window.SZ = {
     "mentor": "assets/mentor.webp"
   },
   "course": "A to Z of the Stock Market",
-  "price": "₹5,000",
+  "price": "₹7,000",
   "final": "",
   "buyNow": true,
   "includes": [
-    "15 market skills · 81 lessons, lifetime access",
+    "15 market skills · 79 lessons, lifetime access",
     "14 practice games, 4 real walkthroughs and a certificate of completion",
     "In the Stonkzz School app: Android, iPhone and web"
   ],
@@ -1793,6 +1793,7 @@ window.SZ = {
 if(window.SZ.checkoutUrl || window.SZ.buyNow) document.documentElement.classList.add('sz-live');
 </script>
 <link rel="stylesheet" href="../footer/footer.css">
+<link rel="stylesheet" href="../css/offer.css">
 <style>
 /* 24 Dec go-live check: தமிழ் stays on its line in the stat tile, the full stop after "stock" isn't clipped, card labels are readable on phones */
 .dstats span .ta{display:inline!important;font-size:inherit;color:inherit}
@@ -1944,7 +1945,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
           <a class="btn btn-green" href="#enroll" data-buy="hero">Start growing <span class="arw">→</span></a>
           <a class="btn btn-ghost" href="#syllabus">See what you&rsquo;ll learn</a>
         </div>
-        <p class="hx-facts" data-r>15 market skills · 81 lessons<span class="fx-br"> · </span>Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
+        <p class="hx-facts" data-r>15 market skills · 79 lessons<span class="fx-br"> · </span>Simple <span class="ta">தமிழ்</span> · Lifetime access</p>
       </div>
       <div class="hx-vid" data-shape="wide" data-r>
         <video data-trailer data-seg="14,16.8" src="assets/mentor.mp4#t=14" poster="assets/trailer-poster.jpg" autoplay muted playsinline preload="auto" aria-label="A to Z of the Stock Market trailer"></video>
@@ -2132,12 +2133,13 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
             <img class="pg-art" src="assets/program-art.webp" alt="" loading="lazy">
             <div class="pg-txt">
               <h3>A to Z of the Stock Market</h3>
-              <p>15 market skills · 81 lessons · with Prasanna</p>
-              <div class="pg-price"><b>₹5,000</b><span>Total price, GST included.<br>Lifetime access.</span></div>
+              <p>15 market skills · 79 lessons · with Prasanna</p>
+              <button type="button" class="pg-price" data-enroll data-track="price_card"><span class="of-nums"><s data-of-only>₹8,000</s><b data-of="now">₹7,000</b></span><span><span data-of-only>Pre-launch price.<br></span>GST included.<br>Lifetime access.</span></button>
             </div>
           </div>
         </div>
-        <p class="dday">That's about <b>₹14 a day</b> for one year. After that, it's still yours.</p>
+        <div data-of-only data-of-clock></div>
+        <p class="dday">That's about <b data-of="day">₹19 a day</b> for one year. After that, it's still yours.</p>
         <a class="btn btn-green dbtn" href="#enroll" data-enroll data-buy="card">Buy now <span class="arw">→</span></a>
         <div class="secure"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure payment · one-time · 7-day refund policy</div>
       </div>
@@ -2145,7 +2147,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <h3>Everything you get</h3>
         <div class="dstats">
           <div><b>15</b><span>market skills, from your first order to your own system</span></div>
-          <div><b>81</b><span>lessons in simple <span class="ta">தமிழ்</span>, with Indian examples</span></div>
+          <div><b>79</b><span>lessons in simple <span class="ta">தமிழ்</span>, with Indian examples</span></div>
           <div><b>14</b><span>practice games and a final assessment</span></div>
           <div><b>4</b><span>real walkthroughs, fundamentals and charts together</span></div>
         </div>
@@ -2157,14 +2159,24 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         </ul>
         <details class="after-pay">
           <summary>What happens after you pay?<i class="pl" aria-hidden="true"></i></summary>
-          <p>Open the Stonkzz School app or the website and log in with the phone number you paid with. All 81 lessons open the same day.</p>
+          <p>Open the Stonkzz School app or the website and log in with the phone number you paid with. All 79 lessons open the same day.</p>
         </details>
+      </div>
+      <!-- 26 Dec (user): pre-launch extras; js/offer.js removes them when the offer ends -->
+      <div class="of-extra" data-of-only data-r>
+        <h3>What comes with it, only until Jan 14</h3>
+        <ul>
+          <li><b>Super Fans only:</b> early access, before everyone else.</li>
+          <li><b>Live Q&amp;A and masterclass</b> with Prasanna. Dates to be decided.</li>
+          <li><b>90 days of Stonkzz Daily,</b> free.</li>
+          <li><b>The lowest price</b> this will ever have.</li>
+        </ul>
       </div>
     </div>
     <div class="dcmp" data-r>
       <p class="dcmp-h">Costs less than a year of weekend food orders.</p>
       <div class="dbar tea" style="--w:100%"><span>One ₹250 food order a week <em>₹250 × 52 weeks</em></span><b>₹13,000</b><i></i></div>
-      <div class="dbar" style="--w:38.5%"><span>A to Z of the Stock Market <em>once, and it's yours for a lifetime</em></span><b>₹5,000</b><i></i></div>
+      <div class="dbar" data-of="bar" style="--w:53.8%"><span>A to Z of the Stock Market <em>once, and it's yours for a lifetime</em></span><b data-of="now">₹7,000</b><i></i></div>
       <p class="fine">Keep the Sunday biryani. This is about what you do with the rest.</p>
     </div>
   </div>
@@ -2181,7 +2193,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
         <details id="faq-demat"><summary>Do I need a demat account?</summary><div class="a">No. Nothing here needs a live account or real money; the practice exercises and paper-trading lessons work without one. Part 2 walks you through opening an account when you're ready.<br><br><span style="font-size:13px;color:var(--muted2)">Disclosure: Stonkzz School is associated with Zerodha as an Authorised Person. You learn how to compare brokers objectively; you're free to use any broker you choose.</span></div></details>
         <details id="faq-certificate"><summary>Do I get a certificate?</summary><div class="a">Yes. Score 60 out of 100 across the 14 practice games and the final assessment to get a Stonkzz School certificate of completion. Attempts are unlimited. It isn't a NISM, SEBI or other official qualification.</div></details>
         <details id="faq-access"><summary>When can I start, and for how long?</summary><div class="a">Straight after you pay. Log in to the app with the same phone number and start. Access is lifetime, and updates are included.</div></details>
-        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a">It’s ₹5,000 once, with GST included. There’s nothing more to pay later. Refunds follow our <a href="../legal/refund-policy/">7-day refund policy</a>.</div></details>
+        <details id="faq-refund"><summary>How much is it? Can I get a refund?</summary><div class="a"><span data-of="faq">It’s ₹7,000 once, with GST included, until Jan 14 midnight. From Jan 15 it’s ₹8,000.</span> There’s nothing more to pay later. Refunds follow our <a href="../legal/refund-policy/">7-day refund policy</a>.</div></details>
       </div>
       <p class="faq-more" data-r>Still have a question? Write to <a href="mailto:contact@stonkzzschool.com?subject=Question%20about%20A%20to%20Z%20of%20the%20Stock%20Market">contact@stonkzzschool.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
     </div>
@@ -2672,7 +2684,10 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   /* ---------- enroll: straight to checkout when the link is set ---------- */
   $$('[data-enroll]').forEach(function(b){
     b.addEventListener('click', function(e){
-      e.preventDefault(); track('InitiateCheckout', {content_name: C.course, currency: 'INR'});
+      e.preventDefault();
+      /* 26 Dec (user): during the pre-launch offer, first ask: this one alone, or both? */
+      if(window.szOffer && szOffer.live()){ open(szOffer.html(), true); szOffer.bind(box, track); return; }
+      track('InitiateCheckout', {content_name: C.course, currency: 'INR'});
       if(C.checkoutUrl && !C.final){ location.href = C.checkoutUrl; return; }
       var items = (C.includes || []).map(function(t){ return '<li>' + (C.check || '') + '<span>' + t + '</span></li>'; }).join('');
       if(!C.checkoutUrl){
@@ -2756,6 +2771,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   io.observe(box);
 })();
 </script>
+<script src="../js/offer.js"></script>
 <script src="../js/stz-track.js" data-site="courses" defer></script>
 </body>
 </html>

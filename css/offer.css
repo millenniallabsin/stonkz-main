@@ -1,0 +1,54 @@
+/* Pre-launch offer on the Personal Finance and Stock Market pages (26 Dec). Used with js/offer.js */
+button.pg-price{width:100%;padding:13px 0 0;border:0;border-top:1px solid rgba(47,211,107,.28);background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.pg-price .of-nums{display:flex;flex-direction:column;gap:5px;color:inherit}
+.pg-price s{font:600 17px/1 var(--title);color:#a9b5ac;text-decoration-color:#ff6b6b;text-decoration-thickness:2px}
+.pgcard .pg-price b{color:var(--g-bright);text-shadow:0 0 26px rgba(67,242,124,.35)}
+/* countdown */
+.of-clock{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;max-width:420px;margin:16px auto 0;padding:12px 16px;border-radius:16px;border:1px solid rgba(246,213,126,.38);background:rgba(226,178,62,.08);text-align:left}
+.of-clock p{margin:0;color:var(--gold-bright);font-weight:700;font-size:15px;line-height:1.3;text-wrap:balance}
+.of-clock p span{white-space:nowrap}
+.of-t{display:flex;gap:6px;flex:none}
+.of-t span{display:block;width:44px;text-align:center;font-size:11px;line-height:1.3;color:#cfcabb}
+.of-t b{display:block;margin-bottom:3px;padding:7px 0;border-radius:9px;background:rgba(0,0,0,.5);font:700 19px/1 var(--title);font-variant-numeric:tabular-nums;color:#fff}
+.dcard-col .of-clock+.dday{margin-top:14px}
+/* the four extras */
+.of-extra{padding:22px 24px 24px;border-radius:20px;border:1px solid rgba(246,213,126,.3);background:rgba(226,178,62,.05)}
+.of-extra h3{margin:0 0 16px;font-size:clamp(19px,1.8vw,23px);line-height:1.25}
+.of-extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.of-extra li{padding:16px;border-radius:14px;background:rgba(255,255,255,.045);font-size:15px;line-height:1.45;color:#e2e5dd}
+.of-extra li b{color:var(--gold-bright)}
+@media (min-width:901px){.buy3{row-gap:32px}.of-extra{grid-column:1/-1}}
+@media (max-width:1000px){.of-extra ul{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.of-extra{order:1;padding:20px 16px 16px}.buy3 .dside{order:2}.of-extra ul{gap:10px}.of-extra li{padding:13px;font-size:14px}}
+/* the pop-up: one, or both */
+.modal-box.sm.offer{width:min(700px,100%);padding:28px 28px 22px}
+.modal-box.offer h3,.offer h4{color:var(--paper)}
+.modal-box.offer h3{margin:0 44px 0 0;font-size:clamp(20px,2.6vw,27px);line-height:1.2;text-wrap:balance}
+.offer .of-clock{max-width:none;margin-top:16px}
+.of-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.of-opt{position:relative;display:flex;flex-direction:column;padding:20px 18px 18px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.03)}
+.of-opt.best{border-color:var(--green);background:rgba(37,224,101,.08);box-shadow:0 0 40px rgba(37,224,101,.12)}
+.of-tag{position:absolute;top:-12px;right:16px;padding:5px 11px;border-radius:99px;background:var(--green);color:var(--g-ink);font-weight:800;font-size:13px;line-height:1.1}
+.of-opt h4{margin:0;font:700 17px/1.25 var(--title)}
+.modal-box .of-p{display:flex;align-items:baseline;gap:9px;margin:10px 0 6px;color:inherit}
+.of-p s{font-size:17px;color:#a9b5ac;text-decoration-color:#ff6b6b;text-decoration-thickness:2px}
+.of-p b{font:800 36px/1 var(--title);letter-spacing:-.03em;color:#fff}
+.best .of-p b{color:var(--g-bright)}
+.modal-box .of-d{margin:0 0 16px;font-size:14px;line-height:1.45}
+.modal-box .of-opt .btn{margin-top:auto;justify-content:center}
+.modal-box .of-msg{margin:14px 0 0;font-size:14px;color:var(--gold-bright);text-align:center}
+.of-msg:empty{display:none}
+.of-msg a{text-decoration:underline}
+.of-view{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;color:var(--green);font-weight:600;font-size:15px;text-align:center}
+@media (max-width:600px){
+  .modal-box.sm.offer{padding:20px 16px 10px}
+  .modal-box.offer h3{font-size:18px;margin-right:40px}
+  .modal-box .of-opt .btn{min-height:46px;padding-top:0;padding-bottom:0}
+  .of-two{grid-template-columns:1fr;gap:18px;margin-top:14px}
+  .of-opt.best{margin-top:2px}
+  .of-opt{padding:14px 14px 14px}
+  .modal-box .of-p{margin:6px 0 3px}.of-p b{font-size:30px}.modal-box .of-d{margin-bottom:11px}
+  .modal-box.offer .of-t span{width:34px}.modal-box.offer .of-clock p{font-size:13.5px;letter-spacing:-.01em}.offer .of-clock{padding:9px 10px}
+  .of-t{gap:4px}.of-t span{width:38px}.of-t b{font-size:17px;padding:6px 0}
+  .of-clock{padding:10px 12px;gap:8px}.of-clock p{font-size:14px}
+}
