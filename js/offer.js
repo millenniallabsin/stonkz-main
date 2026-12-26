@@ -7,7 +7,7 @@
   'use strict';
   var OFFER = {
     ends: '2027-01-15T00:00:00+05:30', // midnight at the end of Jan 14, India time
-    both: {now: 5000, was: 6000, url: ''}, // url: Razorpay link for both together. Empty = the button says the link opens shortly
+    both: {now: 5000, was: 6000, url: 'https://rzp.io/rzp/stonkzzschoolcombo'}, // url: Razorpay link for both together. Empty = the button says the link opens shortly
     pages: {
       'personal-finance': {
         name: 'Personal Finance Mastery', short: 'Personal Finance', lessons: 62, now: 2500, was: 3000, compare: 5475,
