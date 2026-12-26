@@ -23,7 +23,7 @@ button.pg-price{display:block}
 .of-extra h3{margin:0 0 16px;font-size:clamp(19px,1.8vw,23px);line-height:1.25}
 .of-extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .of-extra li{padding:16px;border-radius:14px;background:rgba(255,255,255,.045);font-size:15px;line-height:1.45;color:#e2e5dd}
-.of-extra li b{color:var(--gold-bright)}
+.of-extra li b{display:block;margin-bottom:5px;font:700 18px/1.25 var(--title);color:var(--gold-bright);white-space:nowrap}
 @media (min-width:901px){.buy3{row-gap:32px}.of-extra{grid-column:1/-1}}
 @media (max-width:1000px){.of-extra ul{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.of-extra{order:1;padding:20px 16px 16px}.buy3 .dside{order:2}.of-extra ul{gap:10px}.of-extra li{padding:13px;font-size:14px}}
@@ -61,3 +61,14 @@ button.pg-price{display:block}
 }
 @media (max-width:400px){.pg-price .of-fine{font-size:12px}}
 @media (max-width:350px){.pgcard .pg-price .of-fine{font-size:10.5px}.dcard.pgcard .pg-txt p{font-size:11.5px;margin-bottom:10px;white-space:nowrap}.dcard.pgcard h3{font-size:18px}}
+/* 26 Dec (user): the day line stays on one line; in the extras the title sits on its own line, the detail below it */
+.dcard-col .dday{white-space:nowrap}
+.of-extra h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.of-extra h3 em{font:600 15px/1.3 var(--body);letter-spacing:0;color:var(--gold-bright)}
+.of-extra li{text-wrap:balance}
+@media (max-width:900px){.of-extra h3 em{font-size:14px}.of-extra li b{font-size:16px}}
+@media (max-width:350px){.of-extra li{padding:12px 10px}.of-extra li b{font-size:14.5px}}
+.of-extra li span{white-space:nowrap;font:inherit;color:inherit}
+@media (max-width:900px){.of-extra li{text-wrap:pretty}}
+@media (max-width:600px){.of-extra{padding:18px 12px 12px}.of-extra ul{grid-template-columns:repeat(2,minmax(0,1fr))}.of-extra h3{padding:0 4px}.of-extra li{padding:12px 11px 13px;font-size:13.5px}}
+@media (max-width:359px){.of-extra li{padding:11px 9px;font-size:12px}.of-extra li b{font-size:13.5px}.of-extra li span{white-space:normal}}
