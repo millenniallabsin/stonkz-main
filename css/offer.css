@@ -3,7 +3,8 @@ button.pg-price{width:100%;padding:13px 0 0;border:0;border-top:1px solid rgba(4
 /* 26 Dec (user): both prices share the full width, and the old one is crossed out corner to corner */
 button.pg-price{display:block}
 .pg-price .of-nums{display:flex;align-items:center;gap:clamp(16px,5vw,24px);color:inherit}
-.pg-price .of-fine{display:block;margin-top:10px;white-space:nowrap}
+.pg-price .of-fine{display:flex;align-items:center;gap:14px;margin-top:12px;white-space:nowrap}
+.pg-price .of-fine strong{font:800 clamp(20px,6vw,24px)/1.1 var(--title);letter-spacing:-.02em;color:var(--gold-bright)} /* user: make this stand out */
 .pg-price .of-fine span{font:inherit;color:inherit}
 .pg-price s{font:700 clamp(28px,8.4vw,34px)/1 var(--title);letter-spacing:-.03em}
 .of-nums s,.of-p s{position:relative;display:inline-block;color:#b4beb6;text-decoration:none}
@@ -59,8 +60,8 @@ button.pg-price{display:block}
   .of-t{gap:4px}.of-t span{width:38px}.of-t b{font-size:17px;padding:6px 0}
   .of-clock{padding:10px 12px;gap:8px}.of-clock p{font-size:14px}
 }
-@media (max-width:400px){.pg-price .of-fine{font-size:12px}}
-@media (max-width:350px){.pgcard .pg-price .of-fine{font-size:10.5px}.dcard.pgcard .pg-txt p{font-size:11.5px;margin-bottom:10px;white-space:nowrap}.dcard.pgcard h3{font-size:18px}}
+@media (max-width:400px){.pg-price .of-fine{font-size:12px;gap:12px}}
+@media (max-width:350px){.pgcard .pg-price .of-fine{font-size:10.5px;gap:10px}.pgcard .pg-price .of-fine strong{font-size:18px}.dcard.pgcard .pg-txt p{font-size:11.5px;margin-bottom:10px;white-space:nowrap}.dcard.pgcard h3{font-size:18px}}
 /* 26 Dec (user): the day line stays on one line; in the extras the title sits on its own line, the detail below it */
 .dcard-col .dday{white-space:nowrap}
 .of-extra h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
@@ -72,3 +73,6 @@ button.pg-price{display:block}
 @media (max-width:900px){.of-extra li{text-wrap:pretty}}
 @media (max-width:600px){.of-extra{padding:18px 12px 12px}.of-extra ul{grid-template-columns:repeat(2,minmax(0,1fr))}.of-extra h3{padding:0 4px}.of-extra li{padding:12px 11px 13px;font-size:13.5px}}
 @media (max-width:359px){.of-extra li{padding:11px 9px;font-size:12px}.of-extra li b{font-size:13.5px}.of-extra li span{white-space:normal}}
+/* the piggy bank keeps clear of the name now that the price block is taller */
+@media (max-width:900px){.personal-finance .dcard.pgcard .pg-art{top:6%;width:72%}}
+@media (max-width:350px){.personal-finance .dcard.pgcard .pg-art{top:5.5%;width:62%}}

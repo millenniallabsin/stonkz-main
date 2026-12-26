@@ -2134,7 +2134,7 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
             <div class="pg-txt">
               <h3>A to Z of the Stock Market</h3>
               <p>15 market skills · 79 lessons · with Prasanna</p>
-              <button type="button" class="pg-price" data-enroll data-track="price_card"><span class="of-nums"><s data-of-only>₹8,000</s><b data-of="now">₹7,000</b></span><span class="of-fine"><span data-of-only>Pre-launch price. </span>GST included. Lifetime access.</span></button>
+              <button type="button" class="pg-price" data-enroll data-track="price_card"><span class="of-nums"><s data-of-only>₹8,000</s><b data-of="now">₹7,000</b></span><span class="of-fine"><strong data-of-only>Pre-launch price</strong><span>GST included.<br>Lifetime access.</span></span></button>
             </div>
           </div>
         </div>
@@ -2682,8 +2682,10 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   });
 
   /* ---------- enroll: straight to checkout when the link is set ---------- */
-  $$('[data-enroll]').forEach(function(b){
+  $$('[data-enroll],[data-buy]').forEach(function(b){
     b.addEventListener('click', function(e){
+      /* 26 Dec (client): every buy button opens the one-or-both pop-up; once the offer ends, the others go back to scrolling to the price */
+      if(!b.hasAttribute('data-enroll') && !(window.szOffer && szOffer.live())) return;
       e.preventDefault();
       /* 26 Dec (user): during the pre-launch offer, first ask: this one alone, or both? */
       if(window.szOffer && szOffer.live()){ open(szOffer.html(), true); szOffer.bind(box, track); return; }
