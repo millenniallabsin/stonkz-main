@@ -2772,11 +2772,11 @@ h1 .silver{width:max-content;max-width:none;padding-right:.08em}
   /* ---------- enroll: straight to checkout when the link is set ---------- */
   $$('[data-enroll],[data-buy]').forEach(function(b){
     b.addEventListener('click', function(e){
-      /* 26 Dec (client): every buy button opens the one-or-both pop-up; once the offer ends, the others go back to scrolling to the price */
-      if(!b.hasAttribute('data-enroll') && !(window.szOffer && szOffer.live())) return;
+      /* 26 Dec (client): every buy button opens the one-or-both pop-up, during the offer and after it */
+      if(!b.hasAttribute('data-enroll') && !window.szOffer) return;
       e.preventDefault();
-      /* 26 Dec (user): during the pre-launch offer, first ask: this one alone, or both? */
-      if(window.szOffer && szOffer.live()){ open(szOffer.html(), true); szOffer.bind(box, track); return; }
+      /* 26 Dec (user): first ask: this one alone, or both? js/offer.js sets the prices and links */
+      if(window.szOffer){ open(szOffer.html(), true); szOffer.bind(box, track); return; }
       track('InitiateCheckout', {content_name: C.course, currency: 'INR'});
       if(C.checkoutUrl && !C.final){ location.href = C.checkoutUrl; return; }
       var items = (C.includes || []).map(function(t){ return '<li>' + (C.check || '') + '<span>' + t + '</span></li>'; }).join('');
