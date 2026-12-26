@@ -83,7 +83,7 @@
     });
   }
 
-  window.szOffer = {live: live, html: html, bind: bind};
+  window.szOffer = {data: OFFER, live: live, html: html, bind: bind};
   each('[data-of-clock]', function(el){ el.innerHTML = clock(); });
   tick();
   if(live()) timer = setInterval(tick, 1000);
