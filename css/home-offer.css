@@ -45,8 +45,8 @@
 @media (max-width:420px){.hm-fine i{display:none}}
 /* round 2 (26 Dec, user): the programme card from the single pages, illustration on top and words below */
 .hm-pg{position:relative;container-type:inline-size;aspect-ratio:332/393;border-radius:20px;overflow:hidden;background:#07140c center/105.2% 104.4% no-repeat;text-align:left}
-.hm-pg.pf{background-image:url(../personal-finance/assets/program-base.webp)}
-.hm-pg.sm{background-image:url(../stock-market/assets/program-base.webp)}
+.hm-pg.pf{background-image:url(../assets/program-base-pf.webp)}
+.hm-pg.sm{background-image:url(../assets/program-base-sm.webp)}
 .hm-pg img{position:absolute;left:50%;top:7.5%;transform:translateX(-50%);width:77%}
 .hm-pg.sm img{width:87%}
 .hm-pt{position:absolute;left:7.5%;right:7.5%;bottom:7%}
