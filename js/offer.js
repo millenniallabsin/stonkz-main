@@ -1,6 +1,6 @@
 /* Pre-launch offer for the Personal Finance and Stock Market pages (26 Dec, user).
    Edit prices, dates and payment links here; both pages read this file.
-   - Until `ends` the pages show the offer price, the countdown, the four extras and the "one or both" pop-up.
+   - Until `ends` the pages show the offer price, the countdown, the three extras and the "one or both" pop-up.
    - After `ends` the pages and the pop-up switch themselves to the regular (`was`) prices, without the countdown,
      extras or pre-launch wording, and the offer payment links are no longer used.
      Put the three regular payment links in `regularUrl` before then; while one is empty, its button says checkout opens soon. */

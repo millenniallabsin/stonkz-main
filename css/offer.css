@@ -76,3 +76,6 @@ button.pg-price{display:block}
 /* the piggy bank keeps clear of the name now that the price block is taller */
 @media (max-width:900px){.personal-finance .dcard.pgcard .pg-art{top:6%;width:72%}}
 @media (max-width:350px){.personal-finance .dcard.pgcard .pg-art{top:5.5%;width:62%}}
+/* 28 Dec (user): the 90 days of Stonkzz Daily is gone, so three boxes: three across, or two and one full width */
+.of-extra ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.of-extra ul{grid-template-columns:repeat(2,minmax(0,1fr))}.of-extra li:last-child{grid-column:1/-1}}

@@ -36,7 +36,7 @@ window.STONKZZ_CONTENT = {
       startLede: 'Drag the coin to your guess. Lock it, and the tag runs the years one by one. Land within 10 percent to earn the most.',
       stepGuess: 'Make {n} guesses',
       stepGuessText: 'A plate of idli, cash in a locker, money paid later, and an FD.',
-      playEyebrow: 'Free play',
+      playEyebrow: 'Practice',
       start: 'Start',
       roundOf: 'Round {n} of {total}',
       within: 'Within 10%',
