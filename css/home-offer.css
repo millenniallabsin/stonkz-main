@@ -90,3 +90,9 @@
   .hm .hm-pair .hm-pt p{font-size:14px;margin-top:3px}
   .hm-plus{width:42px;height:42px;margin:-21px 0 0 -21px}.hm-plus svg{width:20px}
 }
+
+/* 30 Dec: School trailer above the mentor; same sound button as the two programme pages */
+.vid{position:relative}
+.vid-snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);background:rgba(7,7,8,.82);color:#fff;font:600 13px "Hanken Grotesk",sans-serif;padding:8px 12px;min-height:40px;border-radius:99px;cursor:pointer}
+.vid-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vid-snd .s-on,.vid-snd.on .s-off{display:none}.vid-snd.on .s-on{display:inline}
