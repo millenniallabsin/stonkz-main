@@ -303,15 +303,29 @@ label.f input,label.f select{display:block;width:100%;margin-top:4px;background:
   /* ---------- data ---------- */
   function fetchRows() {
     if (state.demo) return Promise.resolve(demoRows());
-    return fetch(SUPA_URL + '/rest/v1/rpc/traffic_events', {
-      method: 'POST',
-      headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_key: state.key, p_from: new Date(state.pFrom).toISOString(), p_to: new Date(state.to).toISOString() })
-    }).then(function (r) {
-      return r.json().then(function (d) {
-        if (!r.ok) { var e = new Error(d && d.message || ('Error ' + r.status)); e.status = r.status; throw e; }
-        return d;
+    /* Supabase hands back at most 1,000 rows per call, oldest first. Read page after page so the newest visits are never cut off. */
+    var body = JSON.stringify({ p_key: state.key, p_from: new Date(state.pFrom).toISOString(), p_to: new Date(state.to).toISOString() });
+    function page(offset) {
+      return fetch(SUPA_URL + '/rest/v1/rpc/traffic_events?order=t.asc,session_id.asc,event.asc,label.asc&limit=1000&offset=' + offset, {
+        method: 'POST',
+        headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+        body: body
+      }).then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok) { var e = new Error(d && d.message || ('Error ' + r.status)); e.status = r.status; throw e; }
+          return d;
+        });
       });
+    }
+    return page(0).then(function (first) {
+      var size = first.length, all = first;
+      function more(from) {
+        return Promise.all([0, 1, 2, 3].map(function (n) { return page(from + n * size); })).then(function (ps) {
+          ps.forEach(function (d) { all = all.concat(d); });
+          return ps[3].length === size && all.length < 200000 ? more(from + 4 * size) : all;
+        });
+      }
+      return size < 100 ? all : more(size);
     }).then(function (d) { d.forEach(function (x) { x.ms = Date.parse(x.t); }); return d; });
   }
 
